@@ -47,7 +47,7 @@ public class BoldContractFidelityTests
         if (dir is null)
             throw new FileNotFoundException("Could not locate repository root to find the Bold contract snapshot.");
 
-        var candidate = Path.Combine(dir.FullName, "bold-docs", "features", "0005-bold-api", "contract", "bold-api-openapi.json");
+        var candidate = Path.Combine(dir.FullName, ".knowledge", "system", "contracts", "bold-api-openapi.json");
         if (!File.Exists(candidate))
             throw new FileNotFoundException($"Bold contract snapshot not found at {candidate}");
 

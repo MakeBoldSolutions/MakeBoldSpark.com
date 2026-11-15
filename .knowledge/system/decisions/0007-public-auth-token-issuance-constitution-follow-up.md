@@ -22,5 +22,4 @@ failures, bounded input, signed tokens, and throttling.
 ## Source
 
 - Feature: `004-cms-admin-app`
-- Task: `T054`
 - Date: 2026-06-22

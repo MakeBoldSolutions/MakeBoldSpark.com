@@ -1,6 +1,6 @@
 # MakeBoldSpark Architecture
 
-**Source**: migrated(`.documentation/memory/constitution.md` v1.2.0) — supporting detail for [`bold-docs/backbone.md`](../backbone.md)
+**Source**: migrated(`.documentation/memory/constitution.md` v1.2.0) — supporting detail for [`constitution.md`](../governance/constitution.md)
 
 ## Platform Architecture
 
@@ -70,7 +70,7 @@ First-start behavior: check for database existence, apply migrations if configur
 ## Development Workflow
 
 - Features follow Bold's spec-driven workflow: `bold.plan` → `bold.build` → `bold.ship`
-- All PRs and reviews verify compliance with `bold-docs/backbone.md` before merge
+- All PRs and reviews verify compliance with `.knowledge/governance/constitution.md` before merge
 - API contracts are defined and reviewed before implementation begins
 - Security review is required for any changes to authentication, authorization, input handling, or data access
 - Deployment artifacts must not include production `.db` files
