@@ -2,7 +2,7 @@
 
 **Base path**: `/api/public/makeboldspark/*` (anonymous) · `/api/admin/makeboldspark/*` (Admin role)  
 **Data source**: `MakeBoldSpark.Core` domain library → SQLite via EF Core  
-**Spec file**: `../../bold-docs/system/contracts/makeboldspark.yaml`
+**Spec file**: `../../.knowledge/system/contracts/makeboldspark.yaml`
 
 ---
 

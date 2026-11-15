@@ -2,7 +2,7 @@
 
 **Base path**: `/api/public/recipes` (anonymous) · `/api/publish/recipes` (Publisher role)  
 **Data source**: `MakeBoldSpark.Recipe` domain library → SQLite via EF Core  
-**Spec file**: `../../bold-docs/system/contracts/recipe.yaml`
+**Spec file**: `../../.knowledge/system/contracts/recipe.yaml`
 
 ---
 
