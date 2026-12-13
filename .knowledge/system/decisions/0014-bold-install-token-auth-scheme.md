@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR 0015](0015-retire-bold-api-gateway.md) (originally Accepted)
 
 ## Context
 

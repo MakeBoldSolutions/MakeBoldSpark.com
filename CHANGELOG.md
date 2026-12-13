@@ -2,6 +2,15 @@
 
 <!-- markdownlint-disable MD024 -->
 
+## [Unreleased]
+
+### Removed
+
+- **Bold API gateway**: The `/api/integrations/bold/v1/*` and
+  `/api/admin/bold/*` routes, install-token authentication and AI provider
+  clients. DevSpark replaces Bold. Existing database records are kept
+  (ADR 0015).
+
 ## [v1.1.0] - 2026-06-23
 
 ### Added
