@@ -465,3 +465,6 @@ publish/
 
 # DevSpark — personal overrides (never commit)
 .documentation/*/commands/
+
+# Machine-local assistant permissions and preferences
+.claude/settings.local.json

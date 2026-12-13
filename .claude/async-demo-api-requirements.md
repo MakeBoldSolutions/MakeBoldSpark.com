@@ -1,8 +1,8 @@
 # AsyncDemo API — Requirements Document
 
 > **Purpose:** Full specification for reimplementing the AsyncSpark async/concurrency/weather/mock APIs in the MakeBoldSpark project.
-> **Source repo:** `c:\GitHub\MarkHazleton\AsyncSpark`
-> **Target repo:** `c:\GitHub\MarkHazleton\MakeBoldSpark`
+> **Source repo:** `C:\NUGET\DemoSite` (consolidated from the archived `markhazleton/AsyncSpark` repository).
+> **Target repo:** `C:\NUGET\ApiSpark`
 > **Date:** 2026-05-17
 
 ---
