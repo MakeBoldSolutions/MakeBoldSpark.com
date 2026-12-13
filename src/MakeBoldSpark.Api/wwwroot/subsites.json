@@ -201,7 +201,7 @@
       "id": "chat",
       "name": "Chat",
       "subdomain": "chat",
-      "url": "https://chat.makeboldspark.com",
+      "url": "https://demo.makeboldspark.com/chat",
       "icon": "💬",
       "description": "Real-time chat and AI-powered conversation interfaces built on SignalR.",
       "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
@@ -232,7 +232,7 @@
       ],
       "displayName": "Chat",
       "links": {
-        "site": "https://chat.makeboldspark.com"
+        "site": "https://demo.makeboldspark.com/chat"
       }
     },
     {
@@ -667,7 +667,7 @@
       "id": "prism",
       "name": "Prism",
       "subdomain": "prism",
-      "url": "https://prism.makeboldspark.com",
+      "url": "https://demo.makeboldspark.com/prism",
       "icon": "🔷",
       "description": "Code syntax highlighting and documentation tools powered by the Prism.js library.",
       "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
@@ -698,7 +698,7 @@
       ],
       "displayName": "Prism",
       "links": {
-        "site": "https://prism.makeboldspark.com"
+        "site": "https://demo.makeboldspark.com/prism"
       }
     },
     {
