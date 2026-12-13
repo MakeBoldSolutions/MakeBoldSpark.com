@@ -1,5 +1,4 @@
 using System.Threading.RateLimiting;
-using MakeBoldSpark.Api.Features.Bold.Completions;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Options;
 using Microsoft.Net.Http.Headers;

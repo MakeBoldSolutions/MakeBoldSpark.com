@@ -20,4 +20,4 @@ last_verified: 2026-11-15
 
 ## Authorization policies
 
-`AdminOnly` requires the `Admin` role, and `Publisher` accepts `Admin` or `Publisher`. The Bold install-token scheme is separate and is not accepted by those policies (see the Bold API Gateway entity).
+`AdminOnly` requires the `Admin` role, and `Publisher` accepts `Admin` or `Publisher`.

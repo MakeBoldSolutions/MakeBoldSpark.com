@@ -69,7 +69,7 @@ First-start behavior: check for database existence, apply migrations if configur
 
 ## Development Workflow
 
-- Features follow Bold's spec-driven workflow: `bold.plan` → `bold.build` → `bold.ship`
+- Features follow the DevSpark workflow: `/devspark-specify` → `/devspark-implement` → `/devspark-create-pr`
 - All PRs and reviews verify compliance with `.knowledge/governance/constitution.md` before merge
 - API contracts are defined and reviewed before implementation begins
 - Security review is required for any changes to authentication, authorization, input handling, or data access

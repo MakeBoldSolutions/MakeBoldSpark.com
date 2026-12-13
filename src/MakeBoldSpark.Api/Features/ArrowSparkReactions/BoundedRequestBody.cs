@@ -1,4 +1,4 @@
-namespace MakeBoldSpark.Api.Features.Bold.Completions;
+namespace MakeBoldSpark.Api.Features.ArrowSparkReactions;
 
 /// <summary>Reads at most the configured limit plus one byte, even without Content-Length.</summary>
 public static class BoundedRequestBody
