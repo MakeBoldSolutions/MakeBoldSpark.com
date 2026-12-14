@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **.NET 11**: All projects now target .NET 11 and current package versions.
+  The host needs the .NET 11 runtime before the next deployment (ADR 0016).
+
 ### Removed
 
 - **Bold API gateway**: The `/api/integrations/bold/v1/*` and

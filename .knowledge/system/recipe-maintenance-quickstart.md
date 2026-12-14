@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- .NET 10 SDK and Node.js version required by the existing CMS client lockfile.
+- .NET 11 SDK and Node.js version required by the existing CMS client lockfile.
 - Local Recipe and MakeBoldSpark database configuration supplied through user secrets or environment settings; never commit production credentials.
 - A test user with the `Publisher` or `Admin` role.
 

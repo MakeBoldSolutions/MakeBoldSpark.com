@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR 0016](0016-dotnet-11.md) (originally Accepted)
 
 ## Context
 

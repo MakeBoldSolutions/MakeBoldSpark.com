@@ -55,7 +55,7 @@ First-start behavior: check for database existence, apply migrations if configur
 
 ## Technology Stack
 
-- **Runtime**: .NET 10 LTS
+- **Runtime**: .NET 11 ([ADR 0016](decisions/0016-dotnet-11.md))
 - **Framework**: ASP.NET Core (Minimal APIs with route groups)
 - **API Documentation**: OpenAPI / Swagger (development environment only)
 - **Data (default)**: EF Core + SQLite

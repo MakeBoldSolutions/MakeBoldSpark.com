@@ -4,7 +4,7 @@ Migrated from the Bold backbone (originally `.documentation/memory/constitution.
 
 ## Technology
 
-C# / .NET 10 LTS (ASP.NET Core minimal APIs), EF Core + SQLite (Cosmos DB selectively), Eleventy static content build (Node.js LTS, build-time only), PowerShell/Bash scripting, GitHub Actions, Azure App Service + Static Web Apps.
+C# / .NET 11 (ASP.NET Core minimal APIs), EF Core + SQLite (Cosmos DB selectively), Eleventy static content build (Node.js LTS, build-time only), PowerShell/Bash scripting, GitHub Actions, Azure App Service + Static Web Apps.
 
 ## Core Principles
 
@@ -42,4 +42,4 @@ Secrets, API keys, connection strings with credentials, tokens, and Cosmos keys 
 
 This constitution is authoritative over development practices in this repository. Amendments require documentation of the change, author approval, and a migration plan for affected workflows.
 
-**Version**: 2.0.0 | **Ratified**: 2026-05-06 | **Last Amended**: 2026-11-15
+**Version**: 2.0.1 | **Ratified**: 2026-05-06 | **Last Amended**: 2026-12-14

@@ -257,6 +257,8 @@ var weatherKey = builder.Configuration["OpenWeatherMapApiKey"];
 // OpenAPI document generation
 builder.Services.AddOpenApi(options =>
 {
+    // .NET 11 defaults to OpenAPI 3.2; stay on 3.1 for existing client tools.
+    options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_1;
     options.AddDocumentTransformer((document, context, ct) =>
     {
         document.Info = new OpenApiInfo
@@ -264,7 +266,7 @@ builder.Services.AddOpenApi(options =>
             Title = "MakeBoldSpark API",
             Version = "v1",
             Description = """
-                MakeBoldSpark is a .NET 10 Minimal API showcase with live OpenAPI metadata optimized for API Test Spark.
+                MakeBoldSpark is a .NET 11 Minimal API showcase with live OpenAPI metadata optimized for API Test Spark.
 
                 | Area | What to try |
                 | --- | --- |

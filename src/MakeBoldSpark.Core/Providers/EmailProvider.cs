@@ -1,3 +1,4 @@
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -33,7 +34,7 @@ public class MailKitProvider : IEmailProvider
 
                 message.From.Add(new MailboxAddress(settings.FromName, settings.FromEmail));
                 message.To.Add(new MailboxAddress(settings.ToName, subscriber.Email));
-                client.Send(message);
+                client.Send(new SendRequest(message));
             }
             catch (Exception ex)
             {
