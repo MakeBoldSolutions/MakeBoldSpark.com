@@ -1,0 +1,174 @@
+@model MomCreateRequestModel
+@{
+ ViewData["Title"] = "AI Recipe Generator";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <!-- Success/Error Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+    }
+
+    <!-- Back Navigation -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none"><i class="bi bi-house"></i> Recipes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">AI Recipe Generator</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+  <div class="col-md-10 col-lg-8">
+   <div class="card shadow mb-4 border-0">
+      <div class="card-header py-3">
+                  <h1 class="site-title">
+<i class="bi bi-magic me-2"></i> AI Recipe Generator
+        </h1>
+      </div>
+
+   <div class="card-body p-md-5">
+    <div class="text-center mb-4">
+          <p class="lead">Describe your desired recipe and let AI create it for you!</p>
+        <div class="badge bg-light text-dark p-2 mb-4">
+     <i class="bi bi-lightning-charge-fill text-warning"></i>
+      Powered by AI technology
+</div>
+           </div>
+
+          <form action="/recipespark/home/momcreate" method="post" id="recipeForm">
+       @Html.AntiForgeryToken()
+      <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+         <div class="mb-4">
+ <label asp-for="Description" class="form-label fw-bold">
+                <i class="bi bi-chat-text me-1"></i> Describe Your Recipe
+          </label>
+   <textarea asp-for="Description" class="form-control form-control-lg" rows="6"
+          placeholder="Be as specific as possible, for example:&#10;&#10;A healthy vegetarian pasta dish with spinach, garlic, and feta cheese that's quick to make for weeknight dinners.&#10;&#10;A spicy Thai-inspired soup with coconut milk, shrimp, and lemongrass."></textarea>
+               <span asp-validation-for="Description" class="text-danger"></span>
+         <div class="form-text">
+              The more detailed your description, the better the result.
+      </div>
+ </div>
+
+        <div class="mb-4">
+              <label asp-for="RecipeCategoryID" class="form-label fw-bold">
+          <i class="bi bi-tag me-1"></i> Recipe Category
+           </label>
+      <select asp-for="RecipeCategoryID" class="form-select">
+               <option value="0">-- Select Category --</option>
+               @if (Model?.RecipeCategories != null)
+ {
+            @foreach (var category in Model.RecipeCategories)
+        {
+        <option value="@category.Value">@category.Text</option>
+       }
+            }
+          </select>
+           <span asp-validation-for="RecipeCategoryID" class="text-danger"></span>
+     </div>
+
+          <div class="d-grid gap-2">
+   <button type="submit" class="btn btn-success btn-lg" id="generateBtn">
+           <i class="bi bi-magic me-2"></i> Generate Recipe
+      </button>
+ <a class="btn btn-outline-secondary" asp-action="Index">
+<i class="bi bi-arrow-left me-1"></i> Back to Recipes
+                   </a>
+            </div>
+     </form>
+    </div>
+            </div>
+
+  <!-- Recipe Generation Tips Card -->
+ <div class="card mt-4 border-0">
+    <div class="card-header">
+  <h5 class="mb-0">
+     <i class="bi bi-lightbulb me-2 text-warning"></i> Tips for Better Results
+        </h5>
+      </div>
+    <div class="card-body">
+          <div class="row">
+             <div class="col-md-6">
+      <ul class="list-group list-group-flush">
+     <li class="list-group-item border-0 ps-0">
+        <i class="bi bi-check-circle-fill text-success me-2"></i>
+              Include dietary requirements (vegetarian, vegan, gluten-free)
+             </li>
+         <li class="list-group-item border-0 ps-0">
+       <i class="bi bi-check-circle-fill text-success me-2"></i>
+           Specify cooking methods (baked, grilled, slow-cooked)
+   </li>
+      <li class="list-group-item border-0 ps-0">
+     <i class="bi bi-check-circle-fill text-success me-2"></i>
+      Mention key ingredients you want to include
+                </li>
+       </ul>
+              </div>
+               <div class="col-md-6">
+       <ul class="list-group list-group-flush">
+          <li class="list-group-item border-0 ps-0">
+ <i class="bi bi-check-circle-fill text-success me-2"></i>
+   Indicate difficulty level or time constraints
+        </li>
+    <li class="list-group-item border-0 ps-0">
+  <i class="bi bi-check-circle-fill text-success me-2"></i>
+            Note cultural influences or cuisine types
+        </li>
+      <li class="list-group-item border-0 ps-0">
+ <i class="bi bi-check-circle-fill text-success me-2"></i>
+          Mention serving occasion (weeknight dinner, party appetizer)
+          </li>
+      </ul>
+      </div>
+</div>
+      </div>
+     </div>
+        </div>
+    </div>
+
+@section PageScripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+       const form = document.getElementById('recipeForm');
+  const generateBtn = document.getElementById('generateBtn');
+   const originalBtnText = generateBtn.innerHTML;
+   const descriptionField = document.getElementById('Description');
+
+      // Focus on description field automatically
+      if (descriptionField) {
+         descriptionField.focus();
+     }
+
+// Show loading state when generating
+  form.addEventListener('submit', function(e) {
+      console.log('Form submitting to POST...');
+     console.log('Form action:', form.action);
+   console.log('Form method:', form.method);
+ console.log('Description value:', descriptionField.value);
+    console.log('Category value:', document.getElementById('RecipeCategoryID').value);
+
+            // Check if antiforgery token exists
+       const token = document.querySelector('input[name="__RequestVerificationToken"]');
+         console.log('Antiforgery token exists:', token !== null);
+            console.log('Antiforgery token value:', token ? token.value.substring(0, 20) + '...' : 'MISSING');
+   
+        // Only show loading if form appears valid
+    if (descriptionField && descriptionField.value.trim().length > 0) {
+      generateBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Generating Recipe...';
+           generateBtn.disabled = true;
+       }
+       
+       // DO NOT prevent default - let it submit naturally
+  });
+   });
+    </script>
+}}

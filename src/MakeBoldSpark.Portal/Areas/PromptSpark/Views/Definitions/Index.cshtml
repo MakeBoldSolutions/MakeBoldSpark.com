@@ -1,0 +1,113 @@
+@model IEnumerable<DefinitionDto>
+
+@{
+    ViewData["Title"] = "Spark Variants";
+    var modelChecks = ViewData["ModelChecks"] as IReadOnlyDictionary<int, DefinitionModelCheck>;
+}
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <span class="ps-workspace-kicker">Spark Variants</span>
+            <h1 class="ps-workspace-title">Spark Variants</h1>
+        </div>
+        <div class="ps-workspace-actions">
+            <a class="btn btn-primary" asp-action="Edit" asp-route-id="0">Create New</a>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <p>Model settings are checked against the selected model before a request is sent.
+            The profile default is the configured starting point for this workload; comparison pins can differ.
+            Model access and response quality need separate testing.</p>
+        <section class="ps-workspace-panel">
+        <div class="table-responsive">
+        <table id="displayTable" class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Name)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DefinitionType)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.OutputType)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Model)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Temperature)
+                    </th>
+                    <th>Model settings</th>
+                    <th>Profile default</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var check = modelChecks?.GetValueOrDefault(item.DefinitionId);
+                    <tr>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.DefinitionId">@Html.DisplayFor(modelItem => item.Name)</a>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DefinitionType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.OutputType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Model)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Temperature)
+                        </td>
+                        <td>
+                            @if (check is { IsValid: true })
+                            {
+                                <span class="badge bg-success">Valid settings</span>
+                                <div>@check.EffectiveModel</div>
+                                <small>Reasoning: @(check.ReasoningEffort ?? "not used"); output budget: @check.CompletionBudget</small>
+                            }
+                            else if (check != null)
+                            {
+                                <span class="badge bg-danger">Invalid settings</span>
+                                <div class="text-danger">@check.Error</div>
+                            }
+                            else
+                            {
+                                <span>Not checked</span>
+                            }
+                            <div><a asp-action="Edit" asp-route-id="@item.DefinitionId">Review settings</a></div>
+                        </td>
+                        <td>
+                            @(check?.ProfileModel ?? "Unavailable")
+                            @if (!string.IsNullOrWhiteSpace(item.Model))
+                            {
+                                <div><small>Variant has an explicit model pin.</small></div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () 
+        {
+            var table = $('#displayTable').DataTable(
+                {
+                    paging: false,
+                    scrollY: '40vh',
+                    scrollCollapse: true,
+                    stateSave: false,
+                    colReorder: true
+                });
+        });
+    </script>
+}

@@ -1,0 +1,77 @@
+@model UserPromptDto
+@{
+    int ResponseCount = Model.DefinitionResponses?.Count() ?? 0;
+    var link = $"/PromptSpark/explorer/details/{Model?.DefinitionType}?UserPromptId={Model?.UserPromptId}";
+    var definitionType = Model?.DefinitionType ?? string.Empty;
+    var definitionTypeEncoded = System.Text.Encodings.Web.UrlEncoder.Default.Encode(definitionType);
+}
+@functions {
+    public string FormatTimeMS(long timeMs)
+    {
+        // Convert milliseconds to seconds
+        double timeSec = timeMs / 1000.0;
+        // Format the number to string with three decimal places
+        return $"{timeSec:F3} sec";
+    }
+}
+
+<div class="ps-workspace-panel">
+<div class="row">
+    <div class="col-8">
+        <blockquote class="blockquote text-dark-emphasis p-3 border-start border-3 border-primary position-relative">
+            <p class="mb-0 ps-4">@Model?.UserPrompt</p>
+        </blockquote>
+    </div>
+    <div class="col-4">
+        <a class="btn btn-secondary" href="/PromptSpark/explorer/details/@definitionTypeEncoded">Back to Prompts</a>
+    </div>
+</div>
+</div>
+@if (Model?.DefinitionResponses?.Count > 0)
+{
+    <div class="container-fluid">
+        <span class="badge rounded-pill bg-primary">Responses From Spark Variants that Implement the Core Spark (@Model?.DefinitionType)</span>
+        <div class="accordion" id="gptAccordion">
+            @if (Model?.DefinitionResponses is not null)
+            {
+                @foreach (var item in Model.DefinitionResponses.Select((value, index) => new { Value = value, Index = index }))
+                {
+                    var isFirst = item.Index == 0;
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading@(item.Index)">
+                            <button class="accordion-button @(isFirst ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#collapse@(item.Index)" aria-expanded="@(isFirst ? "true" : "false")" aria-controls="collapse@(item.Index)">
+                                @item.Value.GPTName (@item.Value.OutputType.ToString())
+                            </button>
+                        </h2>
+                        <div id="collapse@(item.Index)" class="accordion-collapse collapse @(isFirst ? "show" : "")" aria-expanded="@(isFirst ? "true" : "false")" aria-labelledby="heading@(item.Index)">
+                            <div class="accordion-body">
+                                @Html.Raw(item.Value.ContentToString())
+                            </div>
+                            <div class="p-2">
+                                <a class="text-warning font-weight-bold" href="#" data-bs-toggle="popover" data-bs-html="true" data-bs-trigger="hover focus" data-bs-placement="right" data-bs-title="@item.Value.GPTName" data-bs-content="@item.Value.ToString()" data-bs-custom-class="custom-popover">
+                                    Hover for details
+                                </a>
+                            </div>
+                            <div class="accordion-footer row">
+                                <dl class="dl-horizontal">
+                                    <dt>Total Tokens:</dt>
+                                    <dd>@item.Value.TotalTokens.ToString("N0")</dd> <!-- Formatted with commas -->
+                                    <dt>Time:</dt>
+                                    <dd>@FormatTimeMS(item.Value.TimeMS)</dd>
+                                    <dt>Updated</dt>
+                                    <dd>@item.Value.Updated</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+}
+<br />
+<br />
+<br />
+<br />
+<hr />

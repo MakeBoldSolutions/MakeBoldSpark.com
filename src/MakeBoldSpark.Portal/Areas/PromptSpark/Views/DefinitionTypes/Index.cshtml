@@ -1,0 +1,70 @@
+@model IEnumerable<DefinitionTypeDto>
+
+@{
+    ViewData["Title"] = "Core Sparks";
+}
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <span class="ps-workspace-kicker">Core Sparks</span>
+            <h1 class="ps-workspace-title">Core Sparks</h1>
+        </div>
+        <div class="ps-workspace-actions">
+            <a class="btn btn-primary" asp-action="Create">Create New</a>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel">
+        <div class="table-responsive">
+        <table id="displayTable" class="table">
+            <thead>
+                <tr>
+                    <th>
+                        Core Spark
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Description)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(Model => Model.OutputType)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.DefinitionType">
+                                @Html.DisplayFor(modelItem => item.DefinitionType)
+                            </a>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Description)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.OutputType)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var table = $('#displayTable').DataTable(
+                {
+                    paging: false,
+                    scrollY: '40vh',
+                    scrollCollapse: true,
+                    stateSave: false,
+                    colReorder: true
+                });
+        });
+    </script>
+}

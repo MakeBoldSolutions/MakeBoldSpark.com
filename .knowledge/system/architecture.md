@@ -76,3 +76,9 @@ First-start behavior: check for database existence, apply migrations if configur
 - Deployment artifacts must not include production `.db` files
 - No unnecessary packages or dependencies are added without justification
 - Documentation and ADRs are updated when architecture decisions change
+
+## Application modules and model execution
+
+The existing backend also hosts the WebSpark management Razor class library, Identity/PromptSpark/Trivia/JShow domains and recipe cookbook tooling. Identity uses explicitly named cookies; the API default stays JWT Bearer. Imported management requires Admin; browser API mutations validate antiforgery. Production state and every LLM provider call belong to ApiSpark. DemoSite consumes the narrow `/api/integrations/llm/v1/chat` HTTP contract using an `llm.invoke` service token; it has no provider credential or production application store. Application libraries remain non-packable; the existing NuGet suite supplies reusable functionality.
+
+Imported SQLite stores and mutable workflows/exports live under configured persistent directories, outside deployments. Startup migration/seeding defaults are disabled. Explicit preparation validates empty stores or reviewed copies, migration history and relationships. Identity users and CMS Authors remain separate account stores. See [application module operations](../../docs/WEBSPARK-CONSOLIDATION.md) for current routes, configuration, preparation and rollback.

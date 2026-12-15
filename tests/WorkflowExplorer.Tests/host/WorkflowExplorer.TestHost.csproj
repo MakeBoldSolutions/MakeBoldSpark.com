@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile the production view, not a copied test approximation. -->
+    <Content Include="../../../src/MakeBoldSpark.Portal/Areas/PromptSpark/Views/Workflow/Flowchart.cshtml"
+             Link="Areas/PromptSpark/Views/Workflow/Flowchart.cshtml" />
+    <Content Include="../../../src/MakeBoldSpark.Portal/Areas/PromptSpark/Views/Workflow/_WorkflowTabs.cshtml"
+             Link="Areas/PromptSpark/Views/Workflow/_WorkflowTabs.cshtml" />
+  </ItemGroup>
+</Project>

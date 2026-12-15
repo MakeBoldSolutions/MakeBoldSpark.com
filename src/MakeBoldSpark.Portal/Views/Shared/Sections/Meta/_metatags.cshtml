@@ -1,0 +1,141 @@
+@using WebSpark.Portal.Services.Seo
+@using Microsoft.Extensions.Options
+@inject INavigationMetadataService NavMeta
+@inject ICanonicalUrlHelper CanonicalUrlHelper
+@inject IOptions<SeoOptions> SeoOptionsAccessor
+@{
+    var seoOptions = SeoOptionsAccessor.Value;
+    var request = ViewContext.HttpContext.Request;
+    var path = request.Path.Value ?? "/";
+    
+    // Get canonical URL using new helper service
+    var canonicalUrl = ViewData["CanonicalUrl"] as string ?? CanonicalUrlHelper.GetCanonicalUrl(ViewContext.HttpContext);
+    
+    // Get metadata from navigation service with fallback hierarchy
+    var (navTitle, navDesc, navKeywords, navOgImage) = NavMeta.TryMatch(path);
+    
+    // Determine area for context-aware branding
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    var areaName = !string.IsNullOrEmpty(area) ? area : string.Empty;
+    
+    // Title with fallback hierarchy: ViewData → Navigation → Area → Global
+    var title = ViewData["Title"] as string ?? navTitle;
+    if (string.IsNullOrWhiteSpace(title))
+    {
+        title = !string.IsNullOrEmpty(areaName) 
+            ? $"{areaName} | {seoOptions.SiteName}" 
+            : seoOptions.SiteName;
+    }
+    else if (!title.Contains(seoOptions.SiteName, StringComparison.OrdinalIgnoreCase))
+    {
+        // Append site name and area if not already present
+        if (!string.IsNullOrEmpty(areaName) && !title.Contains(areaName, StringComparison.OrdinalIgnoreCase))
+        {
+            title = $"{title} | {areaName} | {seoOptions.SiteName}";
+        }
+        else
+        {
+            title = $"{title} | {seoOptions.SiteName}";
+        }
+    }
+    
+    // Description with fallback: ViewData → Navigation → Global default
+    var description = ViewData["Description"] as string 
+        ?? navDesc 
+        ?? seoOptions.DefaultDescription;
+    
+    // Keywords with fallback: ViewData → Navigation → Global default
+    var keywords = ViewData["Keywords"] as string 
+        ?? navKeywords 
+        ?? seoOptions.DefaultKeywords;
+    
+    // Open Graph image with fallback: ViewData → Navigation → Global default
+    var ogImage = ViewData["OgImage"] as string 
+        ?? navOgImage 
+        ?? seoOptions.DefaultOgImage;
+    
+    // Ensure absolute URL for og:image
+    if (!string.IsNullOrWhiteSpace(ogImage) && !ogImage.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+    {
+        ogImage = seoOptions.BaseUrl.TrimEnd('/') + "/" + ogImage.TrimStart('/');
+    }
+    
+    // Robots meta
+    bool noIndex = (ViewData["NoIndex"] as bool?) == true;
+    var robots = noIndex ? "noindex,nofollow" : "index,follow";
+    
+    // Twitter handle
+    var twitterHandle = "@@" + seoOptions.TwitterHandle; // escaped @
+    
+    // Google Site Verification
+    var hasSiteVerification = !string.IsNullOrWhiteSpace(seoOptions.GoogleSiteVerification);
+}
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RY77Z11S9E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RY77Z11S9E');
+</script>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>@title</title>
+<meta name="description" content="@description" />
+<meta name="keywords" content="@keywords" />
+<meta name="robots" content="@robots" />
+<meta name="author" content="Mark Hazleton" />
+
+@if (hasSiteVerification)
+{
+    <meta name="google-site-verification" content="@seoOptions.GoogleSiteVerification" />
+}
+@if (!string.IsNullOrWhiteSpace(seoOptions.BingSiteVerification))
+{
+    <meta name="msvalidate.01" content="@seoOptions.BingSiteVerification" />
+}
+@if (!string.IsNullOrWhiteSpace(seoOptions.YandexVerification))
+{
+    <meta name="yandex-verification" content="@seoOptions.YandexVerification" />
+}
+
+<link rel="canonical" href="@canonicalUrl" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:site_name" content="@seoOptions.SiteName" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="@title" />
+<meta property="og:description" content="@description" />
+<meta property="og:image" content="@ogImage" />
+<meta property="og:url" content="@canonicalUrl" />
+<meta property="og:type" content="website" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@twitterHandle" />
+<meta name="twitter:title" content="@title" />
+<meta name="twitter:description" content="@description" />
+<meta name="twitter:image" content="@ogImage" />
+
+<!-- 
+  Hreflang tags for future internationalization
+  Uncomment and configure when i18n is implemented
+  
+  Guidelines:
+  1. Add hreflang for every language version of the page
+  2. Include self-referential tag (current page language)
+  3. Add x-default tag for default/fallback language
+  4. Use ISO 639-1 language codes + ISO 3166-1 region codes
+  
+  Example for English (US), Spanish (Mexico), and default:
+  <link rel="alternate" hreflang="en-US" href="https://webspark.markhazleton.com/en/promptspark" />
+  <link rel="alternate" hreflang="es-MX" href="https://webspark.markhazleton.com/es/promptspark" />
+  <link rel="alternate" hreflang="x-default" href="https://webspark.markhazleton.com/promptspark" />
+  
+  Resources:
+  - https://developers.google.com/search/docs/advanced/crawling/localized-versions
+  - https://www.sistrix.com/hreflang-tag-generator/
+-->

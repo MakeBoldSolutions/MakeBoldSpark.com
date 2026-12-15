@@ -1,0 +1,570 @@
+@model DefinitionDto
+@{
+    var encodedName = System.Text.Encodings.Web.HtmlEncoder.Default.Encode(Model.Name);
+    var encodedDescription = System.Text.Encodings.Web.HtmlEncoder.Default.Encode(Model.Description);
+    ViewData["Title"] = $"Interactive Chat with AI - {encodedName}";
+    ViewData["Description"] = $"Experience an interactive chat interface with {encodedName} powered by AI. Discover how PromptSpark enhances communication with advanced SignalR integration and seamless user interactions.";
+    ViewData["Keywords"] = $"PromptSpark, AI Chat, SignalR, Interactive Chat, Chat Completions, .Net 9, Bootstrap 5, AI Communication,{encodedName}";
+}
+
+@section Styles {
+    <link href="~/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="chat-interface-container ps-workspace ps-preview ps-workspace-body">
+    <div class="container-fluid">
+        <div class="chat-interface-card">
+            <!-- Chat Header using PromptSpark design -->
+            <div class="chat-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-chat-dots-fill me-2"></i> Chat with @Model.Name</h5>
+                    <span class="small"><i class="bi bi-info-circle"></i> You can copy any response in markdown format</span>
+                </div>
+            </div>
+            
+            <!-- Chat messages container -->
+            <div id="messagesContainer" class="ps-chat-messages-area">
+                <!-- Initial welcome message -->
+                <div class="welcome-message">
+                    <h4>Welcome to the Chat!</h4>
+                    <p class="mb-2">You're chatting with <strong>@Model.Name</strong></p>
+                    <p class="mb-4">@Model.Description</p>
+                    <div class="alert alert-info p-2">
+                        <small>
+                            <i class="bi bi-lightbulb"></i> <strong>Tip:</strong> Use the "Copy Markdown" button to copy responses in markdown format.
+                            <br>
+                            <i class="bi bi-keyboard"></i> <strong>Keyboard shortcuts:</strong> 
+                            <span class="badge bg-light text-dark">Enter</span> to send, 
+                            <span class="badge bg-light text-dark">Ctrl+Enter</span> for new line, 
+                            <span class="badge bg-light text-dark">Ctrl+L</span> to clear chat
+                        </small>
+                    </div>
+                </div>
+                <!-- Messages will be appended here -->
+            </div>
+            
+            <!-- Input section -->
+            <div class="chat-footer">
+                <div class="input-group">
+                    <input type="text" id="messageInput" class="form-control" placeholder="Type your message... (Press Enter to send)" aria-label="Type your message">
+                    <button class="btn btn-primary" id="sendButton" title="Send message (Enter)">
+                        <i class="bi bi-send"></i>
+                    </button>
+                    <button class="btn btn-outline-secondary" id="clearButton" title="Clear conversation (Ctrl+L)">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+                <div class="d-flex justify-content-between mt-1">
+                    <small class="text-muted">
+                        <a href="#" id="testConnectionBtn" class="text-decoration-none">
+                            <i class="bi bi-lightning"></i> Test Connection
+                        </a>
+                    </small>
+                    <small class="text-muted">Press Ctrl+Enter for a new line</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.9/signalr.min.js"></script>
+    <!-- Add markdown-it for proper markdown to HTML conversion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/markdown-it/13.0.1/markdown-it.min.js"></script>
+    <script>
+        // Initialize markdown parser
+        const md = window.markdownit({
+            html: true,        // Enable HTML tags in source
+            xhtmlOut: true,    // Use '/' to close single tags (<br />)
+            breaks: true,      // Convert '\n' in paragraphs into <br>
+            linkify: true,     // Autoconvert URL-like text to links
+            typographer: true  // Enable some language-neutral replacement + quotes beautification
+        });
+
+        // Save the AI sender name from the model
+        const aiSenderName = "@Model.Name";
+        // Track raw markdown content for system messages
+        const markdownContentMap = new Map();
+        const activeMessageIds = new Map(); // Maps message ID to their container element and accumulated content
+        let messageCounter = 0;
+
+        // Initialize tooltips after the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+        });
+
+        // Helper function to convert markdown to HTML
+        function convertMarkdownToHtml(markdownText) {
+            try {
+                return md.render(markdownText);
+            } catch (error) {
+                console.error('Markdown conversion error:', error);
+                // Fallback: basic HTML conversion
+                return markdownText
+                    .replace(/\n\n/g, '</p><p>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/`(.*?)`/g, '<code>$1</code>');
+            }
+        }
+
+        // Helper function to append a message
+        function appendMessage(sender, message, alignment, streamingId = null) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const isSystem = sender !== "You";
+            
+            // Generate a unique ID for this message
+            const messageId = streamingId || `msg-${Date.now()}-${messageCounter++}`;
+
+            // For system messages, we need to handle both raw markdown and potential HTML
+            let htmlContent = message;
+            let rawMarkdown = message;
+
+            if (isSystem) {
+                // Check if the message is already HTML (contains HTML tags)
+                const hasHtmlTags = /<[^>]*>/.test(message);
+                
+                if (hasHtmlTags) {
+                    // If it's HTML, extract the text for markdown storage
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = message;
+                    rawMarkdown = tempDiv.textContent || tempDiv.innerText || '';
+                    htmlContent = message;
+                } else {
+                    // If it's markdown, convert to HTML
+                    rawMarkdown = message;
+                    htmlContent = convertMarkdownToHtml(message);
+                }
+                
+                // Store the raw markdown for copying
+                markdownContentMap.set(messageId, rawMarkdown);
+            }
+
+            // Always create a new message container for proper chat flow
+            const msgContainer = document.createElement('div');
+            msgContainer.classList.add('message-container', 'mb-3');
+            msgContainer.setAttribute('data-sender', sender);
+            msgContainer.setAttribute('data-message-id', messageId);
+
+            if (isSystem) {
+                msgContainer.classList.add('text-start');
+                
+                // Create sender label
+                const senderLabel = document.createElement('div');
+                senderLabel.className = 'sender-label mb-1';
+                senderLabel.innerHTML = `<span class="badge bg-primary">${sender}</span>`;
+                msgContainer.appendChild(senderLabel);
+
+                // Create message bubble
+                const msgBubble = document.createElement('div');
+                msgBubble.className = 'message-bubble system-message';
+                msgBubble.id = messageId;
+                msgBubble.innerHTML = htmlContent;
+                msgContainer.appendChild(msgBubble);
+
+                // Add copy button
+                const buttonContainer = document.createElement('div');
+                buttonContainer.className = 'message-actions mt-2';
+                const copyButton = document.createElement('button');
+                copyButton.className = 'btn btn-sm btn-outline-secondary copy-btn';
+                copyButton.innerHTML = '<i class="bi bi-clipboard"></i> Copy Markdown';
+                copyButton.setAttribute('data-message-id', messageId);
+                copyButton.setAttribute('title', 'Copy response in markdown format');
+                copyButton.onclick = function() { copyToClipboard(messageId); };
+                buttonContainer.appendChild(copyButton);
+                msgContainer.appendChild(buttonContainer);
+
+                // If this is a streaming message, store reference for later updates
+                if (streamingId) {
+                    activeMessageIds.set(streamingId, {
+                        container: msgContainer,
+                        messageElement: msgBubble,
+                        rawContent: rawMarkdown, // Store initial content
+                        accumulatedRawContent: rawMarkdown // Track accumulated raw content
+                    });
+                }
+            } else {
+                msgContainer.classList.add('text-end');
+                
+                // Create message bubble for user
+                const msgBubble = document.createElement('div');
+                msgBubble.className = 'message-bubble user-message ms-auto';
+                msgBubble.id = messageId;
+                msgBubble.textContent = message;
+                msgContainer.appendChild(msgBubble);
+
+                // Create sender label after message for user
+                const senderLabel = document.createElement('div');
+                senderLabel.className = 'sender-label mt-1 text-end';
+                senderLabel.innerHTML = `<span class="badge bg-secondary">${sender}</span>`;
+                msgContainer.appendChild(senderLabel);
+            }
+
+            messagesContainer.appendChild(msgContainer);
+
+            // Scroll to the bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Initialize any new tooltips
+            const tooltips = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltips.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        }
+
+        // Function to copy message markdown to clipboard
+        function copyToClipboard(messageId) {
+            const markdownContent = markdownContentMap.get(messageId);
+            if (markdownContent) {
+                navigator.clipboard.writeText(markdownContent).then(() => {
+                    // Visual feedback for copy action
+                    const copyBtn = document.querySelector(`button[data-message-id="${messageId}"]`);
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="bi bi-check-lg"></i> Copied!';
+                    copyBtn.classList.remove('btn-outline-secondary');
+                    copyBtn.classList.add('btn-success');
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                        copyBtn.classList.remove('btn-success');
+                        copyBtn.classList.add('btn-outline-secondary');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            }
+        }
+
+        // Function to append content to an existing message (FIXED for streaming)
+        function appendToExistingMessage(messageId, newContent) {
+            const msgInfo = activeMessageIds.get(messageId);
+            if (!msgInfo) return; // Safety check
+            
+            const { container, messageElement } = msgInfo;
+            
+            // IMPORTANT: Accumulate the raw content instead of replacing it
+            let accumulatedRawContent = msgInfo.accumulatedRawContent || msgInfo.rawContent || '';
+            accumulatedRawContent += newContent; // Append new content to existing
+            
+            // Check if the accumulated content is HTML or markdown
+            const hasHtmlTags = /<[^>]*>/.test(accumulatedRawContent);
+            let htmlContent;
+            
+            if (hasHtmlTags) {
+                // If it's HTML, use it directly
+                htmlContent = accumulatedRawContent;
+            } else {
+                // If it's markdown, convert to HTML
+                htmlContent = convertMarkdownToHtml(accumulatedRawContent);
+            }
+            
+            // Update the message content in the DOM
+            messageElement.innerHTML = htmlContent;
+            
+            // Update the markdown map with the accumulated raw content
+            markdownContentMap.set(messageId, accumulatedRawContent);
+            
+            // Update the stored info with accumulated content
+            activeMessageIds.set(messageId, {
+                container,
+                messageElement,
+                rawContent: msgInfo.rawContent, // Keep original
+                accumulatedRawContent: accumulatedRawContent // Update accumulated
+            });
+            
+            // Scroll to bottom to show latest content
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Establish the SignalR connection.
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/chatHub")
+            .withAutomaticReconnect([0, 2000, 5000, 10000, null])
+            .configureLogging(signalR.LogLevel.Information)
+            .build();
+            
+        // Start the connection and handle errors
+        connection.start()
+            .then(() => {
+                console.log("SignalR connection established successfully");
+                // Enable UI elements that depend on SignalR
+                document.getElementById('sendButton').disabled = false;
+                document.getElementById('messageInput').disabled = false;
+            })
+            .catch(err => {
+                console.error("Error establishing SignalR connection:", err);
+                // Show error message to user
+                const messagesContainer = document.getElementById('messagesContainer');
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger mt-3';
+                errorDiv.innerHTML = `<i class="bi bi-exclamation-triangle"></i> Error connecting to chat service: ${err.toString()}<br>Please refresh the page to try again.`;
+                messagesContainer.appendChild(errorDiv);
+                
+                // Disable UI elements that depend on SignalR
+                document.getElementById('sendButton').disabled = true;
+                document.getElementById('messageInput').disabled = true;
+            });
+            
+        // Add connection state change handling
+        connection.onreconnecting(error => {
+            console.warn("SignalR connection lost, attempting to reconnect...", error);
+            const messagesContainer = document.getElementById('messagesContainer');
+            const statusDiv = document.createElement('div');
+            statusDiv.id = 'connection-status';
+            statusDiv.className = 'alert alert-warning mt-3';
+            statusDiv.innerHTML = `<i class="bi bi-wifi"></i> Connection lost. Reconnecting...`;
+            messagesContainer.appendChild(statusDiv);
+        });
+        
+        connection.onreconnected(connectionId => {
+            console.log("SignalR connection reestablished", connectionId);
+            const statusDiv = document.getElementById('connection-status');
+            if (statusDiv) {
+                statusDiv.className = 'alert alert-success mt-3';
+                statusDiv.innerHTML = `<i class="bi bi-wifi"></i> Connection restored!`;
+                setTimeout(() => {
+                    statusDiv.remove();
+                }, 3000);
+            }
+        });
+
+        // Handle incoming messages with updated parameters
+        connection.on("ReceiveMessage", (user, message, conversationId, messageId, isAppend) => {
+            console.log(`Received message from ${user}:`, { 
+                message: message.substring(0, 100) + (message.length > 100 ? '...' : ''), 
+                conversationId, 
+                messageId, 
+                isAppend 
+            });
+            
+            // Determine sender and alignment.
+            const sender = (user === "System" || user === aiSenderName) ? aiSenderName : "You";
+            const alignment = (user === "System" || user === aiSenderName) ? 'text-start' : 'text-end';
+            
+            // Remove loading indicator when we receive a system message
+            removeLoadingIndicator();
+            
+            // For system messages that are part of a stream
+            if (messageId) {
+                if (isAppend && activeMessageIds.has(messageId)) {
+                    console.log("Appending to existing message:", messageId);
+                    // This is a continuation of an existing message - APPEND content
+                    appendToExistingMessage(messageId, message);
+                } else {
+                    console.log("New message with ID:", messageId);
+                    // This is a new message or the first chunk of a message
+                    appendMessage(sender, message, alignment, messageId);
+                }
+            } else {
+                console.log("Legacy format or single message without ID");
+                // Legacy format or single message
+                appendMessage(sender, message, alignment);
+            }
+        });
+
+        // Function to send a message via SignalR
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (message === "") return;
+            
+            // Check if SignalR connection is established
+            if (!connection || connection.state !== signalR.HubConnectionState.Connected) {
+                console.error('SignalR connection not established');
+                const messagesContainer = document.getElementById('messagesContainer');
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'alert alert-danger mt-3';
+                errorDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> SignalR connection not established. Please refresh the page.';
+                messagesContainer.appendChild(errorDiv);
+                return;
+            }
+            
+            // Hide welcome message if it exists
+            const welcomeMessage = document.querySelector('.welcome-message');
+            if (welcomeMessage) {
+                welcomeMessage.style.display = 'none';
+            }
+
+            // Show user message first
+            appendMessage("You", message, "text-end");
+
+            // Show loading indicator
+            showLoadingIndicator();
+            
+            // Set a timeout to detect if no response is received
+            const responseTimeout = setTimeout(() => {
+                removeLoadingIndicator();
+                
+                // Show error message
+                appendMessage(aiSenderName, "No response received. Please try again or check the server connection.", "text-start");
+            }, 30000); // 30 second timeout
+
+            // Clear the input field.
+            input.value = '';
+
+            // Send message directly via SignalR hub method
+            console.log('Sending message via SignalR hub method...');
+            connection.invoke("SendMessage", "You", message, null, aiSenderName)
+                .then(() => {
+                    console.log('SignalR SendMessage invoked successfully');
+                    // Clear the timeout since we successfully sent the message
+                    clearTimeout(responseTimeout);
+                })
+                .catch(err => {
+                    // Clear the timeout
+                    clearTimeout(responseTimeout);
+                    
+                    // Remove loading indicator
+                    removeLoadingIndicator();
+                    
+                    console.error('SignalR SendMessage failed:', err);
+                    // Show error message to user
+                    appendMessage("System", `SignalR Error: ${err.toString()}`, "text-start");
+                });
+        }
+
+        // Event listeners for the send button and Enter key.
+        document.getElementById('sendButton').addEventListener('click', sendMessage);
+        document.getElementById('messageInput').addEventListener('keydown', (event) => {
+            // Ctrl+Enter for new line
+            if (event.key === 'Enter' && event.ctrlKey) {
+                const input = document.getElementById('messageInput');
+                const cursorPos = input.selectionStart;
+                const textBefore = input.value.substring(0, cursorPos);
+                const textAfter = input.value.substring(cursorPos);
+                input.value = textBefore + '\n' + textAfter;
+                
+                // Move cursor after the new line
+                setTimeout(() => {
+                    input.selectionStart = input.selectionEnd = cursorPos + 1;
+                }, 0);
+                
+                event.preventDefault();
+            } 
+            // Enter (without Ctrl) to send message
+            else if (event.key === 'Enter' && !event.ctrlKey) {
+                sendMessage();
+                event.preventDefault();
+            }
+            // Ctrl+L to clear chat
+            else if (event.key === 'l' && event.ctrlKey) {
+                clearChat();
+                event.preventDefault();
+            }
+        });
+        
+        // Clear chat functionality
+        document.getElementById('clearButton').addEventListener('click', clearChat);
+
+        function clearChat() {
+            // Show confirmation dialog
+            if (confirm('Are you sure you want to clear the entire conversation?')) {
+                // Clear messages container
+                const messagesContainer = document.getElementById('messagesContainer');
+                
+                // Save the welcome message HTML
+                const welcomeMessageHtml = `
+                    <div class="welcome-message">
+                        <h4>Welcome to the Chat!</h4>
+                        <p class="mb-2">You're chatting with <strong>@Model.Name</strong></p>
+                        <p class="mb-4">@Model.Description</p>
+                        <div class="alert alert-info p-2">
+                            <small>
+                                <i class="bi bi-lightbulb"></i> <strong>Tip:</strong> Use the "Copy Markdown" button to copy responses in markdown format.
+                                <br>
+                                <i class="bi bi-keyboard"></i> <strong>Keyboard shortcuts:</strong> 
+                                <span class="badge bg-light text-dark">Enter</span> to send, 
+                                <span class="badge bg-light text-dark">Ctrl+Enter</span> for new line, 
+                                <span class="badge bg-light text-dark">Ctrl+L</span> to clear chat
+                            </small>
+                        </div>
+                    </div>
+                `;
+                
+                // Clear container and add welcome message back
+                messagesContainer.innerHTML = welcomeMessageHtml;
+                
+                // Clear markdown content map and active message IDs
+                markdownContentMap.clear();
+                activeMessageIds.clear();
+                messageCounter = 0;
+            }
+        }
+        
+        // Function to show loading indicator
+        function showLoadingIndicator() {
+            // Add a temporary loading message
+            appendMessage(aiSenderName, "Thinking...", "text-start", "loading-indicator");
+            const loadingMsg = document.querySelector('[data-message-id="loading-indicator"] .message-bubble');
+            if (loadingMsg) {
+                loadingMsg.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Thinking...';
+            }
+            
+            // Disable send button while processing
+            document.getElementById('sendButton').disabled = true;
+        }
+        
+        // Function to remove loading indicator
+        function removeLoadingIndicator() {
+            const loadingMessage = document.querySelector('[data-message-id="loading-indicator"]');
+            if (loadingMessage) {
+                loadingMessage.remove();
+            }
+            
+            // Re-enable send button
+            document.getElementById('sendButton').disabled = false;
+        }
+        
+        // Test connection functionality
+        document.getElementById('testConnectionBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show that we're testing
+            const testBtn = document.getElementById('testConnectionBtn');
+            const originalText = testBtn.innerHTML;
+            testBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Testing...';
+            
+            // Call SignalR test method directly
+            if (connection && connection.state === signalR.HubConnectionState.Connected) {
+                connection.invoke("SendTestMessage", "Test from chat interface!")
+                    .then(() => {
+                        console.log('Test message sent successfully');
+                        testBtn.innerHTML = '<i class="bi bi-check-circle"></i> Test Sent!';
+                        setTimeout(() => {
+                            testBtn.innerHTML = originalText;
+                        }, 3000);
+                    })
+                    .catch(err => {
+                        console.error('Test message failed:', err);
+                        testBtn.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Test Failed';
+                        setTimeout(() => {
+                            testBtn.innerHTML = originalText;
+                        }, 3000);
+                    });
+            } else {
+                // Fall back to HTTP test
+                fetch('/PromptSpark/EnhancedChat/health', { method: 'GET', credentials: 'same-origin' })
+                .then(response => {
+                    if (!response.ok) { throw new Error('Health check returned ' + response.status); }
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data || data.status !== 'healthy') { throw new Error('Server reported status: ' + (data && data.status)); }
+                    testBtn.innerHTML = '<i class="bi bi-check-circle"></i> Server reachable';
+                    setTimeout(() => { testBtn.innerHTML = originalText; }, 3000);
+                })
+                .catch(err => {
+                    console.error('Server check error:', err.toString());
+                    testBtn.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Server check failed';
+                    setTimeout(() => {
+                        testBtn.innerHTML = originalText;
+                    }, 3000);
+                });
+            }
+        });
+    </script>
+}

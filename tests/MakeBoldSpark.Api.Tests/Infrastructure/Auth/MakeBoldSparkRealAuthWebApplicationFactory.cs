@@ -59,6 +59,7 @@ public class MakeBoldSparkRealAuthWebApplicationFactory : WebApplicationFactory<
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
+        builder.UseSetting("WebSpark:DataRoot", Path.Combine(Path.GetTempPath(), "apispark-host-" + Guid.NewGuid().ToString("N"), "data"));
 
         builder.ConfigureAppConfiguration((_, config) =>
         {

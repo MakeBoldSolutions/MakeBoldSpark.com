@@ -9,13 +9,14 @@ public class RecipeImageService(RecipeDbContext dbContext) : IRecipeImageService
 {
     private bool disposedValue;
 
-    private static RecipeImage ConvertToEntity(RecipeImageModel recipeImageModel, RecipeImage? recipeImage = null)
+    private RecipeImage ConvertToEntity(RecipeImageModel recipeImageModel, RecipeImage? recipeImage = null)
     {
         recipeImage ??= new RecipeImage();
         recipeImage.FileName = recipeImageModel.FileName;
         recipeImage.FileDescription = recipeImageModel.FileDescription;
         recipeImage.DisplayOrder = recipeImageModel.DisplayOrder;
-        recipeImage.Id = recipeImageModel.Recipe.Id;
+        if (recipeImageModel.Recipe.Id > 0)
+            dbContext.Entry(recipeImage).Property<int>("RecipeId").CurrentValue = recipeImageModel.Recipe.Id;
         recipeImage.ImageData = recipeImageModel.ImageData;
         return recipeImage;
     }
@@ -43,6 +44,12 @@ public class RecipeImageService(RecipeDbContext dbContext) : IRecipeImageService
         var recipeImage = ConvertToEntity(recipeImageModel);
         dbContext.RecipeImage.Add(recipeImage);
         dbContext.SaveChanges();
+    }
+
+    public async Task AddRecipeImageAsync(RecipeImageModel recipeImageModel, CancellationToken cancellationToken = default)
+    {
+        dbContext.RecipeImage.Add(ConvertToEntity(recipeImageModel));
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
     public void DeleteRecipeImage(int id)

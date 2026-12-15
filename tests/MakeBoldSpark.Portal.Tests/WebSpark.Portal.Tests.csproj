@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="FluentAssertions" Version="8.11.0" />
+    <PackageReference Include="MailKit" Version="5.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="Moq" Version="4.21.0" />
+    <PackageReference Include="MSTest" Version="4.5.3" />
+    <PackageReference Include="NuGet.Packaging" Version="8.0.1" />
+    <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
+    <PackageReference Include="OpenTelemetry.Api" Version="1.22.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MakeBoldSpark.Api\MakeBoldSpark.Api.csproj" />
+    <ProjectReference Include="..\..\tools\PromptSpark.Recipe.Console\PromptSpark.Recipe.Console.csproj" Aliases="ModelsConsole" />
+    <ProjectReference Include="..\..\src\WebSpark.RecipeCookbook\WebSpark.RecipeCookbook.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Areas\AsyncSpark\Nasa\Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Using Include="FluentAssertions" />
+    <Using Include="Moq" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../src/MakeBoldSpark.Api/appsettings.json" Link="backend-settings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

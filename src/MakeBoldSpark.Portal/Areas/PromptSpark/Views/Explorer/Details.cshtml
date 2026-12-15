@@ -1,0 +1,425 @@
+@using PromptSpark.Domain.Models
+@using System.Globalization
+@model DefinitionTypeDto
+
+@{
+    // Use safe navigation with ?. and null-coalescing to ensure definitionType is valid.
+    var definitionType = Model?.DefinitionType ?? string.Empty;
+    var definitionTypeEncoded = System.Text.Encodings.Web.UrlEncoder.Default.Encode(definitionType);
+
+    var userPrompt = Model?.Prompts?.FirstOrDefault(w => w.UserPromptId == Model?.CurrentUserPromptId);
+
+    // Ensure CultureInfo is properly defined and text transformation is safe.
+    TextInfo textInfo = CultureInfo.InvariantCulture.TextInfo;
+    var displayDefinitionType = textInfo.ToTitleCase(definitionType.ToLowerInvariant());
+
+    // Set ViewData with encoded and safe values.
+    ViewData["Title"] = userPrompt != null ? 
+        $"Spark: {displayDefinitionType} - Prompt #{userPrompt.UserPromptId}" : 
+        $"Spark: {displayDefinitionType}";
+    
+    ViewData["Description"] = $"Explore the {displayDefinitionType} spark and its prompt variations. {Model?.Description ?? ""}";
+    ViewData["Keywords"] = "PromptSpark, AI Prompts, Machine Learning, GPT";
+
+    // Determine the appropriate icon for the output type
+    var sparkIcon = Model?.OutputType switch 
+    {
+        OutputType.Markdown => "bi bi-markdown",
+        OutputType.JSON => "bi bi-code-slash",
+        OutputType.HTML => "bi bi-filetype-html",
+        OutputType.Text => "bi bi-file-earmark-text",
+        _ => "bi bi-gear"
+    };
+
+    var outputTypeClass = $"ps-output-type-{Model?.OutputType.ToString().ToLower()}";
+}
+
+@section Styles {
+    <link href="/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="promptspark-explorer ps-workspace ps-preview">
+    <div class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width ps-workspace-title">
+            <!-- Breadcrumb Navigation -->
+            <div class="ps-breadcrumb-nav ps-page-breadcrumb">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="/">
+                                <i class="bi bi-house me-1"></i>Home
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="/PromptSpark">
+                                <i class="bi bi-stars me-1"></i>PromptSpark
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="@Url.Action("Index")">
+                                <i class="bi bi-search me-1"></i>Explorer
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">@displayDefinitionType</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <!-- Spark Title -->
+            <div class="ps-spark-title">
+                <div class="ps-spark-icon">
+                    <i class="@sparkIcon"></i>
+                </div>
+                <div>
+                    <span class="ps-workspace-kicker">PromptSpark</span>
+                    <h1 class="mb-2">@displayDefinitionType</h1>
+                    <span class="ps-output-type-badge-header">
+                        <i class="@sparkIcon"></i>
+                        @Model?.OutputType Format
+                    </span>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model?.Description))
+            {
+                <p class="lead mt-3 mb-0">@Model.Description</p>
+            }
+        </div>
+    </div>
+
+    <div class="ps-page-width ps-workspace-body">
+        @if (Model?.CurrentUserPromptId == 0)
+        {
+            <!-- Prompt List View -->
+            <div class="ps-content-card">
+                <div class="ps-content-card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-1">
+                                <i class="bi bi-chat-dots me-2"></i>
+                                User Prompts
+                            </h3>
+                            <p class="text-muted mb-0">
+                                Explore @(Model?.Prompts?.Count() ?? 0) different prompts for the @displayDefinitionType spark
+                            </p>
+                        </div>
+                        <a href="@Url.Action("Create", new { type = Model?.DefinitionType })" 
+                           class="btn btn-primary">
+                            <i class="bi bi-plus-lg me-1"></i>New Prompt
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="ps-content-card-body">
+                    @if (Model?.Prompts is not null && Model.Prompts.Any())
+                    {
+                        <div class="ps-prompt-list">
+                            @foreach (var item in Model.Prompts.OrderByDescending(p => p.Created))
+                            {
+                                if (item is null) continue;
+                                var displayText = item.UserPrompt.Length > 200 ? 
+                                    item.UserPrompt.Substring(0, 200) + "..." : 
+                                    item.UserPrompt;
+
+                                <a href="/PromptSpark/explorer/details/@definitionTypeEncoded?UserPromptId=@item.UserPromptId" 
+                                   class="ps-prompt-item">
+                                    
+                                    <div class="ps-prompt-meta">
+                                        <span>
+                                            <i class="bi bi-hash me-1"></i>
+                                            Prompt #@item.UserPromptId
+                                        </span>
+                                        <span>
+                                            <i class="bi bi-clock me-1"></i>
+                                            @item.Created.ToString("MMM dd, yyyy")
+                                        </span>
+                                        @if (item.DefinitionResponses.Any())
+                                        {
+                                            <span>
+                                                <i class="bi bi-reply me-1"></i>
+                                                @item.DefinitionResponses.Count responses
+                                            </span>
+                                        }
+                                    </div>
+                                    
+                                    <p class="ps-prompt-text">@displayText</p>
+                                    
+                                    <div class="ps-prompt-actions">
+                                        <button class="btn ps-btn-action btn-primary" 
+                                                title="View Details" 
+                                                onclick="event.stopPropagation()">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                        <button class="btn ps-btn-action btn-secondary" 
+                                                title="Copy Link" 
+                                                onclick="event.stopPropagation(); copyToClipboard(this)"
+                                                data-url="/PromptSpark/explorer/details/@definitionTypeEncoded?UserPromptId=@item.UserPromptId">
+                                            <i class="bi bi-link-45deg"></i>
+                                        </button>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="mb-3" style="font-size: 3rem; opacity: 0.3;">
+                                <i class="bi bi-chat-dots"></i>
+                            </div>
+                            <h4>No prompts yet</h4>
+                            <p class="text-muted">Be the first to create a prompt for this spark!</p>
+                            <a href="@Url.Action("Create", new { type = Model?.DefinitionType })" 
+                               class="btn btn-primary">
+                                <i class="bi bi-plus-lg me-1"></i>Create First Prompt
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else if (userPrompt is not null)
+        {
+            <!-- Individual Prompt Detail View -->
+            <div class="ps-user-prompt-detail">
+                <div class="ps-user-prompt-header">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3 class="mb-3">
+                                <i class="bi bi-chat-dots me-2"></i>
+                                Prompt #@userPrompt.UserPromptId
+                            </h3>
+                            <div class="ps-user-prompt-text">
+                                @userPrompt.UserPrompt
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <div class="d-flex flex-column gap-2">
+                                <small class="opacity-75">
+                                    <i class="bi bi-calendar me-1"></i>
+                                    Created @userPrompt.Created.ToString("MMM dd, yyyy")
+                                </small>
+                                <small class="opacity-75">
+                                    <i class="bi bi-clock me-1"></i>
+                                    Updated @userPrompt.Updated.ToString("MMM dd, yyyy")
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (userPrompt.DefinitionResponses?.Any() == true)
+                {
+                    <div class="ps-responses-section">
+                        <h4 class="mb-4">
+                            <i class="bi bi-robot me-2"></i>
+                            AI Responses (@userPrompt.DefinitionResponses.Count)
+                        </h4>
+                        
+                        <div class="accordion ps-response-accordion" id="responsesAccordion">
+                            @foreach (var (response, index) in userPrompt.DefinitionResponses.Select((r, i) => (r, i)))
+                            {
+                                var isFirst = index == 0;
+                                var collapseId = $"collapse{index}";
+                                var headingId = $"heading{index}";
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="@headingId">
+                                        <button class="accordion-button @(isFirst ? "" : "collapsed")" 
+                                                type="button" 
+                                                data-bs-toggle="collapse" 
+                                                data-bs-target="#@collapseId" 
+                                                aria-expanded="@(isFirst ? "true" : "false")" 
+                                                aria-controls="@collapseId">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="bi bi-robot"></i>
+                                                <span>@response?.GPTName</span>
+                                                <span class="badge bg-light text-dark ms-2">
+                                                    @response?.OutputType
+                                                </span>
+                                            </div>
+                                        </button>
+                                    </h2>
+                                    <div id="@collapseId" 
+                                         class="accordion-collapse collapse @(isFirst ? "show" : "")" 
+                                         aria-labelledby="@headingId"
+                                         data-bs-parent="#responsesAccordion">
+                                        
+                                        <div class="accordion-body">
+                                            <div class="ps-response-content">
+                                                @if (response is not null)
+                                                {
+                                                    @Html.Raw(response.ContentToString())
+                                                }
+                                            </div>
+                                            
+                                            <div class="ps-response-meta">
+                                                <div class="ps-meta-item">
+                                                    <div class="ps-meta-label">Total Tokens</div>
+                                                    <div class="ps-meta-value">@response?.TotalTokens.ToString("N0")</div>
+                                                </div>
+                                                <div class="ps-meta-item">
+                                                    <div class="ps-meta-label">Processing Time</div>
+                                                    <div class="ps-meta-value">@((response?.TimeMS / 1000.0)?.ToString("F2"))s</div>
+                                                </div>
+                                                <div class="ps-meta-item">
+                                                    <div class="ps-meta-label">Updated</div>
+                                                    <div class="ps-meta-value">@response?.Updated.ToString("MMM dd")</div>
+                                                </div>
+                                                <div class="ps-meta-item">
+                                                    <div class="ps-meta-label">Model</div>
+                                                    <div class="ps-meta-value">@response?.GPTName</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="ps-responses-section text-center py-5">
+                        <div class="mb-3" style="font-size: 3rem; opacity: 0.3;">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <h4>No responses yet</h4>
+                        <p class="text-muted">This prompt hasn't been processed by any AI variants yet.</p>
+                        <a href="@Url.Action("Refresh", "UserPrompts", new { id = userPrompt?.UserPromptId })" 
+                           class="btn btn-primary">
+                            <i class="bi bi-arrow-repeat me-1"></i>Generate Responses
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="ps-floating-actions">
+        @if (Model?.CurrentUserPromptId != 0)
+        {
+            <a href="/PromptSpark" 
+               class="ps-floating-btn ps-btn-info-float" 
+               title="PromptSpark Home">
+                <i class="bi bi-house"></i>
+            </a>
+            <a href="/PromptSpark/explorer/details/@definitionTypeEncoded" 
+               class="ps-floating-btn ps-btn-secondary-float" 
+               title="Back to Prompts">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <a href="@Url.Action("Refresh", "UserPrompts", new { id = userPrompt?.UserPromptId })" 
+               class="ps-floating-btn ps-btn-primary-float" 
+               title="Refresh Responses">
+                <i class="bi bi-arrow-repeat"></i>
+            </a>
+        }
+        else
+        {
+            <a href="/PromptSpark" 
+               class="ps-floating-btn ps-btn-info-float" 
+               title="PromptSpark Home">
+                <i class="bi bi-house"></i>
+            </a>
+            <a href="@Url.Action("Index")" 
+               class="ps-floating-btn ps-btn-secondary-float" 
+               title="Back to Explorer">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <a href="@Url.Action("Create", new { type = Model?.DefinitionType })" 
+               class="ps-floating-btn ps-btn-primary-float" 
+               title="Create New Prompt">
+                <i class="bi bi-plus-lg"></i>
+            </a>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips if Bootstrap is available
+            if (typeof bootstrap !== 'undefined') {
+                const tooltips = document.querySelectorAll('[title]');
+                tooltips.forEach(element => {
+                    new bootstrap.Tooltip(element);
+                });
+
+                // Initialize popovers
+                const popovers = document.querySelectorAll('[data-bs-toggle="popover"]');
+                popovers.forEach(element => {
+                    new bootstrap.Popover(element, { html: true });
+                });
+            }
+
+            // Initialize Prism.js if available
+            if (typeof Prism !== 'undefined') {
+                Prism.highlightAll();
+            }
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Escape key to go back
+                if (e.key === 'Escape') {
+                    const backButton = document.querySelector('.ps-floating-btn[title*="Back"]');
+                    if (backButton) {
+                        backButton.click();
+                    }
+                }
+                
+                // R key to refresh
+                if (e.key === 'r' && e.ctrlKey) {
+                    e.preventDefault();
+                    const refreshButton = document.querySelector('.ps-floating-btn[title*="Refresh"]');
+                    if (refreshButton) {
+                        refreshButton.click();
+                    }
+                }
+            });
+        });
+
+        // Copy to clipboard functionality
+        function copyToClipboard(button) {
+            const url = window.location.origin + button.dataset.url;
+            navigator.clipboard.writeText(url).then(function() {
+                // Visual feedback
+                const originalIcon = button.innerHTML;
+                button.innerHTML = '<i class="bi bi-check-lg"></i>';
+                button.classList.add('btn-success');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalIcon;
+                    button.classList.remove('btn-success');
+                }, 1000);
+            }).catch(function(err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+
+        // Enhanced accordion behavior
+        document.addEventListener('shown.bs.collapse', function(e) {
+            if (e.target.classList.contains('accordion-collapse')) {
+                e.target.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'nearest' 
+                });
+            }
+        });
+    </script>
+}

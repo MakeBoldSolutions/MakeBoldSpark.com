@@ -1,0 +1,56 @@
+name: Workflow explorer regression checks
+
+on:
+  pull_request:
+    paths:
+      - 'WebSpark.Portal/Areas/PromptSpark/Controllers/WorkflowController.cs'
+      - 'WebSpark.Portal/Areas/PromptSpark/Views/Workflow/Flowchart.cshtml'
+      - 'WebSpark.Portal/wwwroot/js/workflow-explorer.js'
+      - 'WebSpark.Portal/wwwroot/css/workflow-explorer.css'
+      - 'WebSpark.Portal/wwwroot/workflows/**'
+      - 'WebSpark.Portal/src/assets/workflows/**'
+      - 'tests/WorkflowExplorer.Tests/**'
+      - '.github/workflows/workflow-explorer-tests.yml'
+  push:
+    branches: ['design/promptspark-home-refresh', 'main']
+    paths:
+      - 'WebSpark.Portal/Areas/PromptSpark/Controllers/WorkflowController.cs'
+      - 'WebSpark.Portal/Areas/PromptSpark/Views/Workflow/Flowchart.cshtml'
+      - 'WebSpark.Portal/wwwroot/js/workflow-explorer.js'
+      - 'WebSpark.Portal/wwwroot/css/workflow-explorer.css'
+      - 'WebSpark.Portal/wwwroot/workflows/**'
+      - 'WebSpark.Portal/src/assets/workflows/**'
+      - 'tests/WorkflowExplorer.Tests/**'
+      - '.github/workflows/workflow-explorer-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-explorer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests/WorkflowExplorer.Tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/WorkflowExplorer.Tests/package-lock.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: workflow-explorer-failures
+          path: |
+            tests/WorkflowExplorer.Tests/playwright-report/
+            tests/WorkflowExplorer.Tests/test-results/
+          retention-days: 7

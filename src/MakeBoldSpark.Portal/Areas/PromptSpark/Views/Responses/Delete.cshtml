@@ -1,0 +1,36 @@
+@model DefinitionResponseDto
+
+@{
+    ViewData["Title"] = "Delete Response";
+}
+
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <span class="ps-workspace-kicker">Response</span>
+            <h1 class="ps-workspace-title">Delete Response</h1>
+            <p>This action permanently removes the record below and cannot be undone.</p>
+        </div>
+        <div class="ps-workspace-actions">
+            <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel">
+            <h2 class="h4 mb-3">Are you sure you want to delete this?</h2>
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(m => m.GPTName)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(m => m.GPTName)</dd>
+                <dt class="col-sm-3">@Html.DisplayNameFor(m => m.UserPrompt)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(m => m.UserPrompt)</dd>
+                <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Updated)</dt>
+                <dd class="col-sm-9">@Model.Updated.ToString("g")</dd>
+            </dl>
+            <form asp-action="Delete" asp-route-id="@Model.ResponseId" method="post">
+                <input type="hidden" name="id" value="@Model.ResponseId" />
+                <input type="submit" value="Delete" class="btn btn-danger" />
+                <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+            </form>
+        </section>
+    </div>
+</div>

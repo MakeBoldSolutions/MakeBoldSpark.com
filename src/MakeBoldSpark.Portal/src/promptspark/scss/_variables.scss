@@ -1,0 +1,273 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * PromptSpark Design System Variables                        * *
+// * * Modern purple-based color scheme and design tokens        * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+:root {
+    // Primary Purple Brand Colors
+    --ps-primary: #982407;
+    --ps-primary-rgb: 152, 36, 7;
+    --ps-primary-hover: #731b05;
+    --ps-primary-active: #5a1504;
+    --ps-primary-light: #b8512f;
+    --ps-primary-dark: #4a1103;
+
+    // Secondary Accent Colors
+    --ps-secondary: #040605;
+    --ps-secondary-rgb: 4, 6, 5;
+    --ps-accent: #731b05;
+    --ps-accent-rgb: 115, 27, 5;
+
+    // Semantic Colors
+    --ps-success: #2f6b4f;
+    --ps-warning: #b7791f;
+    --ps-danger: #b3261e;
+    --ps-info: #2a5d73;
+
+    // Grayscale Palette
+    --ps-white: #fffdfa;
+    --ps-gray-50: #f8f6f2;
+    --ps-gray-100: #f1ece5;
+    --ps-gray-200: #e3dcd1;
+    --ps-gray-300: #cbc5bc;
+    --ps-gray-400: #a39d94;
+    --ps-gray-500: #716e69;
+    --ps-gray-600: #57554e;
+    --ps-gray-700: #3a3a36;
+    --ps-gray-800: #20211e;
+    --ps-gray-900: #0b0c0b;
+    --ps-black: #040605;
+
+    // Gradient Definitions
+    --ps-gradient-primary: linear-gradient(135deg, var(--ps-primary) 0%, var(--ps-primary-light) 100%);
+    --ps-gradient-secondary: linear-gradient(135deg, var(--ps-secondary) 0%, var(--ps-info) 100%);
+    --ps-gradient-accent: linear-gradient(135deg, var(--ps-accent) 0%, #b8512f 100%);
+    --ps-gradient-soft: linear-gradient(135deg, var(--ps-gray-50) 0%, var(--ps-white) 100%);
+    --ps-gradient-bg: linear-gradient(135deg, 
+        rgba(var(--ps-primary-rgb), 0.1) 0%, 
+        rgba(var(--ps-secondary-rgb), 0.05) 50%,
+        rgba(var(--ps-accent-rgb), 0.1) 100%);
+
+    // Typography Scale
+    --ps-font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --ps-font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --ps-font-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, monospace;
+    
+    --ps-text-xs: 0.75rem;
+    --ps-text-sm: 0.875rem;
+    --ps-text-base: 1rem;
+    --ps-text-lg: 1.125rem;
+    --ps-text-xl: 1.25rem;
+    --ps-text-2xl: 1.5rem;
+    --ps-text-3xl: 1.875rem;
+    --ps-text-4xl: 2.25rem;
+    --ps-text-5xl: 3rem;
+    --ps-text-6xl: 3.75rem;
+
+    --ps-font-thin: 100;
+    --ps-font-light: 300;
+    --ps-font-normal: 400;
+    --ps-font-medium: 500;
+    --ps-font-semibold: 600;
+    --ps-font-bold: 700;
+    --ps-font-extrabold: 800;
+    --ps-font-black: 900;
+
+    --ps-leading-none: 1;
+    --ps-leading-tight: 1.25;
+    --ps-leading-snug: 1.375;
+    --ps-leading-normal: 1.5;
+    --ps-leading-relaxed: 1.625;
+    --ps-leading-loose: 2;
+
+    // Spacing Scale
+    --ps-space-0: 0;
+    --ps-space-1: 0.25rem;
+    --ps-space-2: 0.5rem;
+    --ps-space-3: 0.75rem;
+    --ps-space-4: 1rem;
+    --ps-space-5: 1.25rem;
+    --ps-space-6: 1.5rem;
+    --ps-space-8: 2rem;
+    --ps-space-10: 2.5rem;
+    --ps-space-12: 3rem;
+    --ps-space-14: 3.5rem;
+    --ps-space-16: 4rem;
+    --ps-space-20: 5rem;
+    --ps-space-24: 6rem;
+    --ps-space-32: 8rem;
+
+    // Border Radius Scale
+    --ps-radius-none: 0;
+    --ps-radius-sm: 0.125rem;
+    --ps-radius-base: 0.25rem;
+    --ps-radius-md: 0.375rem;
+    --ps-radius-lg: 0.5rem;
+    --ps-radius-xl: 0.75rem;
+    --ps-radius-2xl: 1rem;
+    --ps-radius-3xl: 1.5rem;
+    --ps-radius-full: 9999px;
+
+    // Shadow System
+    --ps-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --ps-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --ps-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --ps-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --ps-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --ps-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --ps-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+    --ps-shadow-colored: 0 10px 15px -3px rgba(var(--ps-primary-rgb), 0.2), 0 4px 6px -2px rgba(var(--ps-primary-rgb), 0.1);
+
+    // Z-Index Scale
+    --ps-z-0: 0;
+    --ps-z-10: 10;
+    --ps-z-20: 20;
+    --ps-z-30: 30;
+    --ps-z-40: 40;
+    --ps-z-50: 50;
+    --ps-z-auto: auto;
+
+    // Transition Presets
+    --ps-transition-none: none;
+    --ps-transition-all: all 150ms ease-in-out;
+    --ps-transition-base: all 200ms ease-in-out;
+    --ps-transition-fast: all 100ms ease-in-out;
+    --ps-transition-slow: all 300ms ease-in-out;
+    --ps-transition-bounce: all 250ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    // LEGACY ORANGE COLOR OVERRIDES - Force purple theme
+    --orange-50: var(--ps-primary);
+    --orange-100: var(--ps-primary);
+    --orange-200: var(--ps-primary);
+    --orange-300: var(--ps-primary);
+    --orange-400: var(--ps-primary);
+    --orange-500: var(--ps-primary);
+    --orange-600: var(--ps-primary);
+    --orange-700: var(--ps-primary-hover);
+    --orange-800: var(--ps-primary-active);
+    --orange-900: var(--ps-primary-dark);
+    --bs-orange: var(--ps-primary);
+    --orange: var(--ps-primary);
+    --color-orange: var(--ps-primary);
+    --color-orange-light: var(--ps-primary-light);
+    --color-orange-dark: var(--ps-primary-dark);
+}
+
+// Animation Keyframes
+@keyframes ps-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ps-slide-up {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes ps-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes ps-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ps-bounce {
+    0%, 20%, 53%, 80%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    40%, 43% {
+        transform: translate3d(0, -30px, 0);
+    }
+    70% {
+        transform: translate3d(0, -15px, 0);
+    }
+    90% {
+        transform: translate3d(0, -4px, 0);
+    }
+}
+
+@keyframes ps-float {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(180deg);
+    }
+}
+
+// Global Orange Color Class Overrides - Force purple theme
+.orange,
+.text-orange,
+.text-orange-500,
+.text-orange-600,
+.text-orange-700 {
+    color: var(--ps-primary) !important;
+}
+
+.bg-orange,
+.bg-orange-500,
+.bg-orange-600,
+.bg-orange-700 {
+    background-color: var(--ps-primary) !important;
+}
+
+.border-orange,
+.border-orange-500,
+.border-orange-600,
+.border-orange-700 {
+    border-color: var(--ps-primary) !important;
+}
+
+.btn-orange,
+.btn-outline-orange {
+    --bs-btn-color: white;
+    --bs-btn-bg: var(--ps-primary);
+    --bs-btn-border-color: var(--ps-primary);
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: var(--ps-primary-hover);
+    --bs-btn-hover-border-color: var(--ps-primary-hover);
+    --bs-btn-focus-shadow-rgb: var(--ps-primary-rgb);
+    --bs-btn-active-color: white;
+    --bs-btn-active-bg: var(--ps-primary-active);
+    --bs-btn-active-border-color: var(--ps-primary-active);
+}
+
+.alert-orange {
+    --bs-alert-color: var(--ps-primary);
+    --bs-alert-bg: rgba(var(--ps-primary-rgb), 0.1);
+    --bs-alert-border-color: rgba(var(--ps-primary-rgb), 0.2);
+}
+
+.gradient-orange,
+.bg-gradient-orange {
+    background: var(--ps-gradient-primary) !important;
+}
+
+.orange-primary { color: var(--ps-primary) !important; }
+.orange-secondary { color: var(--ps-secondary) !important; }
+.orange-accent { color: var(--ps-accent) !important; }

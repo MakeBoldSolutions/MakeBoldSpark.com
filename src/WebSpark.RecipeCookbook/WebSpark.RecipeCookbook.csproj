@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Deterministic>true</Deterministic>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="itext" Version="9.8.1.1" />
+    <PackageReference Include="itext.bouncy-castle-adapter" Version="9.8.1.1" />
+    <PackageReference Include="MailKit" Version="5.1.0" />
+    <PackageReference Include="OpenTelemetry.Api" Version="1.22.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <PackageReference Include="WebSpark.HttpClientUtility" Version="5.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MakeBoldSpark.Recipe\MakeBoldSpark.Recipe.csproj" />
+  </ItemGroup>
+</Project>

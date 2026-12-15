@@ -81,9 +81,11 @@ Features/
   RecipeEndpointTests.cs
   RecipeMaintenanceEndpointTests.cs
  CmsHostingTests.cs
+ ImportedStoreStartupTests.cs
  LocalSetupTests.cs
  RecipeClientHostingTests.cs
  SwaggerAvailabilityTests.cs
+ WebSparkDataPreparationTests.cs
 Infrastructure/
  Auth/
   AuthorizationBoundaryTests.cs
@@ -124,38 +126,85 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
  MakeBoldSpark.Api/obj/Debug/net11.0/ref/MakeBoldSpark.Api.dll
  MakeBoldSpark.Cms/obj/Debug/net11.0/ref/MakeBoldSpark.Cms.dll
  MakeBoldSpark.Core/obj/Debug/net11.0/ref/MakeBoldSpark.Core.dll
+ MakeBoldSpark.Portal/obj/Debug/net11.0/ref/WebSpark.Portal.dll
  MakeBoldSpark.Recipe.Client/obj/Debug/net11.0/ref/MakeBoldSpark.Recipe.Client.dll
  MakeBoldSpark.Recipe/obj/Debug/net11.0/ref/MakeBoldSpark.Recipe.dll
+ PromptSpark.Domain/obj/Debug/net11.0/ref/PromptSpark.Domain.dll
+ TriviaSpark.Domain/obj/Debug/net11.0/ref/TriviaSpark.Domain.dll
+ TriviaSpark.JShow/obj/Debug/net11.0/ref/TriviaSpark.JShow.dll
+ WebSpark.RecipeCookbook/obj/Debug/net11.0/ref/WebSpark.RecipeCookbook.dll
+ WebSpark.UserIdentity/obj/Debug/net11.0/ref/WebSpark.UserIdentity.dll
 <NUGET>/
  anglesharp/1.5.2/lib/net10.0/AngleSharp.dll
+ apache.arrow/14.0.2/lib/net6.0/Apache.Arrow.dll
  apitestspark/5.2.0/lib/net11.0/ApiTestSpark.dll
- azure.core/1.53.0/lib/net10.0/Azure.Core.dll
+ azure.ai.openai/2.9.0-beta.1/lib/net10.0/Azure.AI.OpenAI.dll
+ azure.core/1.63.0/lib/net10.0/Azure.Core.dll
  azure.identity/1.21.0/lib/net10.0/Azure.Identity.dll
+ azure.monitor.opentelemetry.exporter/1.10.0/lib/net10.0/Azure.Monitor.OpenTelemetry.Exporter.dll
  bouncycastle.cryptography/2.7.0/lib/net6.0/BouncyCastle.Cryptography.dll
+ csvhelper/34.1.0/lib/net10.0/CsvHelper.dll
+ htmlagilitypack/1.13.1/lib/net8.0/HtmlAgilityPack.dll
  humanizer.core/3.0.10/lib/net10.0/Humanizer.dll
+ itext.bouncy-castle-adapter/9.8.1.1/lib/netstandard2.0/itext.bouncy-castle-adapter.dll
+ itext.commons/9.8.1.1/lib/netstandard2.0/itext.commons.dll
+ itext/9.8.1.1/lib/netstandard2.0/
+  itext.barcodes.dll
+  itext.bouncy-castle-connector.dll
+  itext.forms.dll
+  itext.io.dll
+  itext.kernel.dll
+  itext.layout.dll
+  itext.pdfa.dll
+  itext.pdfua.dll
+  itext.sign.dll
+  itext.styledxmlparser.dll
+  itext.svg.dll
  json.more.net/3.1.1/lib/net11.0/Json.More.dll
  jsonpointer.net/7.1.1/lib/net11.0/JsonPointer.Net.dll
  jsonschema.net/9.7.3/lib/net11.0/JsonSchema.Net.dll
  mailkit/5.1.0/lib/net10.0/MailKit.dll
  markdig/1.6.0/lib/net10.0/Markdig.dll
- microsoft.applicationinsights/2.23.0/lib/netstandard2.0/Microsoft.ApplicationInsights.dll
+ microsoft.applicationinsights.aspnetcore/3.2.0/lib/net10.0/Microsoft.ApplicationInsights.AspNetCore.dll
+ microsoft.applicationinsights/3.2.0/lib/net10.0/Microsoft.ApplicationInsights.dll
  microsoft.aspnetcore.authentication.jwtbearer/11.0.1/lib/net11.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
  microsoft.aspnetcore.diagnostics.entityframeworkcore/11.0.1/lib/net11.0/Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.dll
+ microsoft.aspnetcore.identity.entityframeworkcore/11.0.1/lib/net11.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+ microsoft.aspnetcore.identity.ui/11.0.1/lib/net11.0/Microsoft.AspNetCore.Identity.UI.dll
  microsoft.aspnetcore.mvc.testing/11.0.1/lib/net11.0/Microsoft.AspNetCore.Mvc.Testing.dll
  microsoft.aspnetcore.openapi/11.0.1/lib/net11.0/Microsoft.AspNetCore.OpenApi.dll
  microsoft.aspnetcore.testhost/11.0.1/lib/net11.0/Microsoft.AspNetCore.TestHost.dll
- microsoft.bcl.asyncinterfaces/10.0.3/lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll
+ microsoft.bcl.asyncinterfaces/10.0.10/lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll
  microsoft.bcl.cryptography/11.0.1/lib/net11.0/Microsoft.Bcl.Cryptography.dll
+ microsoft.bcl.hashcode/1.1.1/ref/netcoreapp2.1/Microsoft.Bcl.HashCode.dll
  microsoft.build.framework/18.13.1/ref/net11.0/Microsoft.Build.Framework.dll
  microsoft.build.tasks.core/18.13.1/ref/net11.0/Microsoft.Build.Tasks.Core.dll
  microsoft.build.utilities.core/18.13.1/ref/net11.0/Microsoft.Build.Utilities.Core.dll
  microsoft.build/18.13.1/ref/net11.0/Microsoft.Build.dll
+ microsoft.codeanalysis.common/5.12.0/lib/net10.0/Microsoft.CodeAnalysis.dll
+ microsoft.codeanalysis.csharp.features/5.12.0/lib/net10.0/Microsoft.CodeAnalysis.CSharp.Features.dll
+ microsoft.codeanalysis.csharp.workspaces/5.12.0/lib/net10.0/Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+ microsoft.codeanalysis.csharp/5.12.0/lib/net10.0/Microsoft.CodeAnalysis.CSharp.dll
+ microsoft.codeanalysis.elfie/1.0.0/lib/netstandard2.0/Microsoft.CodeAnalysis.Elfie.dll
+ microsoft.codeanalysis.features/5.12.0/lib/net10.0/Microsoft.CodeAnalysis.Features.dll
+ microsoft.codeanalysis.scripting.common/5.12.0/lib/net10.0/Microsoft.CodeAnalysis.Scripting.dll
+ microsoft.codeanalysis.workspaces.common/5.12.0/lib/net10.0/Microsoft.CodeAnalysis.Workspaces.dll
+ microsoft.codeanalysis.workspaces.msbuild/5.12.0/lib/net10.0/
+  Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+  Microsoft.CodeAnalysis.Workspaces.MSBuild.Contracts.dll
+  Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
  microsoft.codecoverage/18.13.0/lib/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll
+ microsoft.data.analysis/0.24.0/lib/net8.0/Microsoft.Data.Analysis.dll
  microsoft.data.sqlite.core/11.0.1/lib/net10.0/Microsoft.Data.Sqlite.dll
+ microsoft.diasymreader/2.2.10/lib/net10.0/Microsoft.DiaSymReader.dll
+ microsoft.dotnet.platformabstractions/1.1.0/lib/netstandard1.3/Microsoft.DotNet.PlatformAbstractions.dll
  microsoft.entityframeworkcore.abstractions/11.0.1/lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll
  microsoft.entityframeworkcore.relational/11.0.1/lib/net11.0/Microsoft.EntityFrameworkCore.Relational.dll
  microsoft.entityframeworkcore.sqlite.core/11.0.1/lib/net11.0/Microsoft.EntityFrameworkCore.Sqlite.dll
  microsoft.entityframeworkcore/11.0.1/lib/net11.0/Microsoft.EntityFrameworkCore.dll
+ microsoft.extensions.ai.abstractions/10.5.2/lib/net10.0/Microsoft.Extensions.AI.Abstractions.dll
+ microsoft.extensions.ai.openai/10.5.0/lib/net10.0/Microsoft.Extensions.AI.OpenAI.dll
+ microsoft.extensions.ai/10.5.0/lib/net10.0/Microsoft.Extensions.AI.dll
  microsoft.extensions.ambientmetadata.application/11.1.0/lib/net11.0/Microsoft.Extensions.AmbientMetadata.Application.dll
  microsoft.extensions.caching.hybrid/11.1.0/lib/net11.0/Microsoft.Extensions.Caching.Hybrid.dll
  microsoft.extensions.compliance.abstractions/11.1.0/lib/net11.0/Microsoft.Extensions.Compliance.Abstractions.dll
@@ -163,21 +212,29 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
  microsoft.extensions.dependencyinjection.autoactivation/11.1.0/lib/net11.0/Microsoft.Extensions.DependencyInjection.AutoActivation.dll
  microsoft.extensions.dependencymodel/11.0.1/lib/net11.0/Microsoft.Extensions.DependencyModel.dll
  microsoft.extensions.diagnostics.exceptionsummarization/11.1.0/lib/net11.0/Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll
+ microsoft.extensions.diagnostics.healthchecks.entityframeworkcore/11.0.1/lib/net11.0/Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.dll
  microsoft.extensions.http.diagnostics/11.1.0/lib/net11.0/Microsoft.Extensions.Http.Diagnostics.dll
  microsoft.extensions.http.resilience/11.1.0/lib/net11.0/Microsoft.Extensions.Http.Resilience.dll
  microsoft.extensions.resilience/11.1.0/lib/net11.0/Microsoft.Extensions.Resilience.dll
  microsoft.extensions.telemetry.abstractions/11.1.0/lib/net11.0/Microsoft.Extensions.Telemetry.Abstractions.dll
  microsoft.extensions.telemetry/11.1.0/lib/net11.0/Microsoft.Extensions.Telemetry.dll
- microsoft.identity.client.extensions.msal/4.83.1/lib/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
- microsoft.identity.client/4.83.1/lib/net8.0/Microsoft.Identity.Client.dll
+ microsoft.extensions.vectordata.abstractions/10.5.2/lib/net10.0/Microsoft.Extensions.VectorData.Abstractions.dll
+ microsoft.identity.client.extensions.msal/4.90.0/lib/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+ microsoft.identity.client/4.90.0/lib/net8.0/Microsoft.Identity.Client.dll
  microsoft.identitymodel.abstractions/8.19.2/lib/net10.0/Microsoft.IdentityModel.Abstractions.dll
  microsoft.identitymodel.jsonwebtokens/8.19.2/lib/net10.0/Microsoft.IdentityModel.JsonWebTokens.dll
  microsoft.identitymodel.logging/8.19.2/lib/net10.0/Microsoft.IdentityModel.Logging.dll
  microsoft.identitymodel.protocols.openidconnect/8.19.2/lib/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
  microsoft.identitymodel.protocols/8.19.2/lib/net10.0/Microsoft.IdentityModel.Protocols.dll
  microsoft.identitymodel.tokens/8.19.2/lib/net10.0/Microsoft.IdentityModel.Tokens.dll
+ microsoft.ml.dataview/6.0.0/lib/netstandard2.0/Microsoft.ML.DataView.dll
  microsoft.net.stringtools/18.13.1/ref/net11.0/Microsoft.NET.StringTools.dll
  microsoft.openapi/3.11.1/lib/net8.0/Microsoft.OpenApi.dll
+ microsoft.semantickernel.abstractions/1.83.0/lib/net10.0/Microsoft.SemanticKernel.Abstractions.dll
+ microsoft.semantickernel.connectors.azureopenai/1.83.0/lib/net10.0/Microsoft.SemanticKernel.Connectors.AzureOpenAI.dll
+ microsoft.semantickernel.connectors.openai/1.83.0/lib/net10.0/Microsoft.SemanticKernel.Connectors.OpenAI.dll
+ microsoft.semantickernel.core/1.83.0/lib/net10.0/Microsoft.SemanticKernel.Core.dll
+ microsoft.semantickernel/1.83.0/lib/net10.0/Microsoft.SemanticKernel.dll
  microsoft.syndicationfeed.readerwriter/1.0.2/lib/netstandard1.3/Microsoft.SyndicationFeed.ReaderWriter.dll
  microsoft.testing.extensions.telemetry/2.5.3/lib/net9.0/Microsoft.Testing.Extensions.Telemetry.dll
  microsoft.testing.extensions.trxreport.abstractions/2.5.3/lib/net9.0/Microsoft.Testing.Extensions.TrxReport.Abstractions.dll
@@ -192,6 +249,7 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
   Microsoft.VisualStudio.TestPlatform.Common.dll
   Microsoft.VisualStudio.TestPlatform.ObjectModel.dll
   testhost.dll
+ microsoft.visualstudio.solutionpersistence/1.0.52/lib/net8.0/Microsoft.VisualStudio.SolutionPersistence.dll
  microsoft.win32.systemevents/11.0.1/lib/net11.0/Microsoft.Win32.SystemEvents.dll
  mimekit.core/5.1.0/lib/net10.0/MimeKit.Core.dll
  mimekit.cryptography/5.1.0/lib/net10.0/MimeKit.Cryptography.dll
@@ -203,20 +261,35 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
   lib/net9.0/MSTest.TestFramework.dll
  netcore.mailkit/2.1.0/lib/netstandard2.1/NETCore.MailKit.dll
  newtonsoft.json/13.0.4/lib/net6.0/Newtonsoft.Json.dll
+ nuget.common/8.0.1/lib/net10.0/NuGet.Common.dll
+ nuget.configuration/8.0.1/lib/net10.0/NuGet.Configuration.dll
+ nuget.frameworks/8.0.1/lib/net10.0/NuGet.Frameworks.dll
+ nuget.packaging/8.0.1/lib/net10.0/NuGet.Packaging.dll
+ nuget.protocol/8.0.1/lib/net10.0/NuGet.Protocol.dll
+ nuget.versioning/8.0.1/lib/net10.0/NuGet.Versioning.dll
+ openai/2.10.0/lib/net10.0/OpenAI.dll
  opentelemetry.api.providerbuilderextensions/1.22.0/lib/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll
  opentelemetry.api/1.22.0/lib/net11.0/OpenTelemetry.Api.dll
  opentelemetry.exporter.opentelemetryprotocol/1.22.0/lib/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll
+ opentelemetry.extensions.hosting/1.19.1/lib/net10.0/OpenTelemetry.Extensions.Hosting.dll
+ opentelemetry.instrumentation.aspnetcore/1.19.0/lib/net10.0/OpenTelemetry.Instrumentation.AspNetCore.dll
+ opentelemetry.instrumentation.http/1.19.0/lib/net10.0/OpenTelemetry.Instrumentation.Http.dll
+ opentelemetry.instrumentation.sqlclient/1.19.0/lib/net10.0/OpenTelemetry.Instrumentation.SqlClient.dll
+ opentelemetry.persistentstorage.abstractions/1.1.1/lib/net10.0/OpenTelemetry.PersistentStorage.Abstractions.dll
+ opentelemetry.persistentstorage.filesystem/1.1.1/lib/net10.0/OpenTelemetry.PersistentStorage.FileSystem.dll
  opentelemetry/1.22.0/lib/net11.0/OpenTelemetry.dll
  polly.core/8.9.1/lib/net10.0/Polly.Core.dll
  polly.extensions/8.7.0/lib/net8.0/Polly.Extensions.dll
  polly.ratelimiting/8.7.0/lib/net8.0/Polly.RateLimiting.dll
  polly/8.9.1/lib/net10.0/Polly.dll
  reversemarkdown/6.4.1/lib/net10.0/ReverseMarkdown.dll
+ scalar.aspnetcore/3.5.0/lib/net11.0/Scalar.AspNetCore.dll
  serilog.aspnetcore/11.0.1/lib/net11.0/Serilog.AspNetCore.dll
  serilog.extensions.hosting/11.0.1/lib/net11.0/Serilog.Extensions.Hosting.dll
  serilog.extensions.logging/11.0.1/lib/net11.0/Serilog.Extensions.Logging.dll
  serilog.formatting.compact/3.1.0/lib/net10.0/Serilog.Formatting.Compact.dll
  serilog.settings.configuration/11.0.1/lib/net11.0/Serilog.Settings.Configuration.dll
+ serilog.sinks.async/2.2.0/lib/net10.0/Serilog.Sinks.Async.dll
  serilog.sinks.console/6.1.2/lib/net10.0/Serilog.Sinks.Console.dll
  serilog.sinks.debug/3.0.1/lib/net10.0/Serilog.Sinks.Debug.dll
  serilog.sinks.file/8.0.0/lib/net10.0/Serilog.Sinks.File.dll
@@ -224,8 +297,13 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
  sqlitepclraw.config.e_sqlite3/3.0.5/lib/net8.0/SQLitePCLRaw.batteries_v2.dll
  sqlitepclraw.core/3.0.5/lib/net8.0/SQLitePCLRaw.core.dll
  sqlitepclraw.provider.e_sqlite3/3.0.5/lib/net8.0/SQLitePCLRaw.provider.e_sqlite3.dll
- system.clientmodel/1.10.0/lib/net10.0/System.ClientModel.dll
+ system.clientmodel/1.16.0/lib/net10.0/System.ClientModel.dll
  system.codedom/10.0.14/lib/net10.0/System.CodeDom.dll
+ system.composition.attributedmodel/10.0.10/lib/net10.0/System.Composition.AttributedModel.dll
+ system.composition.convention/10.0.10/lib/net10.0/System.Composition.Convention.dll
+ system.composition.hosting/10.0.10/lib/net10.0/System.Composition.Hosting.dll
+ system.composition.runtime/10.0.10/lib/net10.0/System.Composition.Runtime.dll
+ system.composition.typedparts/10.0.10/lib/net10.0/System.Composition.TypedParts.dll
  system.configuration.configurationmanager/10.0.14/lib/net10.0/System.Configuration.ConfigurationManager.dll
  system.drawing.common/11.0.1/lib/net11.0/
   System.Drawing.Common.dll
@@ -233,20 +311,27 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
   System.Private.Windows.GdiPlus.dll
  system.formats.nrbf/10.0.14/lib/net10.0/System.Formats.Nrbf.dll
  system.identitymodel.tokens.jwt/8.19.2/lib/net10.0/System.IdentityModel.Tokens.Jwt.dll
- system.memory.data/10.0.3/lib/net10.0/System.Memory.Data.dll
+ system.memory.data/10.0.10/lib/net10.0/System.Memory.Data.dll
+ system.numerics.tensors/10.0.10/lib/net10.0/System.Numerics.Tensors.dll
  system.reflection.metadataloadcontext/10.0.14/lib/net10.0/System.Reflection.MetadataLoadContext.dll
  system.resources.extensions/10.0.14/lib/net10.0/System.Resources.Extensions.dll
  system.security.cryptography.protecteddata/10.0.14/lib/net10.0/System.Security.Cryptography.ProtectedData.dll
  system.servicemodel.syndication/11.0.1/lib/net11.0/System.ServiceModel.Syndication.dll
+ webspark.httpclientutility.crawler/5.2.0/lib/net11.0/WebSpark.HttpClientUtility.Crawler.dll
  webspark.httpclientutility/5.2.0/lib/net11.0/WebSpark.HttpClientUtility.dll
+ westwind.aspnetcore.markdown/3.41.0/lib/net10.0/Westwind.AspNetCore.Markdown.dll
 
 [analyzerReferences]
 <NETSDK>/Sdks/Microsoft.NET.Sdk/analyzers/
  Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll
  Microsoft.CodeAnalysis.NetAnalyzers.dll
 <NUGET>/
+ csvhelper/34.1.0/analyzers/dotnet/cs/CsvHelper.Generators.dll
  humanizer.core/3.0.10/analyzers/dotnet/roslyn4.14/cs/Humanizer.Analyzers.dll
  microsoft.aspnetcore.openapi/11.0.1/analyzers/dotnet/cs/Microsoft.AspNetCore.OpenApi.SourceGenerators.dll
+ microsoft.codeanalysis.analyzers/5.9.0/analyzers/dotnet/cs/
+  Microsoft.CodeAnalysis.Analyzers.dll
+  Microsoft.CodeAnalysis.CSharp.Analyzers.dll
  microsoft.entityframeworkcore.analyzers/11.0.1/analyzers/dotnet/cs/Microsoft.EntityFrameworkCore.Analyzers.dll
  microsoft.extensions.telemetry.abstractions/11.1.0/analyzers/dotnet/cs/
   Microsoft.Gen.Logging.dll
@@ -254,7 +339,7 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
  mstest.analyzers/4.5.3/analyzers/dotnet/cs/
   MSTest.Analyzers.CodeFixes.dll
   MSTest.Analyzers.dll
- system.clientmodel/1.10.0/analyzers/dotnet/cs/System.ClientModel.SourceGeneration.dll
+ system.clientmodel/1.16.0/analyzers/dotnet/cs/System.ClientModel.SourceGeneration.dll
 
 [sdkAnalyzerConfigPolicy]
 Microsoft.NET.Sdk/analyzers
@@ -268,8 +353,14 @@ obj/Debug/net11.0/MakeBoldSpark.Api.Tests.GeneratedMSBuildEditorConfig.editorcon
  MakeBoldSpark.Api/MakeBoldSpark.Api.csproj
  MakeBoldSpark.Cms/MakeBoldSpark.Cms.csproj
  MakeBoldSpark.Core/MakeBoldSpark.Core.csproj
+ MakeBoldSpark.Portal/MakeBoldSpark.Portal.csproj
  MakeBoldSpark.Recipe.Client/MakeBoldSpark.Recipe.Client.csproj
  MakeBoldSpark.Recipe/MakeBoldSpark.Recipe.csproj
+ PromptSpark.Domain/PromptSpark.Domain.csproj
+ TriviaSpark.Domain/TriviaSpark.Domain.csproj
+ TriviaSpark.JShow/TriviaSpark.JShow.csproj
+ WebSpark.RecipeCookbook/WebSpark.RecipeCookbook.csproj
+ WebSpark.UserIdentity/WebSpark.UserIdentity.csproj
 
 [capabilities]
 CrossPlatformExecutable

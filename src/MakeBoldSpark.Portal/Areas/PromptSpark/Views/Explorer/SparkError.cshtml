@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Spark unavailable";
+    var message = ViewBag.ErrorMessage as string ?? "Unable to load spark details. Please try again later.";
+    var sparkName = ViewBag.SparkName?.ToString();
+}
+
+<div class="ps-workspace ps-preview">
+    <section class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width ps-workspace-title">
+            <span class="ps-workspace-kicker">PromptSpark / Explorer</span>
+            <h1>Spark unavailable</h1>
+        </div>
+    </section>
+    <div class="ps-page-width ps-workspace-body">
+        <div class="ps-workspace-panel" role="alert">
+            <p>@message</p>
+            @if (!string.IsNullOrEmpty(sparkName))
+            {
+                <p class="text-muted">Requested spark: @sparkName</p>
+            }
+            <div class="ps-workspace-actions">
+                <a class="ps-button ps-button-primary" href="@Url.Action("Index", "Explorer", new { area = "PromptSpark" })">Back to Explorer</a>
+            </div>
+        </div>
+    </div>
+</div>

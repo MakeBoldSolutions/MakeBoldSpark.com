@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MakeBoldSpark.Portal\MakeBoldSpark.Portal.csproj" />
     <ProjectReference Include="..\MakeBoldSpark.Cms\MakeBoldSpark.Cms.csproj" />
     <ProjectReference Include="..\MakeBoldSpark.Core\MakeBoldSpark.Core.csproj" />
     <ProjectReference Include="..\MakeBoldSpark.Recipe\MakeBoldSpark.Recipe.csproj" />
@@ -36,8 +37,12 @@
   <ItemGroup>
     <PackageReference Update="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Remove="Data/**;logs/**" />
+    <None Remove="Data/**;logs/**" />
+  </ItemGroup>
 
-  <Target Name="BuildStaticContent" BeforeTargets="Build">
+  <Target Name="BuildStaticContent" BeforeTargets="Build" Condition="'$(SkipNpmBuild)' != 'true'">
     <!-- Validated for the current Windows workstation flow; re-verify before a CI/Kudu build-from-source deployment path is introduced. -->
     <Exec Command="npm ci" WorkingDirectory="$(MSBuildProjectDirectory)\..\MakeBoldSpark.Web" />
     <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)\..\MakeBoldSpark.Web" />

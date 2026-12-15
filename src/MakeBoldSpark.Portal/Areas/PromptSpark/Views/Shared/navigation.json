@@ -1,0 +1,20 @@
+{
+  "menuItems": [
+    {
+      "role": "anonymous",
+      "text": "Explore Sparks",
+      "url": "/PromptSpark/Explorer",
+      "icon": "bi bi-search",
+      "description": "A Spark in Prompt Spark defines the core behavior and output expectations for Large Language Models, detailing requirements and guidelines for evaluating different implementations or variants.",
+      "keywords": "explore, search, library"
+    },
+    { "role": "anonymous", "text": "Workflow Chat", "url": "/PromptSpark/Workflow", "icon": "bi bi-diagram-3" },
+    { "role": "anonymous", "group": "Chat", "text": "Variant Chat", "url": "/PromptSpark/ChatCompletion", "icon": "bi bi-chat-square-text" },
+    { "role": "anonymous", "group": "Chat", "text": "Enhanced Chat", "url": "/PromptSpark/EnhancedChat", "icon": "bi bi-stars" },
+    { "role": "admin", "group": "Manage", "text": "Core Sparks", "url": "/PromptSpark/DefinitionTypes", "icon": "bi bi-lightbulb" },
+    { "role": "admin", "group": "Manage", "text": "Spark Variants", "url": "/PromptSpark/Definitions", "icon": "bi bi-sliders" },
+    { "role": "admin", "group": "Manage", "text": "User Prompts", "url": "/PromptSpark/UserPrompts", "icon": "bi bi-person-lines-fill" },
+    { "role": "admin", "group": "Manage", "text": "Responses", "url": "/PromptSpark/Responses", "icon": "bi bi-card-text" },
+    { "role": "anonymous", "text": "Learn More", "url": "/PromptSpark/Home/LearnMore", "icon": "bi bi-info-circle" }
+  ]
+}

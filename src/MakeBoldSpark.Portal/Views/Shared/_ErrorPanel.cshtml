@@ -1,0 +1,30 @@
+@* Shared error layout. Pass via ViewData: Code, Heading, Lead, Detail *@
+@{
+    var code = ViewData["Code"] as string ?? "Error";
+    var heading = ViewData["Heading"] as string ?? "Something went wrong";
+    var lead = ViewData["Lead"] as string ?? "";
+    var detail = ViewData["Detail"] as string ?? "";
+}
+<div class="site-error">
+    <div class="site-panel">
+        <span class="site-eyebrow">@code</span>
+        <div class="site-error-code" aria-hidden="true">@code</div>
+        <h1 class="h2 mt-2">@heading</h1>
+        @if (!string.IsNullOrEmpty(lead))
+        {
+            <p class="lead">@lead</p>
+        }
+        @if (!string.IsNullOrEmpty(detail))
+        {
+            <p class="text-muted">@detail</p>
+        }
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Go back
+            </a>
+            <a href="/" class="btn btn-primary">
+                <i class="bi bi-house me-1"></i> Home page
+            </a>
+        </div>
+    </div>
+</div>

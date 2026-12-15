@@ -1,0 +1,20 @@
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.Mvc.RazorPages;
+global using Microsoft.AspNetCore.WebUtilities;
+global using Microsoft.EntityFrameworkCore;
+global using System.Text;
+global using MakeBoldSpark.Core.Models.ViewModels;
+global using WebSpark.Portal.Utilities;
+global using WebSpark.UserIdentity.Data;
+
+global using Microsoft.AspNetCore.Http;
+global using Microsoft.AspNetCore.RateLimiting;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Hosting;
+global using Microsoft.Extensions.Logging;
+global using Microsoft.AspNetCore.Hosting;
+global using Microsoft.AspNetCore.Builder;
+global using Microsoft.AspNetCore.Routing;

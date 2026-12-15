@@ -1,0 +1,182 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Navigation Test Component Styles                           * *
+// * * Modern sticky navigation matching PromptSpark design       * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-navigation-test {
+    font-family: var(--ps-font-family);
+    background: var(--ps-bg-gradient);
+    min-height: 100vh;
+    
+    .navigation {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 2rem 1rem;
+        border-radius: 0 var(--ps-border-radius-lg) var(--ps-border-radius-lg) 0;
+        box-shadow: var(--ps-shadow-md);
+        border-right: 1px solid rgba(0, 0, 0, 0.1);
+        
+        .nav {
+            gap: 0.5rem;
+        }
+        
+        .nav-link {
+            padding: 1rem 1.5rem;
+            color: var(--ps-primary);
+            border-radius: var(--ps-border-radius-sm);
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--ps-transition);
+            background: transparent;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            
+            &::before {
+                content: '';
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: var(--ps-primary);
+                opacity: 0.5;
+                transition: var(--ps-transition);
+            }
+
+            &:hover {
+                color: var(--ps-primary-dark);
+                background: rgba(152, 36, 7, 0.1);
+                transform: translateX(4px);
+                
+                &::before {
+                    opacity: 1;
+                    transform: scale(1.5);
+                }
+            }
+            
+            &.active {
+                background: var(--ps-primary-gradient);
+                color: white;
+                box-shadow: var(--ps-shadow-sm);
+                
+                &::before {
+                    background: white;
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    .content {
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: var(--ps-border-radius);
+        margin: 1rem;
+        box-shadow: var(--ps-shadow-sm);
+    }
+
+    .content-section {
+        margin-bottom: 4rem;
+        padding: 2rem;
+        background: white;
+        border-radius: var(--ps-border-radius);
+        box-shadow: var(--ps-shadow-sm);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        
+        h2 {
+            color: var(--ps-primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(152, 36, 7, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            
+            &::before {
+                content: '';
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--ps-primary-gradient);
+            }
+        }
+        
+        h3 {
+            color: var(--ps-primary-dark);
+            font-weight: 500;
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        p {
+            line-height: 1.6;
+            color: #3a3a36;
+            margin-bottom: 1rem;
+            
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+        
+        // Add some visual interest to content
+        &:nth-child(even) {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+        
+        &:hover {
+            box-shadow: var(--ps-shadow-md);
+            transform: translateY(-2px);
+            transition: var(--ps-transition);
+        }
+    }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+    .ps-navigation-test {
+        .navigation {
+            position: static;
+            height: auto;
+            border-radius: var(--ps-border-radius);
+            margin-bottom: 1rem;
+            
+            .nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+                
+                .nav-link {
+                    white-space: nowrap;
+                    min-width: auto;
+                }
+            }
+        }
+        
+        .content {
+            margin: 0.5rem;
+            padding: 1rem;
+        }
+        
+        .content-section {
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .ps-navigation-test {
+        .content-section {
+            padding: 1rem;
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    }
+}

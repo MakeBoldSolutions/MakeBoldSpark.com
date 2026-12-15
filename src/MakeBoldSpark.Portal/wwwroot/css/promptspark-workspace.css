@@ -1,0 +1,145 @@
+/* Shared layout for active PromptSpark Razor pages. Brand tokens come from brand-refresh.css. */
+.promptspark-area > header.ps-header {
+    position: relative;
+    top: auto;
+    height: auto;
+    width: 100%;
+}
+.promptspark-area .ps-workspace header {
+    position: static;
+    top: auto;
+    height: auto;
+    width: auto;
+    z-index: auto;
+}
+.promptspark-area > footer.site-footer {
+    height: auto;
+    bottom: auto;
+    z-index: auto;
+    flex-shrink: 0;
+}
+.promptspark-area .ps-site-navigation .navbar-toggler-icon {
+    filter: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23040605' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+.promptspark-area .ps-workspace {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 3vw, 40px);
+    color: var(--brand-ink);
+    background: transparent;
+    min-width: 0;
+}
+.ps-workspace-main, .ps-workspace-content, .ps-workspace-page { min-width: 0; padding: 0; }
+.promptspark-area .ps-workspace .ps-page-width { width: 100%; max-width: none; padding-right: 0; padding-left: 0; }
+.promptspark-area .ps-workspace-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: clamp(36px, 5vw, 72px) 0 36px;
+    margin-bottom: 0;
+    background: transparent;
+    border-bottom: 1px solid var(--brand-line);
+    box-shadow: none;
+    text-align: left;
+}
+.promptspark-area .ps-workspace-header.ps-page-hero { display: block; }
+.ps-workspace-kicker {
+    display: block;
+    margin: 0 0 18px;
+    color: var(--brand-brick);
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.promptspark-area .ps-workspace-header h1 {
+    margin: 0 0 18px;
+    color: var(--brand-ink);
+    font-size: clamp(2.2rem, 4.8vw, 4.75rem);
+    letter-spacing: -.065em;
+    line-height: 1.06;
+    overflow-wrap: anywhere;
+}
+.ps-workspace-heading-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
+.ps-workspace-intro, .ps-workspace-header .lead { max-width: 720px; margin: 0; color: var(--brand-muted); font-size: 1.08rem; line-height: 1.6; }
+.ps-workspace-count { padding: 0 0 0 30px; border-left: 1px solid var(--brand-line); }
+.ps-workspace-count strong { display: block; font-size: 3.6rem; color: var(--brand-brick); letter-spacing: -.06em; line-height: 1; }
+.ps-workspace-count span { display: block; margin-top: 9px; color: var(--brand-muted); font-size: .82rem; }
+.promptspark-area .ps-workspace-body { padding: 36px 0 64px; min-width: 0; }
+.ps-workspace-toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.ps-workspace-toolbar h2 { margin: 0; font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.ps-workspace-toolbar .ps-workspace-kicker { margin-bottom: 10px; }
+.ps-workspace-text-link { font-weight: 600; }
+.ps-workspace-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ps-workspace-panel { min-width: 0; padding: clamp(18px, 3vw, 32px); border: 1px solid var(--brand-line); background: var(--brand-paper-soft); margin-bottom: 24px; border-radius: 2px; }
+.ps-workspace-workflow-list { border-top: 1px solid var(--brand-line); }
+.ps-workspace-workflow-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--brand-line); }
+.ps-workspace-row-number { align-self: start; padding-top: 7px; color: var(--brand-brick); font-size: .82rem; font-weight: 700; }
+.ps-workspace-workflow-info { min-width: 0; }
+.ps-workspace-workflow-info h3 { font-size: 1.5rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+.ps-workspace-workflow-info p { display: flex; flex-wrap: wrap; gap: 12px; color: var(--brand-muted); margin: 0; font-size: .82rem; }
+.ps-workspace-workflow-info code { color: var(--brand-brick); overflow-wrap: anywhere; }
+.ps-workspace-note { margin-top: 48px; max-width: 750px; }
+.ps-workspace-note h2 { font-size: 1.65rem; }
+.ps-workspace-note p { color: var(--brand-muted); }
+.ps-workspace-empty { padding-top: 40px; padding-bottom: 40px; }
+.ps-workspace-empty p { max-width: 680px; }
+.ps-workspace .table-responsive { max-width: 100%; overflow-x: auto; }
+.ps-workspace .table { margin-bottom: 0; }
+.ps-workspace .table thead th { font-size: .73rem; text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid var(--brand-ink); color: var(--brand-muted); }
+.ps-workspace .table td { padding-top: 16px; padding-bottom: 16px; }
+.ps-workspace .form-group, .ps-workspace .ps-form-group { margin-bottom: 20px; }
+.ps-workspace .form-control, .ps-workspace .form-select { border-radius: 2px; border-color: var(--brand-line); min-height: 44px; background-color: var(--brand-paper-soft); }
+.ps-workspace textarea.form-control { min-height: 130px; }
+.ps-workspace .form-control:focus, .ps-workspace .form-select:focus { border-color: var(--brand-brick); box-shadow: 0 0 0 3px rgba(152,36,7,.12); }
+.ps-workspace .btn { border-radius: 2px; font-weight: 600; transition: background-color .15s ease, border-color .15s ease; }
+.ps-workspace a:focus-visible, .ps-workspace button:focus-visible { outline: 3px solid var(--brand-brick); outline-offset: 4px; }
+.ps-workspace .ps-content-card, .ps-workspace .card { border-radius: 2px; box-shadow: none; border-color: var(--brand-line); }
+.ps-workspace .ps-content-card-header { background: var(--brand-paper-soft); border-bottom: 1px solid var(--brand-line); }
+.ps-workspace-header .ps-spark-icon { display: none; }
+.ps-workspace-header .ps-spark-title { margin: 0; }
+.ps-workspace-header .ps-breadcrumb-nav { margin-bottom: 20px; background: transparent; }
+.ps-workspace-header .ps-output-type-badge-header { color: var(--brand-brick); background: transparent; padding-left: 0; }
+.promptspark-area .site-nav-toggle { display: inline-flex; align-items: center; gap: .4rem; background: transparent; border: 0; }
+.promptspark-area .site-nav-toggle .bi { font-size: .7rem; transition: transform .15s ease; }
+.promptspark-area .site-nav-toggle[aria-expanded="true"] .bi { transform: rotate(180deg); }
+.promptspark-area .site-area-navbar .nav-link:focus-visible { outline: 3px solid var(--brand-brick); outline-offset: 2px; }
+.promptspark-area .site-area-navbar .dropdown-menu { min-width: 13rem; padding: .4rem 0; }
+.promptspark-area .site-area-navbar .dropdown-item { display: flex; align-items: center; gap: .65rem; padding: .55rem 1rem; font-size: .92rem; font-weight: 600; }
+.promptspark-area .site-nav-heading { margin-top: 1rem; padding-bottom: .25rem; border-bottom: 1px solid var(--brand-line); color: var(--brand-brick); font-size: .8rem; font-weight: 700; }
+.promptspark-area .site-area-navbar .navbar-brand { flex-shrink: 0; }
+.ps-workspace .tree > .list-group { margin: 0; }
+.ps-workspace .tree .list-group .list-group { margin-left: 15px; border-left: 2px solid var(--brand-line); }
+@media (max-width: 991px) {
+    .ps-workspace-workflow-row { grid-template-columns: 36px minmax(0, 1fr); gap: 16px; }
+    .ps-workspace-workflow-row .ps-workspace-actions { grid-column: 2; }
+}
+@media (max-width: 575px) {
+    .ps-workspace-heading-row { grid-template-columns: 1fr; gap: 24px; }
+    .ps-workspace-count { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--brand-line); }
+    .ps-workspace-count strong { font-size: 2.7rem; }
+    .ps-workspace-count span { margin-top: 4px; }
+    .ps-workspace-workflow-row { grid-template-columns: 1fr; }
+    .ps-workspace-row-number { padding-top: 0; }
+    .ps-workspace-workflow-row .ps-workspace-actions { grid-column: 1; }
+    .ps-workspace-actions .btn { white-space: normal; }
+    .ps-workspace .tree .list-group .list-group { margin-left: 6px; }
+    .ps-workspace .ps-content-card-body { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ps-workspace *, .ps-workspace *::before, .ps-workspace *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* Shared bar linking a workflow's chat, map, outline and editor. */
+.ps-workflow-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; padding-top: 22px; border-bottom: 1px solid var(--brand-line); }
+.ps-workflow-name { padding-bottom: 10px; }
+.ps-workflow-name a { display: block; font-size: .85rem; font-weight: 600; }
+.ps-workflow-name strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.ps-workflow-tabs { display: flex; gap: 4px; max-width: 100%; overflow-x: auto; }
+.ps-workflow-tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 3px solid transparent; color: var(--brand-ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ps-workflow-tabs a:hover, .ps-workflow-tabs a.active { color: var(--brand-brick); }
+.ps-workflow-tabs a.active { border-bottom-color: var(--brand-brick); }
+.promptspark-area .ps-workflow-bar-wide { width: min(1380px, calc(100% - 48px)); max-width: none; padding: 0; }

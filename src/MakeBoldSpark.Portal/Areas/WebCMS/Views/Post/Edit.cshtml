@@ -1,0 +1,532 @@
+@model MakeBoldSpark.Core.Data.Post
+@{
+    ViewData["Title"] = "Edit Post";
+    var authors = ViewData["Authors"] as IEnumerable<MakeBoldSpark.Core.Models.AuthorItem> ?? Enumerable.Empty<MakeBoldSpark.Core.Models.AuthorItem>();
+    var categories = ViewData["Categories"] as IEnumerable<MakeBoldSpark.Core.Models.CategoryItem> ?? Enumerable.Empty<MakeBoldSpark.Core.Models.CategoryItem>();
+    var postCategories = ViewData["PostCategories"] as IEnumerable<MakeBoldSpark.Core.Models.CategoryItem> ?? Enumerable.Empty<MakeBoldSpark.Core.Models.CategoryItem>();
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Posts</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Edit</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-pencil-square text-primary me-2"></i>
+                        Edit Post
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Modify your blog post: <strong>@Model.Title</strong>
+                    </p>
+                </div>
+                <div>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-eye me-1"></i> View
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Posts
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        @Html.HiddenFor(m => m.CreatedDate)
+        
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-pencil-square text-primary me-2"></i>
+                            Post Content
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label fw-bold">Title *</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter post title" maxlength="160">
+                            <div class="form-text">The main title of your post (max 160 characters)</div>
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter a brief description of your post" maxlength="450"></textarea>
+                            <div class="form-text">Brief summary that appears in previews and search results (max 450 characters)</div>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <!-- Slug -->
+                        <div class="mb-3">
+                            <label asp-for="Slug" class="form-label fw-bold">URL Slug</label>
+                            <div class="input-group">
+                                <input asp-for="Slug" class="form-control" placeholder="auto-generated-from-title" maxlength="160">
+                                <button type="button" class="btn btn-outline-secondary" id="regenerate-slug">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Regenerate
+                                </button>
+                            </div>
+                            <div class="form-text">URL-friendly version of the title</div>
+                            <span asp-validation-for="Slug" class="text-danger"></span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="mb-3">
+                            <label asp-for="Content" class="form-label fw-bold">Content *</label>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div></div>
+                                <div class="btn-group" role="group" aria-label="Content tools">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertMarkdown('**', '**', 'Bold text')">
+                                        <i class="bi bi-type-bold"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertMarkdown('*', '*', 'Italic text')">
+                                        <i class="bi bi-type-italic"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertMarkdown('## ', '', 'Heading')">
+                                        <i class="bi bi-type-h2"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertMarkdown('[', '](url)', 'Link text')">
+                                        <i class="bi bi-link-45deg"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertMarkdown('![', '](image-url)', 'Alt text')">
+                                        <i class="bi bi-image"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea asp-for="Content" class="form-control" rows="15" placeholder="Write your post content using Markdown formatting..."></textarea>
+                            <div class="form-text">
+                                You can use <strong>Markdown</strong> for formatting:
+                                <code>**bold**</code>, <code>*italic*</code>, <code># Heading</code>, <code>[link](url)</code>, <code>![image](url)</code>
+                            </div>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+
+                        <!-- Cover Image -->
+                        <div class="mb-3">
+                            <label asp-for="Cover" class="form-label fw-bold">Cover Image URL</label>
+                            <input asp-for="Cover" class="form-control" placeholder="https://example.com/image.jpg" maxlength="160">
+                            <div class="form-text">Optional cover image for your post</div>
+                            <span asp-validation-for="Cover" class="text-danger"></span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.Cover))
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Cover Image Preview</label>
+                                <div class="border rounded p-2">
+                                    <img src="@Model.Cover" alt="Cover preview" class="img-fluid rounded" style="max-height: 200px;">
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                @if (categories.Any())
+                {
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="bi bi-tags text-success me-2"></i>
+                                Categories
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-text mb-3">Select categories that best describe your post content:</div>
+                            <div class="row">
+                                @foreach (var category in categories)
+                                {
+                                    <div class="col-md-6 col-lg-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="CategoryIds" value="@category.Id" id="category-@category.Id"
+                                                   @(postCategories.Any(pc => pc.Id == category.Id) ? "checked" : "")>
+                                            <label class="form-check-label" for="category-@category.Id">
+                                                @category.Category
+                                                @if (category.PostCount > 0)
+                                                {
+                                                    <small class="text-muted">(@category.PostCount posts)</small>
+                                                }
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Post Status -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-info-circle text-info me-2"></i>
+                            Post Status
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span>Current Status:</span>
+                            @if (Model.Published > DateTime.MinValue)
+                            {
+                                <span class="badge bg-success fs-6">Published</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark fs-6">Draft</span>
+                            }
+                        </div>
+                        
+                        @if (Model.IsFeatured)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>Featured:</span>
+                                <span class="badge bg-info fs-6">
+                                    <i class="bi bi-star-fill me-1"></i> Yes
+                                </span>
+                            </div>
+                        }
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span>Created:</span>
+                            <span class="text-muted">@Model.CreatedDate.ToString("MMM dd, yyyy")</span>
+                        </div>
+                        
+                        @if (Model.UpdatedDate > Model.CreatedDate)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span>Last Modified:</span>
+                                <span class="text-muted">@Model.UpdatedDate.ToString("MMM dd, yyyy")</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Publishing Options -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-gear text-secondary me-2"></i>
+                            Publishing Options
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <!-- Author -->
+                        <div class="mb-3">
+                            <label asp-for="AuthorId" class="form-label fw-bold">Author</label>
+                            <select asp-for="AuthorId" class="form-select">
+                                <option value="0">Select an author...</option>
+                                @foreach (var author in authors)
+                                {
+                                    <option value="@author.Id" selected="@(author.Id == Model.AuthorId)">@author.DisplayName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="AuthorId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Post Type -->
+                        <div class="mb-3">
+                            <label asp-for="PostType" class="form-label fw-bold">Post Type</label>
+                            <select asp-for="PostType" class="form-select">
+                                <option value="@PostType.Post" selected="@(Model.PostType == PostType.Post)">Blog Post</option>
+                                <option value="@PostType.Page" selected="@(Model.PostType == PostType.Page)">Static Page</option>
+                            </select>
+                            <span asp-validation-for="PostType" class="text-danger"></span>
+                        </div>
+
+                        <!-- Featured -->
+                        <div class="form-check mb-3">
+                            <input asp-for="IsFeatured" class="form-check-input" type="checkbox">
+                            <label asp-for="IsFeatured" class="form-check-label fw-bold">
+                                <i class="bi bi-star text-warning me-1"></i>
+                                Featured Post
+                            </label>
+                            <div class="form-text">Featured posts appear prominently on the blog homepage</div>
+                        </div>
+
+                        <!-- Publish Date -->
+                        <div class="mb-3">
+                            <label asp-for="Published" class="form-label fw-bold">Publish Date</label>
+                            <input asp-for="Published" type="datetime-local" class="form-control" 
+                                   value="@(Model.Published > DateTime.MinValue ? Model.Published.ToString("yyyy-MM-ddTHH:mm") : "")">
+                            <div class="form-text">Set to future date to schedule publication</div>
+                            <span asp-validation-for="Published" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Preview -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-search text-info me-2"></i>
+                            SEO Preview
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="seo-preview" id="seo-preview">
+                            <div class="seo-title text-primary mb-1">
+                                <span id="preview-title">@Model.Title</span>
+                            </div>
+                            <div class="seo-url text-success small mb-1">
+                                <span>yoursite.com/blog/</span><span id="preview-slug">@Model.Slug</span>
+                            </div>
+                            <div class="seo-description text-muted small">
+                                <span id="preview-description">@Model.Description</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3 pt-3 border-top">
+                            <div class="row text-center">
+                                <div class="col">
+                                    <div class="small text-muted">Title</div>
+                                    <span id="title-count" class="badge bg-secondary">@Model.Title.Length</span>
+                                </div>
+                                <div class="col">
+                                    <div class="small text-muted">Description</div>
+                                    <span id="description-count" class="badge bg-secondary">@Model.Description.Length</span>
+                                </div>
+                                <div class="col">
+                                    <div class="small text-muted">Content</div>
+                                    <span id="content-count" class="badge bg-secondary">@(Model.Content?.Length ?? 0)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-lightning text-warning me-2"></i>
+                            Quick Actions
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-info" onclick="previewContent()">
+                                <i class="bi bi-eye me-1"></i> Preview Content
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="saveAsDraft()">
+                                <i class="bi bi-save me-1"></i> Save as Draft
+                            </button>
+                            @if (Model.Published <= DateTime.MinValue)
+                            {
+                                <button type="button" class="btn btn-outline-success" onclick="publishNow()">
+                                    <i class="bi bi-rocket me-1"></i> Publish Now
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancel
+                    </a>
+                    <div>
+                        <button type="submit" name="action" value="save" class="btn btn-primary me-2">
+                            <i class="bi bi-save me-1"></i> Save Changes
+                        </button>
+                        <button type="submit" name="action" value="save-and-publish" class="btn btn-success">
+                            <i class="bi bi-rocket me-1"></i> Save & Publish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Preview Modal -->
+<div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">
+                    <i class="bi bi-eye me-2"></i>
+                    Content Preview
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="preview-content" class="content-preview">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Auto-update slug when title changes (only if slug is empty or matches old title)
+            let originalTitle = $('#Title').val();
+            $('#Title').on('input', function() {
+                var title = $(this).val();
+                var currentSlug = $('#Slug').val();
+                
+                // Update slug if it's empty or if it matches the original title's slug
+                if (!currentSlug || currentSlug === generateSlug(originalTitle)) {
+                    $('#Slug').val(generateSlug(title));
+                }
+                
+                updateSEOPreview();
+            });
+            
+            // Regenerate slug button
+            $('#regenerate-slug').on('click', function() {
+                var title = $('#Title').val();
+                $('#Slug').val(generateSlug(title));
+                updateSEOPreview();
+            });
+
+            // Update SEO preview
+            function updateSEOPreview() {
+                var title = $('#Title').val() || 'Your Post Title';
+                var slug = $('#Slug').val() || 'your-post-slug';
+                var description = $('#Description').val() || 'Your post description will appear here...';
+                
+                $('#preview-title').text(title);
+                $('#preview-slug').text(slug);
+                $('#preview-description').text(description);
+                
+                // Update character counts
+                $('#title-count').text($('#Title').val().length)
+                    .removeClass('bg-secondary bg-success bg-warning bg-danger')
+                    .addClass(getCountBadgeClass($('#Title').val().length, 60));
+                
+                $('#description-count').text($('#Description').val().length)
+                    .removeClass('bg-secondary bg-success bg-warning bg-danger')
+                    .addClass(getCountBadgeClass($('#Description').val().length, 160));
+                
+                $('#content-count').text($('#Content').val().length)
+                    .removeClass('bg-secondary bg-success bg-warning bg-danger')
+                    .addClass(getCountBadgeClass($('#Content').val().length, 300));
+            }
+            
+            function generateSlug(title) {
+                return title.toLowerCase()
+                    .replace(/[^a-z0-9\s-]/g, '') // Remove special characters
+                    .replace(/\s+/g, '-')         // Replace spaces with hyphens
+                    .replace(/-+/g, '-')          // Replace multiple hyphens with single hyphen
+                    .trim()                       // Remove leading/trailing spaces
+                    .replace(/^-+|-+$/g, '');     // Remove leading/trailing hyphens
+            }
+            
+            function getCountBadgeClass(count, optimal) {
+                if (count === 0) return 'bg-secondary';
+                if (count < optimal * 0.5) return 'bg-warning';
+                if (count <= optimal) return 'bg-success';
+                return 'bg-danger';
+            }
+            
+            // Bind events for real-time updates
+            $('#Title, #Slug, #Description, #Content').on('input', updateSEOPreview);
+            
+            // Handle form submission actions
+            window.saveAsDraft = function() {
+                $('#Published').val('');
+                $('form').append('<input type="hidden" name="action" value="save">').submit();
+            };
+            
+            window.publishNow = function() {
+                $('#Published').val(new Date().toISOString().slice(0, 16));
+                $('form').append('<input type="hidden" name="action" value="save-and-publish">').submit();
+            };
+            
+            // Preview content function
+            window.previewContent = function() {
+                var content = $('#Content').val();
+                if (content) {
+                    $('#preview-content').html(marked.parse(content));
+                    $('#previewModal').modal('show');
+                } else {
+                    alert('No content to preview. Please add some content first.');
+                }
+            };
+            
+            // Markdown insertion helper
+            window.insertMarkdown = function(before, after, placeholder) {
+                var textarea = document.getElementById('Content');
+                var start = textarea.selectionStart;
+                var end = textarea.selectionEnd;
+                var selectedText = textarea.value.substring(start, end);
+                var text = selectedText || placeholder;
+                var newText = before + text + after;
+                
+                textarea.value = textarea.value.substring(0, start) + newText + textarea.value.substring(end);
+                
+                // Set cursor position
+                if (selectedText) {
+                    textarea.setSelectionRange(start, start + newText.length);
+                } else {
+                    textarea.setSelectionRange(start + before.length, start + before.length + text.length);
+                }
+                
+                textarea.focus();
+                updateSEOPreview();
+            };
+            
+            // Handle action-specific form submission
+            $('button[name="action"]').on('click', function() {
+                var action = $(this).val();
+                if (action === 'save-and-publish' && $('#Published').val() === '') {
+                    $('#Published').val(new Date().toISOString().slice(0, 16));
+                }
+            });
+            
+            // Initialize
+            updateSEOPreview();
+        });
+    </script>
+}
+

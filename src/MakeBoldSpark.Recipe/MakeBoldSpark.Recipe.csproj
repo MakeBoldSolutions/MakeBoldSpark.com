@@ -10,7 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>MakeBoldSpark.Recipe</PackageId>
     <RepositoryUrl>https://github.com/MakeBoldSolutions/MakeBoldSpark.com</RepositoryUrl>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild><IsPackable>false</IsPackable>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <PropertyGroup>

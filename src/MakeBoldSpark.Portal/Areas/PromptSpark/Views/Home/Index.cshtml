@@ -1,0 +1,147 @@
+@{
+    ViewData["Title"] = "PromptSpark";
+    ViewData["Description"] = "Explore prompt definitions and variants in PromptSpark, the practical prompt workspace inside WebSpark.";
+    ViewData["Keywords"] = "PromptSpark, WebSpark, prompt definitions, prompt variants, AI prompts";
+}
+
+<div class="promptspark-home ps-preview">
+    <section class="ps-page-hero">
+        <div class="ps-page-width ps-page-hero-grid">
+            <div class="ps-page-hero-content">
+                <div class="ps-page-breadcrumb"><a href="/">WebSpark</a><span aria-hidden="true">→</span><span>PromptSpark</span></div>
+                <span class="ps-eyebrow">AI / Prompts / Possibility</span>
+                <h1>Prompt<span>Spark.</span></h1>
+                <p>Better conversations with AI start with better questions. Find a clearer way into what you're trying to make, learn, or solve.</p>
+                <div class="ps-page-actions">
+                    <a class="ps-button ps-button-primary" href="@Url.Action("Index", "Explorer")">Explore prompt definitions <span aria-hidden="true">↗</span></a>
+                    <a class="ps-button ps-button-outline" href="#how-it-works">See the idea <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+            <div class="ps-page-art" aria-label="Illustration of a clearer starting question">
+                <div class="ps-page-art-inner">
+                    <div class="ps-art-top"><span>PromptSpark / A better beginning</span><span class="ps-asterisk" aria-hidden="true">*</span></div>
+                    <div class="ps-art-card">
+                        <div class="ps-art-label"><span aria-hidden="true">*</span> A clearer starting point</div>
+                        <p>What are you trying to accomplish — and what would a useful answer look like?</p>
+                        <div class="ps-art-card-bottom"><span>Begin with intention</span><span aria-hidden="true">↗</span></div>
+                    </div>
+                    <div class="ps-art-bottom">The right question changes everything.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ps-detail-section" id="how-it-works">
+        <div class="ps-page-width ps-detail-split">
+            <div><span class="ps-eyebrow">The idea</span><h2>Less guessing.<br /><span>More direction.</span></h2></div>
+            <div>
+                <p class="ps-detail-intro">The difference between an answer and a useful answer is often the question you ask. PromptSpark gives you a place to browse prompt definitions and variants, then choose a starting point with more clarity and purpose.</p>
+                <div class="ps-steps">
+                    <div class="ps-step"><b>01 /</b><div><h3>Start with the task</h3><p>Think about what you actually want to make, understand, or move forward.</p></div></div>
+                    <div class="ps-step"><b>02 /</b><div><h3>Give it context</h3><p>Audience, tone, constraints, and examples help shape the response you need.</p></div></div>
+                    <div class="ps-step"><b>03 /</b><div><h3>Make it yours</h3><p>Explore a definition and its variants, then refine the starting point for your own work.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ps-examples" aria-labelledby="ps-examples-title">
+        <div class="ps-page-width">
+            <div class="ps-section-heading">
+                <div><span class="ps-eyebrow">A way to think about it</span><h2 id="ps-examples-title">A little context<br />goes a long way.</h2></div>
+                <p>See how a broad question can become a more useful starting point.</p>
+            </div>
+            <div class="ps-example-tabs" role="tablist" aria-label="Example prompt topics">
+                <button type="button" role="tab" id="ps-tab-0" aria-controls="ps-example-content" aria-selected="true" tabindex="0" class="selected" data-example="0">Writing</button>
+                <button type="button" role="tab" id="ps-tab-1" aria-controls="ps-example-content" aria-selected="false" tabindex="-1" data-example="1">Planning</button>
+                <button type="button" role="tab" id="ps-tab-2" aria-controls="ps-example-content" aria-selected="false" tabindex="-1" data-example="2">Learning</button>
+            </div>
+            <div class="ps-example-panel" id="ps-example-content" role="tabpanel" aria-labelledby="ps-tab-0" tabindex="0">
+                <div><span class="ps-example-label">A broad start</span><h3 id="ps-example-seed">“I need to write something, but I’m not sure where to start.”</h3></div>
+                <div><span class="ps-example-label">With a little more direction</span><p id="ps-example-better">“Help me draft a concise introduction for a project update. The audience is my team, the tone is direct and warm, and the main point is what changed this week.”</p></div>
+            </div>
+            <p class="ps-example-disclaimer">Illustrative examples, not generated output or an interactive prompt generator. Browse the real definitions and variants in PromptSpark.</p>
+        </div>
+    </section>
+
+    <section class="ps-detail-section">
+        <div class="ps-page-width ps-detail-split">
+            <div><span class="ps-eyebrow">For the work in front of you</span><h2>Make the first<br />step <span>count.</span></h2></div>
+            <div>
+                <p class="ps-detail-intro">A prompt isn't a magic phrase. It's a way to tell the tool what matters. Whether you're outlining an idea, untangling a problem, or learning something new, a thoughtful beginning helps.</p>
+                <a class="ps-text-link" href="@Url.Action("Index", "Explorer")">Browse prompt definitions <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="ps-detail-cta">
+        <div class="ps-page-width ps-detail-cta-inner">
+            <div><span class="ps-eyebrow">Your next good question</span><h2>Start with a spark.<br />See what follows.</h2></div>
+            <div><p>Explore the working collection of prompt definitions and variants, and find a useful place to begin.</p><a class="ps-button ps-button-light" href="@Url.Action("Index", "Explorer")">Open Spark Explorer <span aria-hidden="true">↗</span></a></div>
+        </div>
+    </section>
+
+    <section class="ps-resources">
+        <div class="ps-page-width">
+            <span class="ps-eyebrow">Inside the workspace</span>
+            <h2>Find your next starting point.</h2>
+            <div class="ps-resource-list">
+                <a href="@Url.Action("Index", "Explorer")"><span>01 / Explore</span><strong>Spark Explorer</strong><small>Browse prompt definitions and their variants.</small><span aria-hidden="true">↗</span></a>
+                <a href="@Url.Action("Index", "ChatCompletion", new { area = "PromptSpark" })"><span>02 / Try</span><strong>Choose a definition</strong><small>Start the available chat workflow from a definition.</small><span aria-hidden="true">↗</span></a>
+                <a href="@Url.Action("LearnMore")"><span>03 / Learn</span><strong>Learn more</strong><small>Read about definitions, variants, and inputs.</small><span aria-hidden="true">↗</span></a>
+                @if (User?.Identity?.IsAuthenticated == true)
+                {
+                    <a href="@Url.Action("Create", "Explorer")"><span>04 / Create</span><strong>Create a spark</strong><small>Add a new starting point to the collection.</small><span aria-hidden="true">↗</span></a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="ps-overview">
+        <div class="ps-page-width ps-overview-grid">
+            <div><span class="ps-eyebrow">A closer look</span><h2>See PromptSpark in action.</h2><p>Watch the overview, or open it directly on YouTube if embedded video isn't available.</p><a class="ps-text-link" href="https://www.youtube.com/watch?v=GVAhKtAn0Sk" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a></div>
+            <div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/GVAhKtAn0Sk" title="PromptSpark overview video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const examples = [
+                { seed: 'I need to write something, but I’m not sure where to start.', better: 'Help me draft a concise introduction for a project update. The audience is my team, the tone is direct and warm, and the main point is what changed this week.' },
+                { seed: 'Help me plan a project.', better: 'Help me break a small website refresh into clear milestones. Include the decisions to make first, likely dependencies, and questions I should ask before starting.' },
+                { seed: 'Explain this topic to me.', better: 'Explain asynchronous JavaScript to someone who knows basic functions. Use one everyday analogy, one small code example, and three questions to check understanding.' }
+            ];
+            const tabs = Array.from(document.querySelectorAll('.ps-preview .ps-example-tabs [role="tab"]'));
+            const panel = document.getElementById('ps-example-content');
+            const seed = document.getElementById('ps-example-seed');
+            const better = document.getElementById('ps-example-better');
+            function selectExample(index, focus) {
+                tabs.forEach(function (tab, i) {
+                    const selected = i === index;
+                    tab.classList.toggle('selected', selected);
+                    tab.setAttribute('aria-selected', String(selected));
+                    tab.tabIndex = selected ? 0 : -1;
+                });
+                panel.setAttribute('aria-labelledby', tabs[index].id);
+                seed.textContent = '“' + examples[index].seed + '”';
+                better.textContent = '“' + examples[index].better + '”';
+                if (focus) tabs[index].focus();
+            }
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener('click', function () { selectExample(index, false); });
+                tab.addEventListener('keydown', function (event) {
+                    let next = index;
+                    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+                    else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+                    else if (event.key === 'Home') next = 0;
+                    else if (event.key === 'End') next = tabs.length - 1;
+                    else return;
+                    event.preventDefault();
+                    selectExample(next, true);
+                });
+            });
+        });
+    </script>
+}

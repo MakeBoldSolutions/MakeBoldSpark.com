@@ -1,0 +1,260 @@
+@using System.Globalization
+@model IEnumerable<DefinitionTypeDto>
+
+@{
+    TextInfo textInfo = CultureInfo.InvariantCulture.TextInfo;
+    var items = Model ?? Enumerable.Empty<DefinitionTypeDto>();
+    var outputTypes = items.Select(m => m.OutputType).Distinct().OrderBy(x => x).ToList();
+    var hasError = ViewData["HasError"] is bool b && b;
+    var errorMessage = ViewData["ErrorMessage"] as string;
+    var total = items.Count();
+
+    ViewData["Title"] = "PromptSpark Explorer";
+    ViewData["Description"] = "Compare core sparks, their variants and response formats in the PromptSpark library.";
+    ViewData["Keywords"] = "AI Prompts, Spark Explorer, Prompt Engineering, prompt variants";
+}
+
+@section Styles
+{
+    <link href="~/portal/css/promptspark-explorer.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<div class="ps-explorer-library ps-workspace ps-preview">
+    <header class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width">
+            <p class="ps-workspace-kicker">PromptSpark / Prompt library</p>
+            <div class="ps-workspace-heading-row">
+                <div>
+                    <h1 class="ps-workspace-title">Spark Explorer.</h1>
+                    <p class="ps-workspace-intro">Compare core sparks, their variants and the response format each one is built to return. Search the library, narrow by format, then open a spark to work with it.</p>
+                </div>
+                <div class="ps-workspace-count"><strong>@total</strong><span>Core spark@(total == 1 ? "" : "s")</span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="ps-page-width ps-workspace-body">
+        @if (hasError)
+        {
+            <section class="ps-explorer-error" role="alert" aria-labelledby="explorer-error-title">
+                <span class="ps-workspace-kicker">Library unavailable</span>
+                <h2 id="explorer-error-title">The spark library could not be loaded.</h2>
+                <p>@(string.IsNullOrWhiteSpace(errorMessage) ? "Something went wrong while loading sparks. Try again in a moment." : errorMessage)</p>
+                <a href="@Url.Action("Index")" class="btn btn-primary">Try again</a>
+            </section>
+        }
+
+        <div class="ps-explorer-layout">
+            <aside class="ps-explorer-rail" aria-label="Find sparks">
+                <div class="ps-search-container">
+                    <span class="ps-workspace-kicker">01 / Find</span>
+                    <label for="sparkSearch" class="ps-explorer-label">Search the library</label>
+                    <div class="ps-explorer-search">
+                        <input type="search" class="form-control ps-search-input" id="sparkSearch" autocomplete="off"
+                               placeholder="Name, description or format" aria-label="Search sparks" aria-controls="sparkGrid" />
+                        <button class="btn btn-outline-primary" type="button" id="clearSearch">Clear</button>
+                    </div>
+                    <p class="ps-explorer-hint">Press Ctrl + K to jump to search.</p>
+
+                    <span class="ps-explorer-label">Response format</span>
+                    <div class="ps-filter-pills" role="group" aria-label="Filter by response format">
+                        <button type="button" class="ps-filter-pill active" data-filter="all" aria-pressed="true">All sparks</button>
+                        @foreach (var outputType in outputTypes)
+                        {
+                            <button type="button" class="ps-filter-pill" data-filter="@outputType" aria-pressed="false">@outputType</button>
+                        }
+                        <button type="button" class="ps-filter-pill" data-filter="recent" aria-pressed="false">Updated in 30 days</button>
+                    </div>
+                </div>
+
+                <dl class="ps-stats-overview ps-stats-grid">
+                    <div class="ps-stat-item"><dt class="ps-stat-label">Total sparks</dt><dd class="ps-stat-number" id="totalSparks">@total</dd></div>
+                    <div class="ps-stat-item"><dt class="ps-stat-label">Output types</dt><dd class="ps-stat-number" id="outputTypes">@outputTypes.Count</dd></div>
+                    <div class="ps-stat-item"><dt class="ps-stat-label">Total prompts</dt><dd class="ps-stat-number" id="totalPrompts">@items.Sum(m => m.Prompts.Count)</dd></div>
+                    <div class="ps-stat-item"><dt class="ps-stat-label">Visible results</dt><dd class="ps-stat-number" id="visibleSparks" aria-live="polite">@total</dd></div>
+                </dl>
+            </aside>
+
+            <section class="ps-explorer-results" aria-labelledby="explorer-results-title">
+                <div class="ps-workspace-toolbar">
+                    <div><span class="ps-workspace-kicker">02 / Library</span><h2 id="explorer-results-title">Choose a spark.</h2></div>
+                </div>
+
+                <div class="ps-explorer-list" id="sparkGrid">
+                    @{ var index = 0; }
+                    @foreach (var item in items)
+                    {
+                        index++;
+                        var definitionType = textInfo.ToTitleCase(item.DefinitionType.ToLower());
+                        <article class="ps-explorer-row"
+                                 data-outputtype="@item.OutputType"
+                                 data-definitiontype="@item.DefinitionType"
+                                 data-description="@item.Description"
+                                 data-updated="@item.Updated.ToString("yyyy-MM-dd")"
+                                 data-prompts="@item.Prompts.Count">
+                            <span class="ps-explorer-num" aria-hidden="true">@index.ToString("00") /</span>
+                            <div class="ps-explorer-info">
+                                <h3>@definitionType</h3>
+                                <p>@item.Description</p>
+                                <ul class="ps-explorer-meta">
+                                    <li><span>Format</span><strong>@item.OutputType</strong></li>
+                                    <li><span>Prompts</span><strong>@item.Prompts.Count</strong></li>
+                                    <li><span>Updated</span><strong title="@item.Updated.ToString("yyyy-MM-dd HH:mm")">@item.Updated.ToString("MMM dd, yyyy")</strong></li>
+                                </ul>
+                            </div>
+                            <nav class="ps-workspace-actions" aria-label="Actions for @definitionType">
+                                <a href="@Url.Action("Details", new { id = item.DefinitionType })" class="btn btn-primary">Explore <span aria-hidden="true">&#8599;</span></a>
+                                <a href="@Url.Action("Create", new { type = item.DefinitionType })" class="btn btn-outline-primary">Add prompt</a>
+                            </nav>
+                        </article>
+                    }
+                </div>
+
+                @if (total == 0 && !hasError)
+                {
+                    <div class="ps-explorer-empty">
+                        <h3>No sparks in the library yet.</h3>
+                        <p>Sparks will appear here once they have been added.</p>
+                    </div>
+                }
+
+                <div id="emptyState" class="ps-empty-state ps-explorer-empty d-none" role="status">
+                    <h3>No sparks match.</h3>
+                    <p>Try a different search or clear the format filter.</p>
+                    <button type="button" class="btn btn-primary" id="resetFilters">Reset filters</button>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        class SparkExplorer {
+            constructor() {
+                this.searchInput = document.getElementById('sparkSearch');
+                this.sparkGrid = document.getElementById('sparkGrid');
+                this.emptyState = document.getElementById('emptyState');
+                this.filterPills = document.querySelectorAll('.ps-filter-pill');
+                this.sparkCards = document.querySelectorAll('#sparkGrid [data-outputtype]');
+                this.visibleCounter = document.getElementById('visibleSparks');
+                this.currentFilter = 'all';
+                this.currentSearch = '';
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.updateVisibleCount();
+            }
+
+            bindEvents() {
+                this.searchInput.addEventListener('input', this.debounce((e) => {
+                    this.currentSearch = e.target.value.toLowerCase();
+                    this.filterAndSearch();
+                }, 300));
+
+                document.getElementById('clearSearch').addEventListener('click', () => {
+                    this.searchInput.value = '';
+                    this.currentSearch = '';
+                    this.filterAndSearch();
+                    this.searchInput.focus();
+                });
+
+                this.filterPills.forEach(pill => {
+                    pill.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.setActiveFilter(pill);
+                        this.currentFilter = pill.dataset.filter;
+                        this.filterAndSearch();
+                    });
+                });
+
+                document.getElementById('resetFilters')?.addEventListener('click', () => this.resetFilters());
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey && e.key === 'k') {
+                        e.preventDefault();
+                        this.searchInput.focus();
+                    }
+                });
+            }
+
+            setActiveFilter(activePill) {
+                this.filterPills.forEach(pill => {
+                    pill.classList.remove('active');
+                    pill.setAttribute('aria-pressed', 'false');
+                });
+                activePill.classList.add('active');
+                activePill.setAttribute('aria-pressed', 'true');
+            }
+
+            filterAndSearch() {
+                let visibleCount = 0;
+                const recentThreshold = new Date();
+                recentThreshold.setDate(recentThreshold.getDate() - 30);
+
+                this.sparkCards.forEach(card => {
+                    const outputType = card.dataset.outputtype;
+                    const definitionType = card.dataset.definitiontype.toLowerCase();
+                    const description = (card.dataset.description || '').toLowerCase();
+                    const updated = new Date(card.dataset.updated);
+
+                    let matchesFilter = true;
+                    if (this.currentFilter !== 'all') {
+                        matchesFilter = this.currentFilter === 'recent'
+                            ? updated >= recentThreshold
+                            : outputType === this.currentFilter;
+                    }
+
+                    let matchesSearch = true;
+                    if (this.currentSearch) {
+                        matchesSearch = definitionType.includes(this.currentSearch) ||
+                                        description.includes(this.currentSearch) ||
+                                        outputType.toLowerCase().includes(this.currentSearch);
+                    }
+
+                    if (matchesFilter && matchesSearch) {
+                        card.style.display = '';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                this.updateVisibleCount(visibleCount);
+                this.toggleEmptyState(visibleCount === 0 && this.sparkCards.length > 0);
+            }
+
+            updateVisibleCount(count = null) {
+                if (count === null) {
+                    count = Array.from(this.sparkCards).filter(card => card.style.display !== 'none').length;
+                }
+                this.visibleCounter.textContent = count;
+            }
+
+            toggleEmptyState(show) {
+                this.sparkGrid.classList.toggle('d-none', show);
+                this.emptyState.classList.toggle('d-none', !show);
+            }
+
+            resetFilters() {
+                this.searchInput.value = '';
+                this.currentSearch = '';
+                this.currentFilter = 'all';
+                this.setActiveFilter(document.querySelector('.ps-filter-pill[data-filter="all"]'));
+                this.filterAndSearch();
+            }
+
+            debounce(func, wait) {
+                let timeout;
+                return function (...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func(...args), wait);
+                };
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { new SparkExplorer(); });
+    </script>
+}

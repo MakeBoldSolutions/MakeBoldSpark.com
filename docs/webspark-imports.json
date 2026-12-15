@@ -1,0 +1,3400 @@
+{
+  "sourceCommit": "38d51869",
+  "imports": [
+    {
+      "source": "PromptSpark.Domain\\PromptSpark.Domain.csproj",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\PromptSpark.Domain.csproj"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\GPTDbContext.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\GPTDbContext.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\GPTDbContextFactory.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\GPTDbContextFactory.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\GPTDefinition.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\GPTDefinition.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\GPTDefinitionResponse.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\GPTDefinitionResponse.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\GPTDefinitionType.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\GPTDefinitionType.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\GPTUserPrompt.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\GPTUserPrompt.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\ModelMigrationBatch.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\ModelMigrationBatch.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Data\\ModelMigrationChange.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Data\\ModelMigrationChange.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Migrations\\20240619171939_InitialMigration.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Migrations\\20240619171939_InitialMigration.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Migrations\\20240619171939_InitialMigration.Designer.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Migrations\\20240619171939_InitialMigration.Designer.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Migrations\\20240623140936_Emptycheck.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Migrations\\20240623140936_Emptycheck.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Migrations\\20240623140936_Emptycheck.Designer.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Migrations\\20240623140936_Emptycheck.Designer.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Migrations\\20261004165644_ModelModernization.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Migrations\\20261004165644_ModelModernization.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Migrations\\20261004165644_ModelModernization.Designer.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Migrations\\20261004165644_ModelModernization.Designer.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Migrations\\GPTDbContextModelSnapshot.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Migrations\\GPTDbContextModelSnapshot.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\AzureDevOpsMarkdownParser.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\AzureDevOpsMarkdownParser.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\CustomCodeBlockRenderer.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\CustomCodeBlockRenderer.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\DefinitionDto.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\DefinitionDto.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\DefinitionResponseDto.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\DefinitionResponseDto.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\DefinitionResponseDto_Extension.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\DefinitionResponseDto_Extension.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\DefinitionTypeDto.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\DefinitionTypeDto.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\UserPromptDto.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\UserPromptDto.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\PromptSparkChat\\ChatService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\PromptSparkChat\\ChatService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\PromptSparkChat\\ConcurrentDictionaryServiceT.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\PromptSparkChat\\ConcurrentDictionaryServiceT.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\PromptSparkChat\\ConversationService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\PromptSparkChat\\ConversationService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\PromptSparkChat\\ProgressResult.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\PromptSparkChat\\ProgressResult.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\PromptSparkChat\\PromptSparkHub.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\PromptSparkChat\\PromptSparkHub.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\PromptSparkChat\\Workflow.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\PromptSparkChat\\Workflow.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\DefinitionModelMigrationService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\DefinitionModelMigrationService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\GPTDefinitionService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\GPTDefinitionService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\GPTDefinitionTypeService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\GPTDefinitionTypeService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\GPTMapper.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\GPTMapper.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IGPTDefinitionService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IGPTDefinitionService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IGPTDefinitionTypeService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IGPTDefinitionTypeService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IGPTService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IGPTService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IModelChatClientFactory.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IModelChatClientFactory.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IModelProfileResolver.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IModelProfileResolver.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IRecipeGPTService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IRecipeGPTService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IResponseService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IResponseService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\IUserPromptService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\IUserPromptService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\JsonSchemaGenerator.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\JsonSchemaGenerator.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\ModelProfileResolver.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\ModelProfileResolver.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\MomRecipeRequestService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\MomRecipeRequestService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\OpenAIChatCompletionService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\OpenAIChatCompletionService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\OpenAIRequestSettingsBuilder.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\OpenAIRequestSettingsBuilder.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\RecipePromptSparkService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\RecipePromptSparkService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\ResponseService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\ResponseService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Service\\UserPromptService.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Service\\UserPromptService.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\ChatCompletionsRequest.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\ChatCompletionsRequest.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\ChatCompletionsResponse.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\ChatCompletionsResponse.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\Choice.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\Choice.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\DefinitionModelCheck.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\DefinitionModelCheck.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\Message.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\Message.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\ModelMigrationManifest.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\ModelMigrationManifest.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\OpenAiApiRequest.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\OpenAiApiRequest.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\OpenAiApiResponse.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\OpenAiApiResponse.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\OpenAIModelOptions.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\OpenAIModelOptions.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\ResolvedModelSettings.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\ResolvedModelSettings.cs"
+    },
+    {
+      "source": "PromptSpark.Domain\\Models\\OpenAI\\Usage.cs",
+      "destination": "ApiSpark\\src\\PromptSpark.Domain\\Models\\OpenAI\\Usage.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\TriviaSpark.Domain.csproj",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\TriviaSpark.Domain.csproj"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\BaseEntity.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\BaseEntity.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\Match.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\Match.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\MatchQuestion.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\MatchQuestion.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\MatchQuestionAnswer.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\MatchQuestionAnswer.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\Question.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\Question.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\QuestionAnswer.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\QuestionAnswer.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\Roles.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\Roles.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\TriviaSparkDbContext.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\TriviaSparkDbContext.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Entities\\TriviaSparkWebUser.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Entities\\TriviaSparkWebUser.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Extensions\\Enum_Extensions.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Extensions\\Enum_Extensions.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Extensions\\String_Extensions.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Extensions\\String_Extensions.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\Difficulty.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\Difficulty.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\IQuestionModel.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\IQuestionModel.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\MatchMode.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\MatchMode.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\MatchModel.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\MatchModel.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\MatchQuestionAnswerModel.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\MatchQuestionAnswerModel.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\QuestionAnswerModel.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\QuestionAnswerModel.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\QuestionModel.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\QuestionModel.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\QuestionType.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\QuestionType.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\ScoreCardModel.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\ScoreCardModel.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Models\\UserModel.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Models\\UserModel.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\OpenTriviaDb\\GetTriviaQuestions.http",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\OpenTriviaDb\\GetTriviaQuestions.http"
+    },
+    {
+      "source": "TriviaSpark.Domain\\OpenTriviaDb\\OpenTBbResponse.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\OpenTriviaDb\\OpenTBbResponse.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\OpenTriviaDb\\QuestionSource.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\OpenTriviaDb\\QuestionSource.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\OpenTriviaDb\\Trivia.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\OpenTriviaDb\\Trivia.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Services\\BaseMatchService.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Services\\BaseMatchService.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Services\\IMatchServiceFactory.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Services\\IMatchServiceFactory.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Services\\IQuestionSourceAdapter.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Services\\IQuestionSourceAdapter.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Services\\ITriviaMatchService.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Services\\ITriviaMatchService.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Services\\MatchServiceFactory.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Services\\MatchServiceFactory.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Services\\QuestionProvider.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Services\\QuestionProvider.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Services\\TriviaMatchService.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Services\\TriviaMatchService.cs"
+    },
+    {
+      "source": "TriviaSpark.Domain\\Utility\\ListProviderT.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.Domain\\Utility\\ListProviderT.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\TriviaSpark.JShow.csproj",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\TriviaSpark.JShow.csproj"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Data\\JShowEntity.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Data\\JShowEntity.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Migrations\\20240928134439_InitialCreate.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Migrations\\20240928134439_InitialCreate.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Migrations\\20240928134439_InitialCreate.Designer.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Migrations\\20240928134439_InitialCreate.Designer.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Migrations\\20241001032329_AddShowType.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Migrations\\20241001032329_AddShowType.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Migrations\\20241001032329_AddShowType.Designer.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Migrations\\20241001032329_AddShowType.Designer.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Migrations\\JShowDbContextModelSnapshot.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Migrations\\JShowDbContextModelSnapshot.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Models\\JShowConfig.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Models\\JShowConfig.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Models\\JShowVM.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Models\\JShowVM.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Service\\IJShowService.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Service\\IJShowService.cs"
+    },
+    {
+      "source": "TriviaSpark.JShow\\Service\\JShowService.cs",
+      "destination": "ApiSpark\\src\\TriviaSpark.JShow\\Service\\JShowService.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\WebSpark.UserIdentity.csproj",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\WebSpark.UserIdentity.csproj"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\ApplicationUserManager.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\ApplicationUserManager.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\BaseEntity.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\BaseEntity.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\ManageUserRolesViewModel.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\ManageUserRolesViewModel.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\Roles.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\Roles.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\UserRolesViewModel.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\UserRolesViewModel.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\WebSparkUser.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\WebSparkUser.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\WebSparkUserContext.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\WebSparkUserContext.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Data\\WebSparkUserContextFactory.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Data\\WebSparkUserContextFactory.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Migrations\\20240619170340_TestMigration.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Migrations\\20240619170340_TestMigration.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Migrations\\20240619170340_TestMigration.Designer.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Migrations\\20240619170340_TestMigration.Designer.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Migrations\\20240623141231_EmptyCheck.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Migrations\\20240623141231_EmptyCheck.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Migrations\\20240623141231_EmptyCheck.Designer.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Migrations\\20240623141231_EmptyCheck.Designer.cs"
+    },
+    {
+      "source": "WebSpark.UserIdentity\\Migrations\\WebSparkUserContextModelSnapshot.cs",
+      "destination": "ApiSpark\\src\\WebSpark.UserIdentity\\Migrations\\WebSparkUserContextModelSnapshot.cs"
+    },
+    {
+      "source": "WebSpark.RecipeCoookbook\\Cookbook.cs",
+      "destination": "ApiSpark\\src\\WebSpark.RecipeCookbook\\Cookbook.cs"
+    },
+    {
+      "source": "WebSpark.RecipeCoookbook\\HeaderFooterHandler.cs",
+      "destination": "ApiSpark\\src\\WebSpark.RecipeCookbook\\HeaderFooterHandler.cs"
+    },
+    {
+      "source": "WebSpark.RecipeCoookbook\\ICookbook.cs",
+      "destination": "ApiSpark\\src\\WebSpark.RecipeCookbook\\ICookbook.cs"
+    },
+    {
+      "source": "WebSpark.RecipeCoookbook\\WebSpark.RecipeCookbook.csproj",
+      "destination": "ApiSpark\\src\\WebSpark.RecipeCookbook\\WebSpark.RecipeCookbook.csproj"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Controllers\\AdminBaseController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Controllers\\AdminBaseController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Controllers\\HomeController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Controllers\\HomeController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Controllers\\RoleManagerController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Controllers\\RoleManagerController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Controllers\\UserRolesController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Controllers\\UserRolesController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Views\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Views\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Views\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Views\\Home\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Views\\Home\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Views\\RoleManager\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Views\\RoleManager\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Views\\UserRoles\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Views\\UserRoles\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Admin\\Views\\UserRoles\\Manage.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Admin\\Views\\UserRoles\\Manage.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Error.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Error.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Error.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Error.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\_IdentityLayout.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\_IdentityLayout.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\_ValidationScriptsPartial.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\_ValidationScriptsPartial.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Views\\Shared\\navigation.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Views\\Shared\\navigation.json"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\AccessDenied.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmail.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ConfirmEmailChange.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ExternalLogin.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPassword.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPasswordConfirmation.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPasswordConfirmation.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPasswordConfirmation.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ForgotPasswordConfirmation.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Lockout.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Lockout.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Lockout.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Lockout.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Login.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWith2fa.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\LoginWithRecoveryCode.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Logout.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Logout.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Register.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Register.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Register.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\RegisterConfirmation.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResendEmailConfirmation.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPassword.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPasswordConfirmation.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPasswordConfirmation.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPasswordConfirmation.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\ResetPasswordConfirmation.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\_StatusMessage.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\_StatusMessage.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ChangePassword.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DeletePersonalData.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Disable2fa.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\DownloadPersonalData.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Email.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\EnableAuthenticator.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ExternalLogins.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\GenerateRecoveryCodes.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\Index.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ManageNavPages.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ManageNavPages.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\PersonalData.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ResetAuthenticator.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\SetPassword.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ShowRecoveryCodes.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ShowRecoveryCodes.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ShowRecoveryCodes.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\ShowRecoveryCodes.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\TwoFactorAuthentication.cshtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_Layout.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_Layout.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_ManageNav.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_StatusMessage.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_StatusMessage.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\Identity\\Pages\\Account\\Manage\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\AuthorController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\AuthorController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\BlogController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\BlogController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\CategoryController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\CategoryController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\HomeController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\HomeController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\MenuController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\MenuController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\PostController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\PostController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\WebCMSBaseController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\WebCMSBaseController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\WebsiteController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\WebsiteController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Author\\ChangePassword.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Author\\ChangePassword.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Author\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Blog\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Blog\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Blog\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Blog\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Blog\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Blog\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Category\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Home\\Help.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Home\\Help.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Home\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Home\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Menu\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Post\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Shared\\navigation.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Shared\\navigation.json"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Shared\\_AlertNotifications.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Shared\\_AlertNotifications.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Views\\Website\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\WebCMS\\Controllers\\api\\WebCMSApiController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\WebCMS\\Controllers\\api\\WebCMSApiController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Controllers\\CookBookController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Controllers\\CookBookController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Controllers\\HomeController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Controllers\\HomeController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Controllers\\RecipeBaseController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Controllers\\RecipeBaseController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Controllers\\RecipeCategoryController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Controllers\\RecipeCategoryController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Controllers\\RecipeImageController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Controllers\\RecipeImageController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\RecipeChatContext.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\RecipeChatContext.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\ApiErrorResponse.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\ApiErrorResponse.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\ApiKeyConfiguration.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\ApiKeyConfiguration.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\ApiResponse.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\ApiResponse.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\ChatHintModel.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\ChatHintModel.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\ChatMessageModel.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\ChatMessageModel.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\ChatSessionModel.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\ChatSessionModel.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\MessageRatingModel.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\MessageRatingModel.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Models\\RecipeVM.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Models\\RecipeVM.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\ChatService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\ChatService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\HintGenerationService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\HintGenerationService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\IChatService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\IChatService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\IRecipeChatLLMService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\IRecipeChatLLMService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\RecipeChatCompletionResult.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\RecipeChatCompletionResult.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\RecipeChatLLMService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\RecipeChatLLMService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\RecipeMenuAdapter.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\RecipeMenuAdapter.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Services\\SessionCleanupService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Services\\SessionCleanupService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\CookBook\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\CookBook\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\MomCreate.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\Home\\MomCreate.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeCategory\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeCategory\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeCategory\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeCategory\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeCategory\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeCategory\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeImage\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeImage\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeImage\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeImage\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeImage\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\RecipeImage\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Views\\Shared\\navigation.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Views\\Shared\\navigation.json"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\ChatHintEntity.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\ChatHintEntity.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\ChatMessageEntity.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\ChatMessageEntity.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\ChatSessionEntity.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\ChatSessionEntity.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\MessageRatingEntity.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Entities\\MessageRatingEntity.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042509_InitialChatSchema.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042509_InitialChatSchema.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042509_InitialChatSchema.Designer.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042509_InitialChatSchema.Designer.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042805_SeedGlobalHints.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042805_SeedGlobalHints.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042805_SeedGlobalHints.Designer.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\20260129042805_SeedGlobalHints.Designer.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\RecipeChatContextModelSnapshot.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Data\\Migrations\\RecipeChatContextModelSnapshot.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Controllers\\api\\RecipeChatApiController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Controllers\\api\\RecipeChatApiController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\RecipeSpark\\Controllers\\api\\RecipeSparkApiController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\RecipeSpark\\Controllers\\api\\RecipeSparkApiController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\ChatCompletionController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\ChatCompletionController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\DefinitionsController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\DefinitionsController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\DefinitionTypesController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\DefinitionTypesController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\DiagnosticsController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\DiagnosticsController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\EnhancedChatCompletionController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\EnhancedChatCompletionController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\ExplorerController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\ExplorerController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\HomeController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\HomeController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\PromptSparkBaseController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\PromptSparkBaseController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\ResponsesController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\ResponsesController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\UserPromptsController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\UserPromptsController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\WorkflowController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\WorkflowController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\Enhanced.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\Enhanced.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\PickDefinition.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\PickDefinition.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\Variant.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\ChatCompletion\\Variant.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Refresh.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\Refresh.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\_DefinitionResponseDtosPartial.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\_DefinitionResponseDtosPartial.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\_GPTResponsesPartial.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Definitions\\_GPTResponsesPartial.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Refresh.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\DefinitionTypes\\Refresh.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\EnhancedChatCompletion\\PickDefinition.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\EnhancedChatCompletion\\PickDefinition.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\EnhancedChatCompletion\\Variant.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\EnhancedChatCompletion\\Variant.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\EnhancedChatCompletion\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\EnhancedChatCompletion\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\SparkError.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Explorer\\SparkError.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\Chat.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\Chat.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\KitchenSink.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\KitchenSink.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\LearnMore.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\LearnMore.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\PageDisplay.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\PageDisplay.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\Privacy.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\Privacy.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\TestOnPageNavigation.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Home\\TestOnPageNavigation.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Responses\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\Error.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\Error.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\navigation.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\navigation.json"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\NotFound.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\NotFound.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_footer.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_footer.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_footer_scripts.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_footer_scripts.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_Layout.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_Layout.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_Navigation.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_Navigation.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_UserPromptDetail.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_UserPromptDetail.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Shared\\_ValidationScriptsPartial.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\UserPrompts\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\AddNode.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\AddNode.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\DeleteNode.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\DeleteNode.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\EditNode.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\EditNode.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Flowchart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Flowchart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Tree.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\Tree.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\_TreeNode.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Views\\Workflow\\_TreeNode.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\Api\\BasePromptSparkApiController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\Api\\BasePromptSparkApiController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\PromptSpark\\Controllers\\Api\\VariantController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\PromptSpark\\Controllers\\Api\\VariantController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Controllers\\HomeController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Controllers\\HomeController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowAdminController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowAdminController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowJsonController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowJsonController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowMainController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowMainController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowQuestionController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Controllers\\JShowQuestionController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Controllers\\TriviaMatchController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Controllers\\TriviaMatchController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Controllers\\TriviaSparkBaseController.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Controllers\\TriviaSparkBaseController.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\Home\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\Home\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\AllQuestions.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\AllQuestions.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_CreateRound.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_CreateRound.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_DeleteRound.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_DeleteRound.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_EditRound.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_EditRound.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_RoundDetails.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_RoundDetails.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_RoundList.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowAdmin\\_RoundList.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowJson\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowJson\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\JShow.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\JShow.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\_Reveal.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\_Reveal.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\_RoundGrid.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowMain\\_RoundGrid.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\JShowQuestion\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\Shared\\navigation.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\Shared\\navigation.json"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Create.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Create.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Delete.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Delete.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Details.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Details.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Edit.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Edit.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Index.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Views\\TriviaMatch\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\TriviaSpark\\Models\\JShow\\JsonInputModel.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Areas\\TriviaSpark\\Models\\JShow\\JsonInputModel.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\IMetricsService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\IMetricsService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\MetricsService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\MetricsService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\NoOpMetricsService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\NoOpMetricsService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\PromptSparkSeedService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\PromptSparkSeedService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\OpenAI\\ModelChatClientFactory.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\OpenAI\\ModelChatClientFactory.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\CanonicalUrlHelper.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\CanonicalUrlHelper.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\ICanonicalUrlHelper.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\ICanonicalUrlHelper.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\INavigationMetadataService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\INavigationMetadataService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\IPaginationMetadataService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\IPaginationMetadataService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\ISeoAuditLogger.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\ISeoAuditLogger.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\ISitemapService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\ISitemapService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\IStructuredDataSchema.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\IStructuredDataSchema.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\IStructuredDataService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\IStructuredDataService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\NavigationMetadataService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\NavigationMetadataService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\PaginationMetadataService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\PaginationMetadataService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\SeoAuditLogger.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\SeoAuditLogger.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\SeoOptions.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\SeoOptions.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\SitemapService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\SitemapService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Services\\Seo\\StructuredDataService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Services\\Seo\\StructuredDataService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Filters\\ApiRequestLoggingFilter.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Filters\\ApiRequestLoggingFilter.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Filters\\CanonicalUrlFilter.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Filters\\CanonicalUrlFilter.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\TagHelpers\\ImageOptimizationTagHelper.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\TagHelpers\\ImageOptimizationTagHelper.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\AdminAccess.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\AdminAccess.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\ChatHistoryStore.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\ChatHistoryStore.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\ChatHub.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\ChatHub.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\ChatMessage.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\ChatMessage.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\ConversationLogService.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\ConversationLogService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\ExtensionMethods_string.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\ExtensionMethods_string.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\NavigationMenu.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\NavigationMenu.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Utilities\\NotFoundMiddleware.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Utilities\\NotFoundMiddleware.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Middleware\\ApiKeyAuthorizationMiddleware.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Middleware\\ApiKeyAuthorizationMiddleware.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Middleware\\UrlNormalizationMiddleware.cs",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Middleware\\UrlNormalizationMiddleware.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\_ViewImports.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Error.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Error.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\navigation.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\navigation.json"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\_ErrorPanel.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\_ErrorPanel.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\_Layout.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\_Layout.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\_ValidationScriptsPartial.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\DisplayTemplates\\DateTime.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\DisplayTemplates\\DateTime.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\Navigation.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\Navigation.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\Footer\\_footer.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\Footer\\_footer.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\Footer\\_footer_scripts.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\Footer\\_footer_scripts.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\Meta\\_metatags.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\Meta\\_metatags.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\Meta\\_pagination.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\Meta\\_pagination.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\Meta\\_structureddata.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\Meta\\_structureddata.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\NavBar\\_navbar.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\NavBar\\_navbar.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\NavBar\\_nav_area.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\NavBar\\_nav_area.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Views\\Shared\\Sections\\Navigation\\_breadcrumbs.cshtml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\Views\\Shared\\Sections\\Navigation\\_breadcrumbs.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\robots.txt",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\robots.txt"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\android-chrome-192x192.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\android-chrome-192x192.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\android-chrome-512x512.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\android-chrome-512x512.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\apple-touch-icon.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\apple-touch-icon.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\favicon-16x16.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\favicon-16x16.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\favicon-32x32.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\favicon-32x32.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\favicon.ico",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\favicon.ico"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\favicon.svg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\favicon.svg"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\robots.txt",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\robots.txt"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\site.webmanifest",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\site.webmanifest"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\sitemap.xml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\sitemap.xml"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\images\\GPT-Entity-Diagram.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\images\\GPT-Entity-Diagram.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\images\\PromptSpark-icon-transparent.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\images\\PromptSpark-icon-transparent.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\images\\PromptSpark-icon.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\images\\PromptSpark-icon.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\images\\PromptSpark-icon.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\images\\PromptSpark-icon.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\images\\promptspark.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\images\\promptspark.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\js\\webspark.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\js\\webspark.js"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\npm_build.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\npm_build.js"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\styles.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\styles.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\_project.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\_project.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\_variables-colors-overrides.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\_variables-colors-overrides.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\_variables-overrides.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\_variables-overrides.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\components\\_images.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\components\\_images.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\styles.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\styles.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\_global.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\_global.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\_mixins.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\_mixins.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\_variables.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\_variables.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\styles.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\styles.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\_variables.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\_variables.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_badges.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_badges.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_list-group.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_list-group.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_media.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_media.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_mega.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_mega.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_navbar-marketing.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_navbar-marketing.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_navbar.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_navbar.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_pagination.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_pagination.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_portfolio.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_portfolio.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\components\\_video.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\components\\_video.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\layout\\_default.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\layout\\_default.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_blog.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_blog.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_borders.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_borders.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_brands.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_brands.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_company.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_company.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_device.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_device.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_footer.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_footer.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_header.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_header.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_pricing.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_pricing.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\sections\\_testimonials.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\sections\\_testimonials.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\ui-kit\\utilities\\_images.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\ui-kit\\utilities\\_images.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_alerts.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_alerts.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_avatars.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_avatars.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_badges.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_badges.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_buttons.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_buttons.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_cards.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_cards.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_dropdowns.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_dropdowns.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_icons.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_icons.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_step.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_step.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\components\\_timeline.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\components\\_timeline.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\forms\\_checkboxes.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\forms\\_checkboxes.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\forms\\_form-control.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\forms\\_form-control.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\forms\\_input-group.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\forms\\_input-group.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\layout\\_authentication.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\layout\\_authentication.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\layout\\_error.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\layout\\_error.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\mixins\\_scrollbar.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\mixins\\_scrollbar.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_animation.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_animation.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_background.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_background.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_border.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_border.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_dropdown.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_dropdown.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_general.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_general.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_lift.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_lift.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_overflow.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_overflow.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_shadow.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_shadow.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_skew.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_skew.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_text.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_text.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\utilities\\_zindex.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\utilities\\_zindex.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_accordion.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_accordion.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_alerts.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_alerts.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_badges.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_badges.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_body.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_body.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_buttons-forms.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_buttons-forms.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_cards.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_cards.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_code.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_code.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_color-map.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_color-map.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_colors.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_colors.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_components.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_components.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_dropdowns.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_dropdowns.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_error.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_error.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_grid.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_grid.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_navigation.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_navigation.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_options.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_options.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_spacing.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_spacing.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_step.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_step.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_tables.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_tables.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_timeline.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_timeline.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\scss\\core\\variables\\_typography.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\scss\\core\\variables\\_typography.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\main.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\main.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\site.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\site.css"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_chat.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_chat.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_chatcompletion.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_chatcompletion.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_create.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_create.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_details.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_details.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_enhanced-chat.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_enhanced-chat.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_explorer.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_explorer.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_navigation-test.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_navigation-test.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_navigation.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_navigation.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_shared.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_shared.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_variables.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_variables.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\promptspark\\scss\\_workflow.scss",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\promptspark\\scss\\_workflow.scss"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\make-bold-solutions-logo.svg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\make-bold-solutions-logo.svg"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\workflows\\chatassistant.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\workflows\\chatassistant.json"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\workflows\\coffee.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\workflows\\coffee.json"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\workflows\\hospitalmessage.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\workflows\\hospitalmessage.json"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\workflows\\medicalmessage.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\workflows\\medicalmessage.json"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\workflows\\promptspark.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\workflows\\promptspark.json"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\workflows\\troubleshoot.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\workflows\\troubleshoot.json"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\workflows\\workflow.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\workflows\\workflow.json"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\backgrounds\\bg-header-video-mobile-fallback.jpg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\backgrounds\\bg-header-video-mobile-fallback.jpg"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\backgrounds\\bg-SardinaSunset.jpg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\backgrounds\\bg-SardinaSunset.jpg"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\iPadPro\\landscape_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\iPadPro\\landscape_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\iPadPro\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\iPadPro\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\landscape.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\landscape.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\landscape_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\landscape_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\portrait.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\portrait.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\iPhoneX\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\Macbook\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\Macbook\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\img\\device-mockups\\MacbookPro\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\img\\device-mockups\\MacbookPro\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\dist\\images\\GPT-Entity-Diagram.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\dist\\images\\GPT-Entity-Diagram.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\dist\\images\\PromptSpark-icon-transparent.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\dist\\images\\PromptSpark-icon-transparent.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\dist\\images\\PromptSpark-icon.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\dist\\images\\PromptSpark-icon.png"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\dist\\images\\PromptSpark-icon.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\dist\\images\\PromptSpark-icon.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\assets\\dist\\images\\PromptSpark.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\assets\\dist\\images\\PromptSpark.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\build-assets.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\build-assets.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\build-scripts.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\build-scripts.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\build-scss.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\build-scss.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\clean.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\clean.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\purge-config.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\purge-config.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\render-assets.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\render-assets.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\render-scripts.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\render-scripts.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\render-scss.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\render-scss.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\sb-watch.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\sb-watch.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\smoke-nasa-picture.ps1",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\smoke-nasa-picture.ps1"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\start-debug.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\start-debug.js"
+    },
+    {
+      "source": "WebSpark.Portal\\scripts\\start.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\scripts\\start.js"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\android-chrome-192x192.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\android-chrome-192x192.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\android-chrome-512x512.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\android-chrome-512x512.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\apple-touch-icon.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\apple-touch-icon.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\favicon-16x16.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\favicon-16x16.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\favicon-32x32.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\favicon-32x32.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\favicon.ico",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\favicon.ico"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\favicon.svg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\favicon.svg"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\robots.txt",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\robots.txt"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\site.webmanifest",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\site.webmanifest"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\sitemap.xml",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\sitemap.xml"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\css\\brand-refresh.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\css\\brand-refresh.css"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\css\\promptspark-explorer.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\css\\promptspark-explorer.css"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\css\\promptspark-workspace.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\css\\promptspark-workspace.css"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\css\\workflow-explorer.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\css\\workflow-explorer.css"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\make-bold-solutions-logo.svg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\make-bold-solutions-logo.svg"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\js\\workflow-explorer.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\js\\workflow-explorer.js"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\workflows\\chatassistant.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\workflows\\chatassistant.json"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\workflows\\coffee.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\workflows\\coffee.json"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\workflows\\hospitalmessage.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\workflows\\hospitalmessage.json"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\workflows\\medicalmessage.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\workflows\\medicalmessage.json"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\workflows\\promptspark.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\workflows\\promptspark.json"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\workflows\\troubleshoot.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\workflows\\troubleshoot.json"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\workflows\\workflow.json",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\workflows\\workflow.json"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\backgrounds\\bg-header-video-mobile-fallback.jpg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\backgrounds\\bg-header-video-mobile-fallback.jpg"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\backgrounds\\bg-SardinaSunset.jpg",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\backgrounds\\bg-SardinaSunset.jpg"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\iPadPro\\landscape_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\iPadPro\\landscape_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\iPadPro\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\iPadPro\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\landscape.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\landscape.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\landscape_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\landscape_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\portrait.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\portrait.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\iPhoneX\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\Macbook\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\Macbook\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\img\\device-mockups\\MacbookPro\\portrait_black.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\img\\device-mockups\\MacbookPro\\portrait_black.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\css\\PromptSpark.min.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\css\\PromptSpark.min.css"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\css\\webspark.min.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\css\\webspark.min.css"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\images\\GPT-Entity-Diagram.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\images\\GPT-Entity-Diagram.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\images\\PromptSpark-icon-transparent.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\images\\PromptSpark-icon-transparent.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\images\\PromptSpark-icon.png",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\images\\PromptSpark-icon.png"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\images\\PromptSpark-icon.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\images\\PromptSpark-icon.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\images\\PromptSpark.webp",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\images\\PromptSpark.webp"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\js\\datatables-export.min.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\js\\datatables-export.min.js"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\js\\webspark.min.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\js\\webspark.min.js"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\css\\fonts\\bootstrap-icons.woff2",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\css\\fonts\\bootstrap-icons.woff2"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Program.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Program.cs"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\PromptSpark.Recipe.Console.csproj",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\PromptSpark.Recipe.Console.csproj"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Commands\\ModelMigrationCommand.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Commands\\ModelMigrationCommand.cs"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Service\\JsonCleaner.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Service\\JsonCleaner.cs"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Service\\JsonSchemaGenerator.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Service\\JsonSchemaGenerator.cs"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Service\\MathReasoningResponse.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Service\\MathReasoningResponse.cs"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Service\\SchemaComparer.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Service\\SchemaComparer.cs"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Service\\Step.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Service\\Step.cs"
+    },
+    {
+      "source": "PromptSpark.SchemaTest\\Program.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.SchemaTest\\Program.cs"
+    },
+    {
+      "source": "PromptSpark.SchemaTest\\PromptSpark.SchemaTest.csproj",
+      "destination": "ApiSpark\\tools\\PromptSpark.SchemaTest\\PromptSpark.SchemaTest.csproj"
+    },
+    {
+      "source": "PromptSpark.SchemaTest\\Utility\\JsonSchemaUtility.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.SchemaTest\\Utility\\JsonSchemaUtility.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\GlobalUsings.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\GlobalUsings.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\WebSpark.Portal.Tests.csproj",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\WebSpark.Portal.Tests.csproj"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\ChatCompatibilityTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\ChatCompatibilityTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\DefinitionExecutionTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\DefinitionExecutionTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\DefinitionModelCheckTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\DefinitionModelCheckTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\DefinitionModelMigrationTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\DefinitionModelMigrationTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\DefinitionRefreshTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\DefinitionRefreshTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\EnhancedChatDeliveryTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\EnhancedChatDeliveryTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\ModelClientFactoryTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\ModelClientFactoryTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\ModelHealthTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\ModelHealthTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\ModelMigrationCommandTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\ModelMigrationCommandTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\ModelProfileResolverTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\ModelProfileResolverTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\ModelSchemaMigrationTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\ModelSchemaMigrationTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\ModelTelemetryTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\ModelTelemetryTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\RecipeGenerationTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\RecipeGenerationTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\RecipePersistenceTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\RecipePersistenceTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\RequestSettingsTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\RequestSettingsTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\SemanticKernelWireTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\SemanticKernelWireTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\StreamingModelRoutingTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\StreamingModelRoutingTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\StructuredOutputTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\StructuredOutputTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Models\\TestModelLogger.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Models\\TestModelLogger.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Security\\AdminWriteAccessTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Security\\AdminWriteAccessTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Seo\\ImageAccessibilityTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Seo\\ImageAccessibilityTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Seo\\NavigationMetadataServiceTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Seo\\NavigationMetadataServiceTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Seo\\PaginationMetadataServiceTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Seo\\PaginationMetadataServiceTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Seo\\SeoOptionsTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Seo\\SeoOptionsTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Seo\\SitemapServiceTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Seo\\SitemapServiceTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Controllers\\RecipeChatApiAuthTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Controllers\\RecipeChatApiAuthTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Controllers\\RecipeChatApiControllerTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Controllers\\RecipeChatApiControllerTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Controllers\\RecipeChatModelCompatibilityTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Controllers\\RecipeChatModelCompatibilityTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Data\\RecipeChatContextTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Data\\RecipeChatContextTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\ChatCompletionMetadataTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\ChatCompletionMetadataTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\ChatServiceTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\ChatServiceTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\HintGenerationServiceTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\HintGenerationServiceTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\RecipeChatLLMServiceTests.cs",
+      "destination": "ApiSpark\\tests\\MakeBoldSpark.Portal.Tests\\Areas\\RecipeSpark\\Services\\RecipeChatLLMServiceTests.cs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\.gitignore",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\.gitignore"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\explorer-client.test.mjs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\explorer-client.test.mjs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\PAGE-AUDIT.md",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\PAGE-AUDIT.md"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\README.md",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\README.md"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\smoke.mjs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\smoke.mjs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\host\\FixtureModelSupport.cs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\host\\FixtureModelSupport.cs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\host\\Program.cs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\host\\Program.cs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\host\\PromptSparkRazor.TestHost.csproj",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\host\\PromptSparkRazor.TestHost.csproj"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion__Enhanced.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion__Enhanced.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion__PickDefinition.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion__PickDefinition.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion__Variant.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__ChatCompletion__Variant.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Delete.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Delete.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Details.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Details.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Edit.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Edit.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Refresh.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Definitions__Refresh.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Delete.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Delete.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Details.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Details.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Edit.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Edit.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Refresh.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__DefinitionTypes__Refresh.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChat.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChat.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChatCompletion.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChatCompletion.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChatCompletion__PickDefinition.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChatCompletion__PickDefinition.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChatCompletion__Variant.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__EnhancedChatCompletion__Variant.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__Create.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__Create.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__Details.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__Details.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__empty.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__empty.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__error.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__error.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__SparkError.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Explorer__SparkError.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__Chat.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__Chat.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__KitchenSink.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__KitchenSink.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__LearnMore.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__LearnMore.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__PageDisplay.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__PageDisplay.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__Privacy.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__Privacy.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__TestOnPageNavigation.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Home__TestOnPageNavigation.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Create.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Create.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Delete.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Delete.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Details.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Details.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Edit.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Responses__Edit.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Shared__Error.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Shared__Error.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Shared__NotFound.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Shared__NotFound.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts__Delete.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts__Delete.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts__Details.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts__Details.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts__Edit.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__UserPrompts__Edit.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__AddNode.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__AddNode.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__DeleteNode.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__DeleteNode.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__Details.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__Details.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__EditNode.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__EditNode.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__Flowchart.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__Flowchart.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__Tree.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\PromptSpark__Workflow__Tree.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\report.json",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\report.json"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__definition-responses.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__definition-responses.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__footer-scripts.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__footer-scripts.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__footer.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__footer.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__gpt-responses.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__gpt-responses.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__navigation.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__navigation.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__tree-node.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__tree-node.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__user-prompt-detail.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__user-prompt-detail.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\rendered\\__partial__validation.html",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\rendered\\__partial__validation.html"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\ResponseController.Tests\\GlobalUsings.cs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\ResponseController.Tests\\GlobalUsings.cs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\ResponseController.Tests\\Program.cs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\ResponseController.Tests\\Program.cs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\ResponseController.Tests\\ResponseController.Tests.csproj",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\ResponseController.Tests\\ResponseController.Tests.csproj"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\host\\Controllers\\FixtureControllers.cs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\host\\Controllers\\FixtureControllers.cs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\host\\Controllers\\FixtureData.cs",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\host\\Controllers\\FixtureData.cs"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\host\\Views\\Shared\\Sections\\Meta\\_metatags.cshtml",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\host\\Views\\Shared\\Sections\\Meta\\_metatags.cshtml"
+    },
+    {
+      "source": "tests\\PromptSparkRazor.Tests\\host\\Views\\Shared\\Sections\\Meta\\_structureddata.cshtml",
+      "destination": "ApiSpark\\tests\\PromptSparkRazor.Tests\\host\\Views\\Shared\\Sections\\Meta\\_structureddata.cshtml"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\.gitignore",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\.gitignore"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\browser.spec.mjs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\browser.spec.mjs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\enhanced-chat.spec.mjs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\enhanced-chat.spec.mjs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\package-lock.json",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\package-lock.json"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\package.json",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\package.json"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\playwright.config.mjs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\playwright.config.mjs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\README.md",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\README.md"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\ci\\workflow-explorer-tests.yml",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\ci\\workflow-explorer-tests.yml"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\helpers\\workflow-script.mjs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\helpers\\workflow-script.mjs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\host\\Program.cs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\host\\Program.cs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\host\\WorkflowExplorer.TestHost.csproj",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\host\\WorkflowExplorer.TestHost.csproj"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\playwright-report\\index.html",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\playwright-report\\index.html"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\test-results\\.last-run.json",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\test-results\\.last-run.json"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\tests\\fixtures.mjs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\tests\\fixtures.mjs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\tests\\unit.test.mjs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\tests\\unit.test.mjs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\host\\Controllers\\WorkflowController.cs",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\host\\Controllers\\WorkflowController.cs"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\host\\Views\\Shared\\_Layout.cshtml",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\host\\Views\\Shared\\_Layout.cshtml"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\host\\Areas\\PromptSpark\\Views\\_ViewImports.cshtml",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\host\\Areas\\PromptSpark\\Views\\_ViewImports.cshtml"
+    },
+    {
+      "source": "tests\\WorkflowExplorer.Tests\\host\\Areas\\PromptSpark\\Views\\_ViewStart.cshtml",
+      "destination": "ApiSpark\\tests\\WorkflowExplorer.Tests\\host\\Areas\\PromptSpark\\Views\\_ViewStart.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Models\\Nasa\\ApodModels.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Models\\Nasa\\ApodModels.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Models\\Nasa\\ApodWire.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Models\\Nasa\\ApodWire.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Models\\Nasa\\NasaPageViewModel.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Models\\Nasa\\NasaPageViewModel.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Models\\Art\\ArtWork.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Models\\Art\\ArtWork.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Models\\Art\\ArtWorksResponse.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Models\\Art\\ArtWorksResponse.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Models\\Art\\Datum.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Models\\Art\\Datum.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Models\\Art\\Pagination.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Models\\Art\\Pagination.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Services\\Nasa\\ApodDate.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Services\\Nasa\\ApodDate.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Services\\Nasa\\ApodHtml.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Services\\Nasa\\ApodHtml.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Services\\Nasa\\ApodMapper.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Services\\Nasa\\ApodMapper.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Services\\Nasa\\ApodService.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Services\\Nasa\\ApodService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Services\\Nasa\\IApodService.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Services\\Nasa\\IApodService.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Services\\Nasa\\NasaPageRateLimit.cs",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Services\\Nasa\\NasaPageRateLimit.cs"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Views\\NasaPicture\\Index.cshtml",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Views\\NasaPicture\\Index.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Views\\NasaPicture\\_Diagnostics.cshtml",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Views\\NasaPicture\\_Diagnostics.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Views\\NasaPicture\\_Entry.cshtml",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Views\\NasaPicture\\_Entry.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Views\\NasaPicture\\_Gallery.cshtml",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Views\\NasaPicture\\_Gallery.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Views\\ArtInstitute\\ArtDetails.cshtml",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Views\\ArtInstitute\\ArtDetails.cshtml"
+    },
+    {
+      "source": "WebSpark.Portal\\Areas\\AsyncSpark\\Views\\ArtInstitute\\Index.cshtml",
+      "destination": "DemoSite\\DemoSite.Web\\Areas\\AsyncSpark\\Views\\ArtInstitute\\Index.cshtml"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\ApodDateTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\ApodDateTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\ApodHtmlTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\ApodHtmlTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\ApodLiveContractTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\ApodLiveContractTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\ApodMapperTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\ApodMapperTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\ApodServiceTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\ApodServiceTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\NasaPictureControllerTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\NasaPictureControllerTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\NasaPicturePageTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\NasaPicturePageTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\NasaRateLimitTests.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\NasaRateLimitTests.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\by-date-261010.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\by-date-261010.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\gallery-empty.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\gallery-empty.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\gallery-last-page.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\gallery-last-page.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\gallery-page1.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\gallery-page1.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\hostile-credit.html",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\hostile-credit.html"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\hostile-explanation.html",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\hostile-explanation.html"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\iframe-type-2025-03-02.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\iframe-type-2025-03-02.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\latest-image.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\latest-image.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\missing-media-type-241207.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\missing-media-type-241207.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\not-found-301231.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\not-found-301231.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\sweep-40.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\sweep-40.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-260624.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-260624.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-260909.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-260909.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-260913.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-260913.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-youtube-2026-07-29.json",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Fixtures\\video-youtube-2026-07-29.json"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Support\\CapturingLogger.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Support\\CapturingLogger.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Support\\FaultServer.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Support\\FaultServer.cs"
+    },
+    {
+      "source": "tests\\WebSpark.Portal.Tests\\Areas\\AsyncSpark\\Nasa\\Support\\Fixture.cs",
+      "destination": "DemoSite\\DemoSite.Tests\\Areas\\AsyncSpark\\Nasa\\Support\\Fixture.cs"
+    },
+    {
+      "source": "DocSpark\\ClassInfo.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\ClassInfo.cs"
+    },
+    {
+      "source": "DocSpark\\ConsoleProgressReporter.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\ConsoleProgressReporter.cs"
+    },
+    {
+      "source": "DocSpark\\DocSpark.csproj",
+      "destination": "DemoSite\\tools\\DocSpark\\DocSpark.csproj"
+    },
+    {
+      "source": "DocSpark\\DocSparkConfig.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\DocSparkConfig.cs"
+    },
+    {
+      "source": "DocSpark\\FileService.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\FileService.cs"
+    },
+    {
+      "source": "DocSpark\\IProgressReporter.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\IProgressReporter.cs"
+    },
+    {
+      "source": "DocSpark\\MarkdownGenerator.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\MarkdownGenerator.cs"
+    },
+    {
+      "source": "DocSpark\\MethodInfo.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\MethodInfo.cs"
+    },
+    {
+      "source": "DocSpark\\Program.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\Program.cs"
+    },
+    {
+      "source": "DocSpark\\ProjectInfo.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\ProjectInfo.cs"
+    },
+    {
+      "source": "DocSpark\\PropertyInfo.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\PropertyInfo.cs"
+    },
+    {
+      "source": "DocSpark\\SolutionService.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\SolutionService.cs"
+    },
+    {
+      "source": "DocSpark\\SyntaxAnalysisService.cs",
+      "destination": "DemoSite\\tools\\DocSpark\\SyntaxAnalysisService.cs"
+    }
+  ],
+  "omittedAfterReconciliation": [
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\App.jsx",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\App.jsx"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\index.jsx",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\index.jsx"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\npm_build.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\npm_build.js"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\styles.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\styles.css"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\utils\\api.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\utils\\api.js"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\components\\ClassViewer\\ClassViewer.jsx",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\components\\ClassViewer\\ClassViewer.jsx"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\components\\Dashboard\\Dashboard.jsx",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\components\\Dashboard\\Dashboard.jsx"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\components\\Search\\Search.jsx",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\components\\Search\\Search.jsx"
+    },
+    {
+      "source": "WebSpark.Portal\\src\\docspark-viewer\\components\\Sidebar\\Sidebar.jsx",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\src\\docspark-viewer\\components\\Sidebar\\Sidebar.jsx"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\docspark-viewer\\docspark-viewer.min.css",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\docspark-viewer\\docspark-viewer.min.css"
+    },
+    {
+      "source": "WebSpark.Portal\\wwwroot\\dist\\docspark-viewer\\docspark-viewer.min.js",
+      "destination": "ApiSpark\\src\\MakeBoldSpark.Portal\\wwwroot\\dist\\docspark-viewer\\docspark-viewer.min.js"
+    },
+    {
+      "source": "PromptSpark.Recipe.Console\\Service\\OpenAiService.cs",
+      "destination": "ApiSpark\\tools\\PromptSpark.Recipe.Console\\Service\\OpenAiService.cs"
+    }
+  ],
+  "notes": "One-time additive import; destinations adapted afterward. Existing Core/Recipe remain authoritative. Obsolete DocSpark React frontend and direct-provider console service are superseded."
+}

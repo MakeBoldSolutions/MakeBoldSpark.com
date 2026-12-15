@@ -1,0 +1,361 @@
+@model MakeBoldSpark.Core.Data.Post
+@{
+    ViewData["Title"] = "Create Post";
+    var authors = ViewData["Authors"] as IEnumerable<MakeBoldSpark.Core.Models.AuthorItem> ?? Enumerable.Empty<MakeBoldSpark.Core.Models.AuthorItem>();
+    var categories = ViewData["Categories"] as IEnumerable<MakeBoldSpark.Core.Models.CategoryItem> ?? Enumerable.Empty<MakeBoldSpark.Core.Models.CategoryItem>();
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Posts</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Create Post</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-plus-circle text-primary me-2"></i>
+                        Create New Post
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Add a new blog post to your website
+                    </p>
+                </div>
+                <div>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Posts
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-pencil-square text-primary me-2"></i>
+                            Post Content
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label fw-bold">Title *</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter post title" maxlength="160">
+                            <div class="form-text">The main title of your post (max 160 characters)</div>
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter a brief description of your post" maxlength="450"></textarea>
+                            <div class="form-text">Brief summary that appears in previews and search results (max 450 characters)</div>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <!-- Slug -->
+                        <div class="mb-3">
+                            <label asp-for="Slug" class="form-label fw-bold">URL Slug</label>
+                            <input asp-for="Slug" class="form-control" placeholder="auto-generated-from-title" maxlength="160">
+                            <div class="form-text">URL-friendly version of the title (leave blank to auto-generate)</div>
+                            <span asp-validation-for="Slug" class="text-danger"></span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="mb-3">
+                            <label asp-for="Content" class="form-label fw-bold">Content *</label>
+                            <textarea asp-for="Content" class="form-control" rows="15" placeholder="Write your post content using Markdown formatting..."></textarea>
+                            <div class="form-text">
+                                You can use <strong>Markdown</strong> for formatting:
+                                <code>**bold**</code>, <code>*italic*</code>, <code># Heading</code>, <code>[link](url)</code>, <code>![image](url)</code>
+                            </div>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+
+                        <!-- Cover Image -->
+                        <div class="mb-3">
+                            <label asp-for="Cover" class="form-label fw-bold">Cover Image URL</label>
+                            <input asp-for="Cover" class="form-control" placeholder="https://example.com/image.jpg" maxlength="160">
+                            <div class="form-text">Optional cover image for your post</div>
+                            <span asp-validation-for="Cover" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                @if (categories.Any())
+                {
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">
+                                <i class="bi bi-tags text-success me-2"></i>
+                                Categories
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-text mb-3">Select categories that best describe your post content:</div>
+                            <div class="row">
+                                @foreach (var category in categories)
+                                {
+                                    <div class="col-md-6 col-lg-4 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="CategoryIds" value="@category.Id" id="category-@category.Id">
+                                            <label class="form-check-label" for="category-@category.Id">
+                                                @category.Category
+                                                @if (category.PostCount > 0)
+                                                {
+                                                    <small class="text-muted">(@category.PostCount posts)</small>
+                                                }
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Publishing Options -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-gear text-secondary me-2"></i>
+                            Publishing Options
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <!-- Author -->
+                        <div class="mb-3">
+                            <label asp-for="AuthorId" class="form-label fw-bold">Author</label>
+                            <select asp-for="AuthorId" class="form-select">
+                                <option value="0">Select an author...</option>
+                                @foreach (var author in authors)
+                                {
+                                    <option value="@author.Id">@author.DisplayName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="AuthorId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Post Type -->
+                        <div class="mb-3">
+                            <label asp-for="PostType" class="form-label fw-bold">Post Type</label>
+                            <select asp-for="PostType" class="form-select">
+                                <option value="@PostType.Post">Blog Post</option>
+                                <option value="@PostType.Page">Static Page</option>
+                            </select>
+                            <span asp-validation-for="PostType" class="text-danger"></span>
+                        </div>
+
+                        <!-- Featured -->
+                        <div class="form-check mb-3">
+                            <input asp-for="IsFeatured" class="form-check-input" type="checkbox">
+                            <label asp-for="IsFeatured" class="form-check-label fw-bold">
+                                <i class="bi bi-star text-warning me-1"></i>
+                                Featured Post
+                            </label>
+                            <div class="form-text">Featured posts appear prominently on the blog homepage</div>
+                        </div>
+
+                        <!-- Publish Date -->
+                        <div class="mb-3">
+                            <label asp-for="Published" class="form-label fw-bold">Publish Date</label>
+                            <input asp-for="Published" type="datetime-local" class="form-control">
+                            <div class="form-text">Leave as minimum date to save as draft</div>
+                            <span asp-validation-for="Published" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Preview -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-search text-info me-2"></i>
+                            SEO Preview
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="seo-preview" id="seo-preview">
+                            <div class="seo-title text-primary mb-1">
+                                <span id="preview-title">Your Post Title</span>
+                            </div>
+                            <div class="seo-url text-success small mb-1">
+                                <span>yoursite.com/blog/</span><span id="preview-slug">your-post-slug</span>
+                            </div>
+                            <div class="seo-description text-muted small">
+                                <span id="preview-description">Your post description will appear here...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3 pt-3 border-top">
+                            <div class="row text-center">
+                                <div class="col">
+                                    <div class="small text-muted">Title</div>
+                                    <span id="title-count" class="badge bg-secondary">0</span>
+                                </div>
+                                <div class="col">
+                                    <div class="small text-muted">Description</div>
+                                    <span id="description-count" class="badge bg-secondary">0</span>
+                                </div>
+                                <div class="col">
+                                    <div class="small text-muted">Content</div>
+                                    <span id="content-count" class="badge bg-secondary">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tips -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            Writing Tips
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0 small">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success me-2"></i>
+                                <strong>Title:</strong> Keep it under 60 characters for better SEO
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success me-2"></i>
+                                <strong>Description:</strong> Aim for 150-160 characters
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success me-2"></i>
+                                <strong>Content:</strong> Use headings, lists, and images to break up text
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success me-2"></i>
+                                <strong>Categories:</strong> Select 2-3 relevant categories
+                            </li>
+                            <li class="mb-0">
+                                <i class="bi bi-check-circle text-success me-2"></i>
+                                <strong>Images:</strong> Use high-quality images with descriptive alt text
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancel
+                    </a>
+                    <div>
+                        <button type="submit" name="action" value="draft" class="btn btn-outline-primary me-2">
+                            <i class="bi bi-save me-1"></i> Save as Draft
+                        </button>
+                        <button type="submit" name="action" value="publish" class="btn btn-success">
+                            <i class="bi bi-rocket me-1"></i> Publish Post
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Auto-generate slug from title
+            $('#Title').on('input', function() {
+                var title = $(this).val();
+                var slug = title.toLowerCase()
+                    .replace(/[^a-z0-9\s-]/g, '') // Remove special characters
+                    .replace(/\s+/g, '-')         // Replace spaces with hyphens
+                    .replace(/-+/g, '-')          // Replace multiple hyphens with single hyphen
+                    .trim()                       // Remove leading/trailing spaces
+                    .replace(/^-+|-+$/g, '');     // Remove leading/trailing hyphens
+                
+                if ($('#Slug').val() === '') {
+                    $('#Slug').val(slug);
+                }
+                
+                updateSEOPreview();
+            });
+
+            // Update SEO preview
+            function updateSEOPreview() {
+                var title = $('#Title').val() || 'Your Post Title';
+                var slug = $('#Slug').val() || 'your-post-slug';
+                var description = $('#Description').val() || 'Your post description will appear here...';
+                
+                $('#preview-title').text(title);
+                $('#preview-slug').text(slug);
+                $('#preview-description').text(description);
+                
+                // Update character counts
+                $('#title-count').text($('#Title').val().length)
+                    .removeClass('bg-secondary bg-success bg-warning bg-danger')
+                    .addClass(getCountBadgeClass($('#Title').val().length, 60));
+                
+                $('#description-count').text($('#Description').val().length)
+                    .removeClass('bg-secondary bg-success bg-warning bg-danger')
+                    .addClass(getCountBadgeClass($('#Description').val().length, 160));
+                
+                $('#content-count').text($('#Content').val().length)
+                    .removeClass('bg-secondary bg-success bg-warning bg-danger')
+                    .addClass(getCountBadgeClass($('#Content').val().length, 300));
+            }
+            
+            function getCountBadgeClass(count, optimal) {
+                if (count === 0) return 'bg-secondary';
+                if (count < optimal * 0.5) return 'bg-warning';
+                if (count <= optimal) return 'bg-success';
+                return 'bg-danger';
+            }
+            
+            // Bind events for real-time updates
+            $('#Title, #Slug, #Description, #Content').on('input', updateSEOPreview);
+            
+            // Handle form submission
+            $('form').on('submit', function(e) {
+                var action = $(e.originalEvent.submitter).attr('value');
+                if (action === 'publish') {
+                    $('#Published').val(new Date().toISOString().slice(0, 16));
+                }
+            });
+            
+            // Initialize
+            updateSEOPreview();
+        });
+    </script>
+}
+

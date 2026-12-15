@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>40c9aa10-c8b2-4e03-9d48-40fc6a373ee9</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Newtonsoft.Json.Schema" Version="4.0.2" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <PackageReference Include="WebSpark.HttpClientUtility" Version="5.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PromptSpark.Domain\PromptSpark.Domain.csproj" />
+    <ProjectReference Include="..\..\src\MakeBoldSpark.Recipe\MakeBoldSpark.Recipe.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+/* Workflow Chat page. Brand tokens come from brand-refresh.css. */
+.wc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; padding: 24px 0 64px; align-items: start; }
+.wc-chat { display: flex; flex-direction: column; height: clamp(480px, calc(100vh - 250px), 820px); border: 1px solid var(--brand-line); border-radius: 2px; background: var(--brand-paper-soft); }
+.ps-workspace .wc-header { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--brand-line); }
+.wc-header h1 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+.wc-status { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--brand-muted); font-size: .85rem; }
+.wc-status::before { width: 8px; height: 8px; border-radius: 50%; background: #a8741a; content: ""; }
+.wc-status[data-state="connected"]::before { background: #2f7d4f; }
+.wc-status[data-state="error"]::before { background: var(--brand-brick); }
+.wc-messages { flex: 1; min-height: 0; margin: 0; padding: 20px; overflow-y: auto; list-style: none; }
+.wc-message { max-width: 80%; margin-bottom: 16px; }
+.wc-sender { display: block; margin-bottom: 4px; color: var(--brand-muted); font-size: .8rem; }
+.wc-body { width: fit-content; padding: 10px 14px; border: 1px solid var(--brand-line); border-radius: 2px; background: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wc-user { margin-left: auto; }
+.wc-user .wc-sender { text-align: right; }
+.wc-user .wc-body { margin-left: auto; border-color: var(--brand-brick); background: var(--brand-brick); color: #fff; }
+.wc-note { max-width: none; }
+.wc-note .wc-body { border-style: dashed; background: transparent; }
+.wc-options { display: flex; flex-wrap: wrap; gap: 8px; max-height: 35%; padding: 0 20px 14px; overflow-y: auto; }
+.wc-options .btn { text-align: left; }
+.wc-form { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--brand-line); }
+.wc-step { padding-top: 4px; }
+.wc-step h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.wc-step h3 { margin: 28px 0 10px; font-size: 1rem; }
+.wc-step-question { color: var(--brand-ink); overflow-wrap: anywhere; }
+.wc-path { max-height: 260px; margin: 0; padding-left: 1.3rem; overflow-y: auto; color: var(--brand-muted); font-size: .9rem; }
+.wc-path li { margin-bottom: 6px; }
+.wc-path li:last-child { color: var(--brand-ink); font-weight: 600; }
+.wc-hint { margin-top: 20px; color: var(--brand-muted); font-size: .85rem; }
+.wc-layout .btn:disabled { opacity: .5; }
+.wc-layout .btn-primary:disabled { border-color: var(--brand-brick); background: var(--brand-brick); color: #fff; }
+.wc-layout .btn-outline-primary:disabled { border-color: var(--brand-ink); background: transparent; color: var(--brand-ink); }
+/* The page has its own actions; floating shortcuts would cover the message box. */
+body:has(#workflow-chat) .ps-floating-actions { display: none; }
+@media (max-width: 991px) {
+    .wc-layout { grid-template-columns: minmax(0, 1fr); }
+    .wc-chat { height: clamp(440px, calc(100vh - 220px), 720px); }
+    .wc-message { max-width: 92%; }
+}

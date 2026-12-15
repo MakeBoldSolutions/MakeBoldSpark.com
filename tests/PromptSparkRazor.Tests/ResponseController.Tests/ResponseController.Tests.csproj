@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="../../../src/MakeBoldSpark.Portal/Areas/PromptSpark/Controllers/ResponsesController.cs" Link="Production/ResponsesController.cs" />
+    <Compile Include="../../../src/MakeBoldSpark.Portal/Areas/PromptSpark/Controllers/PromptSparkBaseController.cs" Link="Production/PromptSparkBaseController.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Service/IResponseService.cs" Link="Production/IResponseService.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Service/ResponseService.cs" Link="Production/ResponseService.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Service/GPTMapper.cs" Link="Production/GPTMapper.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Data/GPTDbContext.cs" Link="Production/GPTDbContext.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Data/ModelMigrationBatch.cs" Link="Production/ModelMigrationBatch.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Data/ModelMigrationChange.cs" Link="Production/ModelMigrationChange.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Data/GPTDefinition.cs" Link="Production/GPTDefinition.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Data/GPTDefinitionType.cs" Link="Production/GPTDefinitionType.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Data/GPTDefinitionResponse.cs" Link="Production/GPTDefinitionResponse.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Data/GPTUserPrompt.cs" Link="Production/GPTUserPrompt.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionDto.cs" Link="Production/DefinitionDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionResponseDto.cs" Link="Production/DefinitionResponseDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionTypeDto.cs" Link="Production/DefinitionTypeDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/UserPromptDto.cs" Link="Production/UserPromptDto.cs" />
+    <Compile Include="../../../src/MakeBoldSpark.Core/Models/ViewModels/ErrorViewModel.cs" Link="Production/ErrorViewModel.cs" />
+  </ItemGroup>
+</Project>

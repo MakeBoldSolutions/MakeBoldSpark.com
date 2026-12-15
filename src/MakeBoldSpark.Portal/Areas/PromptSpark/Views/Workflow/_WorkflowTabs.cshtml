@@ -1,0 +1,17 @@
+@model (string FileName, string Active)
+@{
+    var tabs = new[] { ("Chat", "Chat", "bi-chat-dots"), ("Flowchart", "Map", "bi-diagram-3"), ("Tree", "Outline", "bi-list-nested"), ("Details", "Edit", "bi-pencil-square") };
+}
+<div class="ps-workflow-bar">
+    <div class="ps-workflow-name">
+        <a asp-area="PromptSpark" asp-controller="Workflow" asp-action="Index" class="wf-back">&larr; All workflows</a>
+        <strong>@System.IO.Path.GetFileNameWithoutExtension(Model.FileName)?.Replace("_", " ")</strong>
+    </div>
+    <nav class="ps-workflow-tabs" aria-label="Views of this workflow">
+        @foreach (var (action, label, icon) in tabs)
+        {
+            <a asp-area="PromptSpark" asp-controller="Workflow" asp-action="@action" asp-route-fileName="@Model.FileName"
+               class="@(action == Model.Active ? "active" : "")" aria-current="@(action == Model.Active ? "page" : null)"><i class="bi @icon" aria-hidden="true"></i>@label</a>
+        }
+    </nav>
+</div>

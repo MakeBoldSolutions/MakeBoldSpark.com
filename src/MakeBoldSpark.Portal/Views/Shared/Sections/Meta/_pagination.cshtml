@@ -1,0 +1,35 @@
+@using WebSpark.Portal.Services.Seo
+@inject IPaginationMetadataService PaginationService
+@inject ICanonicalUrlHelper CanonicalHelper
+
+@{
+    // Extract pagination parameters from ViewData
+    var currentPage = ViewData["CurrentPage"] as int? ?? 1;
+    var totalPages = ViewData["TotalPages"] as int? ?? 1;
+    var basePath = ViewData["PaginationBasePath"] as string ?? Context.Request.Path.Value ?? "/";
+    var queryParams = ViewData["PaginationQueryParams"] as Dictionary<string, string>;
+
+    // Generate pagination URLs
+    var (prevUrl, nextUrl) = PaginationService.GetPaginationUrls(basePath, currentPage, totalPages, queryParams);
+
+    // Generate canonical URL for current page
+    var canonicalUrl = CanonicalHelper.GetCanonicalUrl(Context);
+}
+
+@* Canonical URL for current page *@
+@if (!string.IsNullOrEmpty(canonicalUrl))
+{
+    <link rel="canonical" href="@canonicalUrl" />
+}
+
+@* Previous page link *@
+@if (!string.IsNullOrEmpty(prevUrl))
+{
+    <link rel="prev" href="@($"{Context.Request.Scheme}://{Context.Request.Host}{prevUrl}")" />
+}
+
+@* Next page link *@
+@if (!string.IsNullOrEmpty(nextUrl))
+{
+    <link rel="next" href="@($"{Context.Request.Scheme}://{Context.Request.Host}{nextUrl}")" />
+}

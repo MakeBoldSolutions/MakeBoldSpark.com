@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    @await Html.PartialAsync("~/Views/Shared/Sections/Meta/_metatags.cshtml")
+    @await Html.PartialAsync("~/Views/Shared/Sections/Meta/_structureddata.cshtml")
+    @await RenderSectionAsync("Meta", required: false)
+    
+    <!-- 
+    ** CSS Architecture for PromptSpark Area **
+
+    1. webspark.min.css: Base framework (Bootstrap + WebSpark core components)
+       - Shared across all areas for consistency and caching
+       - Contains: Bootstrap 5, UI Kit components, shared utilities
+    
+    2. PromptSpark.min.css: Area-specific enhancements and customizations  
+       - Contains: PS-prefixed components, custom animations, area branding
+       - Complements (doesn't replace) the base framework
+       - Build via: npm run PromptSpark
+    
+    This approach ensures optimal performance and maintainability.
+    -->
+    
+    <!-- Base WebSpark Styles -->
+    <link href="~/portal/dist/css/webspark.min.css" rel="stylesheet" asp-append-version="true" />
+    
+    <!-- PromptSpark Specific Styles -->
+    <link href="~/portal/dist/css/PromptSpark.min.css" rel="stylesheet" asp-append-version="true" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    
+    @await RenderSectionAsync("Styles", required: false)
+    @await RenderSectionAsync("PageStyles", required: false)
+    <link href="~/portal/css/brand-refresh.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/portal/css/promptspark-workspace.css" rel="stylesheet" asp-append-version="true" />
+    @await RenderSectionAsync("HeadScripts", required: false)
+</head>
+
+<body class="d-flex flex-column min-vh-100 promptspark-area">
+    @Html.AntiForgeryToken()
+    
+    <!-- PromptSpark Unified Navigation Header -->
+    <header class="ps-header">
+        @await Html.PartialAsync("_Navigation")
+        
+        <!-- PromptSpark Breadcrumb Navigation - CONNECTED to navigation -->
+        @{
+            var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+            var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+            var areaName = ViewContext.RouteData.Values["area"]?.ToString();
+        }
+        
+        @if (!string.IsNullOrEmpty(currentController) && !string.IsNullOrEmpty(currentAction))
+        {
+            <nav class="ps-breadcrumb-nav" aria-label="PromptSpark breadcrumb">
+                <div class="container">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="/">
+                                <i class="bi bi-house-door"></i>
+                                WebSpark
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="/PromptSpark">
+                                <i class="bi bi-lightbulb"></i>
+                                PromptSpark
+                            </a>
+                        </li>
+                        @if (currentController != "Home")
+                        {
+                            <li class="breadcrumb-item">
+                                <a href="@Url.Action("Index", currentController, new { area = "PromptSpark" })">@(currentController == "Workflow" ? "Workflow Chat" : currentController)</a>
+                            </li>
+                        }
+                        @if (currentAction != "Index")
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">@currentAction</li>
+                        }
+                    </ol>
+                </div>
+            </nav>
+        }
+    </header>
+
+    <!-- Main Content Area - PROPERLY spaced after unified header -->
+    <main id="main-content" class="flex-shrink-0 promptspark-container ps-workspace-main">
+        <div class="ps-workspace-content">
+            <!-- Alert Section for Messages -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="ps-alert ps-alert-success ps-animate-fade-in">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="ps-alert ps-alert-danger ps-animate-fade-in">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+            @if (TempData["InfoMessage"] != null)
+            {
+                <div class="ps-alert ps-alert-info ps-animate-fade-in">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    @TempData["InfoMessage"]
+                </div>
+            }
+            @if (TempData["WarningMessage"] != null)
+            {
+                <div class="ps-alert ps-alert-warning ps-animate-fade-in">
+                    <i class="bi bi-exclamation-circle-fill me-2"></i>
+                    @TempData["WarningMessage"]
+                </div>
+            }
+
+            <!-- Page Content -->
+            <div class="ps-workspace-page">
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+
+    <!-- PromptSpark Floating Actions -->
+    <div class="ps-floating-actions">
+        @if (User?.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a href="/PromptSpark/Explorer/Create" class="ps-floating-btn ps-btn-primary-float" title="Create New Spark">
+                <i class="bi bi-plus-lg"></i>
+            </a>
+        }
+        <a href="/PromptSpark/Workflow" class="ps-floating-btn ps-btn-secondary-float" title="Workflow Chat">
+            <i class="bi bi-chat-dots"></i>
+        </a>
+        <a href="/PromptSpark/Explorer" class="ps-floating-btn ps-btn-secondary-float" title="Explore Sparks">
+            <i class="bi bi-search"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer mt-auto py-3 bg-light border-top">
+        @await Html.PartialAsync("_footer")
+    </footer>
+
+    <!-- Scripts -->
+    @await Html.PartialAsync("_footer_scripts")
+
+    <!-- PromptSpark Global Initialization -->
+    <script>
+        // Initialize PromptSpark UI components
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips for PromptSpark elements
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Initialize PromptSpark animations
+            const animatedElements = document.querySelectorAll('.ps-animate-fade-in, .ps-animate-slide-up, .ps-animate-scale-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            });
+
+            animatedElements.forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+
+            // PromptSpark floating button interactions
+            const floatingBtns = document.querySelectorAll('.ps-floating-btn');
+            floatingBtns.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Auto-dismiss alerts after 5 seconds
+            const alerts = document.querySelectorAll('.ps-alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-20px)';
+                    setTimeout(() => {
+                        alert.remove();
+                    }, 300);
+                }, 5000);
+            });
+        });
+
+        // PromptSpark global utilities
+        window.PromptSpark = {
+            showAlert: function(message, type = 'info') {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `ps-alert ps-alert-${type} ps-animate-fade-in`;
+                alertDiv.innerHTML = `<i class="bi bi-info-circle-fill me-2"></i>${message}`;
+                
+                const container = document.querySelector('.promptspark-container .container-fluid');
+                if (container) {
+                    container.insertBefore(alertDiv, container.firstChild);
+                    
+                    // Auto-dismiss
+                    setTimeout(() => {
+                        alertDiv.style.opacity = '0';
+                        alertDiv.style.transform = 'translateY(-20px)';
+                        setTimeout(() => {
+                            alertDiv.remove();
+                        }, 300);
+                    }, 5000);
+                }
+            },
+            
+            scrollToTop: function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        };
+    </script>
+    
+    @await Html.PartialAsync("~/Views/Shared/_AntiforgeryAjax.cshtml")
+    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("PageScripts", required: false)
+</body>
+
+</html>

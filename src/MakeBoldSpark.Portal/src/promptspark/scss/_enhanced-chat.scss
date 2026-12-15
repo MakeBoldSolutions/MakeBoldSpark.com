@@ -1,0 +1,571 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Enhanced Chat Component Styles - Explorer Style           * *
+// * * Modern chat interface matching PromptSpark Explorer       * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Chat Interface Layout (Explorer Style)                    * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-chat-interface {
+    width: 100%;
+}
+
+.ps-connection-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.ps-chat-messages-area {
+    max-height: 500px;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+    
+    // Custom scrollbar matching Explorer
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(152, 36, 7, 0.3);
+        border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Welcome Message (using Explorer's card style)             * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-welcome-message {
+    background: white;
+    border-radius: var(--ps-border-radius);
+    overflow: hidden;
+    box-shadow: var(--ps-shadow-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    margin-bottom: 1.5rem;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--ps-shadow-lg);
+    }
+
+    .ps-spark-card-header {
+        padding: 1.25rem;
+        background: var(--ps-primary-gradient);
+        color: white;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+    }
+
+    .ps-spark-card-title {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .ps-spark-card-body {
+        padding: 1.25rem;
+    }
+
+    .ps-spark-card-description {
+        color: #716e69;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Quick Starters (using Explorer's filter pills)            * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-quick-starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    
+    .ps-filter-pill {
+        background: #e3dcd1;
+        border: none;
+        border-radius: 2rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--ps-transition);
+        text-decoration: none;
+        color: #3a3a36;
+
+        &:hover {
+            background: #d8d0c4;
+            transform: translateY(-1px);
+            text-decoration: none;
+            color: #3a3a36;
+        }
+
+        &.active {
+            background: var(--ps-primary-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(152, 36, 7, 0.3);
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Chat Input Section (matching Explorer search)             * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-chat-input-section {
+    .ps-search-input {
+        border: 2px solid transparent;
+        border-radius: var(--ps-border-radius-sm);
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: var(--ps-transition);
+        background: #f1ece5;
+        resize: none;
+        min-height: 44px;
+
+        &:focus {
+            border-color: #982407;
+            box-shadow: 0 0 0 0.2rem rgba(152, 36, 7, 0.25);
+            background: white;
+            outline: none;
+        }
+    }
+
+    .input-group-text {
+        background: #f1ece5;
+    }
+
+    .ps-btn-spark {
+        border-radius: 0.5rem;
+        font-weight: 500;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        transition: var(--ps-transition);
+
+        &.ps-btn-spark-primary {
+            background: var(--ps-primary-gradient);
+            color: white;
+            border: none;
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(152, 36, 7, 0.4);
+                color: white;
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Typing Indicator                                           * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-typing-indicator {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    
+    &.ps-filter-pill {
+        background: #e3dcd1;
+        border: none;
+        border-radius: 2rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #3a3a36;
+    }
+}
+
+.ps-typing-dots {
+    display: flex;
+    gap: 0.25rem;
+
+    span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #982407;
+        animation: ps-typing-dot 1.5s infinite;
+
+        &:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        &:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+    }
+}
+
+@keyframes ps-typing-dot {
+    0%, 20% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Input Hints and Styling                                   * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-input-hints {
+    small {
+        color: #716e69;
+        opacity: 0.8;
+    }
+
+    kbd {
+        background: rgba(152, 36, 7, 0.1);
+        color: #982407;
+        padding: 0.125rem 0.375rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        border: 1px solid rgba(152, 36, 7, 0.2);
+    }
+}
+
+.ps-char-count {
+    font-size: 0.75rem;
+    color: #716e69;
+    
+    &.text-warning {
+        color: #f0ad4e !important;
+    }
+    
+    &.text-danger {
+        color: #d9534f !important;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Legacy Chat Support (for backwards compatibility)         * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// Chat Container
+.chat-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #982407 0%, #731b05 100%);
+    position: relative;
+}
+
+// Chat Header
+.chat-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ai-avatar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #982407, #040605);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    &.small {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+}
+
+.ai-info h5 {
+    margin: 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.ai-status {
+    font-size: 0.875rem;
+    color: #28a745;
+    font-weight: 500;
+
+    &::before {
+        content: '?';
+        margin-right: 0.5rem;
+    }
+}
+
+.chat-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+// Chat Messages - General styling for any chat messages container
+.messagesContainer {
+    height: 60vh;
+    overflow-y: auto;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--ps-border-radius-sm);
+    margin-bottom: 1rem;
+    
+    // Dark theme styling
+    background-color: #1f1f1f;
+    color: #e0e0e0;
+
+    // Scrollbar styling
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #555;
+        border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #333;
+    }
+}
+
+.ps-chat-messages-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    height: 65vh;
+    max-height: 65vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--ps-light);
+    border-radius: var(--ps-border-radius-sm);
+    padding: 1rem;
+}
+
+// Chat Message Types (legacy)
+.ps-user-message,
+.ps-system-message,
+.userInput,
+.systemResponse {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem;
+    max-width: 80%;
+    word-wrap: break-word;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.userInput {
+    background-color: #333333;
+    color: #e0e0e0;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.systemResponse {
+    background-color: #2b2b2b;
+    color: #e0e0e0;
+    align-self: flex-start;
+    margin-right: auto;
+}
+
+// Chat Modal Specific
+.ps-chat-modal {
+    .modal-content {
+        width: 100%;
+        max-width: 100vw;
+        max-height: 90vh;
+        overflow: hidden;
+        border-radius: var(--ps-border-radius);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+}
+
+// Adaptive Cards Container
+.ps-adaptive-card-container {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: var(--ps-border-radius-sm);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.welcome-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--ps-border-radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.ai-greeting {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+}
+
+.greeting-text {
+    h6 {
+        margin: 0 0 0.5rem 0;
+        font-weight: 600;
+        color: #333;
+    }
+
+    p {
+        margin: 0 0 1rem 0;
+        color: #666;
+    }
+}
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.quick-action {
+    background: rgba(152, 36, 7, 0.1);
+    border: 1px solid rgba(152, 36, 7, 0.2);
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: #982407;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: rgba(152, 36, 7, 0.2);
+        transform: translateY(-1px);
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Responsive Design                                          * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+@media (max-width: 768px) {
+    .ps-chat-messages-area {
+        max-height: 400px;
+    }
+
+    .ps-quick-starters {
+        justify-content: center;
+        
+        .ps-filter-pill {
+            font-size: 0.75rem;
+            padding: 0.375rem 0.75rem;
+        }
+    }
+    
+    .ps-chat-input-section {
+        .input-group {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+    
+    .messagesContainer {
+        height: 50vh;
+    }
+    
+    .ps-chat-messages-list {
+        height: 50vh;
+        max-height: 50vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .ps-welcome-message {
+        .ps-spark-card-header,
+        .ps-spark-card-body {
+            padding: 1rem;
+        }
+    }
+    
+    .ps-quick-starters {
+        .ps-filter-pill {
+            flex: 1;
+            text-align: center;
+            min-width: 0;
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Accessibility and Dark Mode                                * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+    .chat-header,
+    .chat-input-area,
+    .ps-chat-input-container {
+        background: rgba(33, 37, 41, 0.95);
+    }
+
+    .welcome-card,
+    .ps-welcome-message {
+        background: rgba(33, 37, 41, 0.95);
+        color: #e3dcd1;
+    }
+
+    .ai-info h5 {
+        color: #e3dcd1;
+    }
+    
+    .ps-spark-card-description {
+        color: #adb5bd;
+    }
+}

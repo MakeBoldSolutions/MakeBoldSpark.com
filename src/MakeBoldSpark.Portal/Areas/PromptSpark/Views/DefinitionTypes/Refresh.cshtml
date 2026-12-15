@@ -1,0 +1,87 @@
+@model DefinitionTypeDto
+
+@{
+    ViewData["Title"] = "Core Spark";
+}
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <span class="ps-workspace-kicker">Core Spark</span>
+            <h1 class="ps-workspace-title">@Model.DefinitionType</h1>
+            <p>@Model.Description</p>
+        </div>
+        <div class="ps-workspace-actions">
+            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model?.DefinitionType">Edit</a>
+            <a class="btn btn-danger" asp-action="Refresh" asp-route-id="@Model?.DefinitionType">Refresh</a>
+            <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="h4 mb-0">Spark Variants</h2>
+                <a class="btn btn-primary" asp-controller="Definitions" asp-action="Edit" asp-route-id="0">Create New</a>
+            </div>
+        <div class="table-responsive">
+        <table id="displayTable" class="table">
+            <thead>
+                <tr>
+                    <th>
+                        Variant Name
+                    </th>
+                    <th>
+                        Core Spark
+                    </th>
+                    <th>
+                        Output
+                    </th>
+                    <th>
+                        GPT Model
+                    </th>
+                    <th>
+                        Temperature
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model?.Definitions??new List<DefinitionDto>())
+                {
+                    <tr>
+                        <td>
+                            <a asp-action="Details" asp-controller="Definitions" asp-route-id="@item.DefinitionId">@Html.DisplayFor(modelItem => item.Name)</a>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DefinitionType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.OutputType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Model)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Temperature)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            var table = $('#displayTable').DataTable(
+                {
+                    paging: false,
+                    scrollY: '40vh',
+                    scrollCollapse: true,
+                    stateSave: false,
+                    colReorder: true
+                });
+        });
+    </script>
+}

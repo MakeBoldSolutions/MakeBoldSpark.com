@@ -1,0 +1,382 @@
+// ==============================
+// 🌟 Global Styles
+// ==============================
+html, body {
+    height: 100%;
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin: 0; // Removes default margin
+    display: flex;
+    flex-direction: column;
+    transition: margin 0.3s ease-in-out, color 0.3s ease, background-color 0.3s ease;
+}
+
+// ==============================
+// 🌟 Layout & Content
+// ==============================
+.content {
+    flex: 1;
+}
+
+.bg-site {
+    background-color: #0B253C;
+}
+
+/* Ensure main content is correctly spaced */
+main.main-content {
+    padding-top: 128px; /* Adjusted to prevent overlap */
+    padding-bottom: 60px; /* Footer spacing */
+    overflow-y: auto;
+    height: calc(100vh - 60px);
+    width: 100%;
+}
+
+// ==============================
+// 🌟 Navbar Styles
+// ==============================
+
+.navbar {
+    z-index: 1050; // Ensures navbar is above content
+    background-color: var(--bs-navbar-bg);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Ensure navbar links are visible in both light and dark modes
+.navbar-light {
+    .navbar-brand, .navbar-nav .nav-link {
+        color: var(--bs-navbar-color);
+
+        &:hover, &:focus {
+            color: var(--bs-navbar-hover-color);
+        }
+
+        &.active {
+            color: var(--bs-navbar-active-color);
+        }
+    }
+}
+
+.navbar-marketing {
+    background: url(/img/backgrounds/bg-SardinaSunset.jpg) no-repeat 50%;
+    background-size: cover;
+    z-index: 1030;
+}
+
+// Mobile Adjustments for Navbar
+.with-top-nav {
+    margin-top: 64px; /* Adds extra space below the top navbar */
+}
+@media (max-width: 991px) {
+    .with-top-nav {
+        margin-top: 72px; /* Slightly more space for mobile */
+    }
+}
+
+// Top navbar toggler button
+.navbar-toggler {
+    background-color: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 5px;
+    padding: 0.5rem;
+    margin-right: 10px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+// Pill-style navigation links
+.nav-pills .nav-link.custom-pill {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+    color: #000;
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-pills .nav-link.custom-pill:hover,
+.nav-pills .nav-link.custom-pill:focus {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333;
+}
+
+// Mobile Navigation Fixes
+@media (max-width: 991px) {
+    .area-navbar {
+        display: none !important;
+    }
+}
+
+// ==============================
+// 🌟 Header
+// ==============================
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 50px;
+    background: var(--bs-navbar-bg);
+    z-index: 1000;
+    border-bottom: 1px solid var(--bs-border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+// ==============================
+// 🌟 Footer
+// ==============================
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background: var(--bs-navbar-bg);
+    z-index: 1000;
+    border-top: 1px solid var(--bs-border-color);
+    flex-shrink: 0;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+// Footer Spacing Adjustments
+.footer {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .row {
+        align-items: center;
+    }
+
+    .col-md-6.small {
+        margin-bottom: 0.5rem;
+    }
+
+    .icon-list-social {
+        margin-bottom: 0.5rem;
+    }
+
+    .icon-list-social-link {
+        margin-right: 0.5rem;
+    }
+
+    .text-md-end {
+        text-align: end;
+    }
+}
+
+// Adjust Footer for Mobile
+@media (max-width: 768px) {
+    .footer {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer .col-12 {
+        margin-bottom: 1.5rem;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .icon-list-social {
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+}
+
+// ==============================
+// 🌟 Additional Components
+// ==============================
+
+// Chat Dropdown
+#chatDropdown {
+    font-size: 1.25rem;
+    padding: 10px 15px;
+    width: 100%;
+    border: 2px solid #007bff;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+// Chat UI Enhancement
+.systemResponse {
+    background-color: #ffffff !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+    max-width: 80%;
+    line-height: 1.5;
+    color: #343a40;
+    padding: 0.75rem 1rem !important;
+    
+    // Styling for code blocks within system responses
+    pre {
+        background-color: #f5f7fa;
+        border-radius: 0.3rem;
+        padding: 0.5rem;
+        border-left: 3px solid #0d6efd;
+        margin: 0.5rem 0;
+        overflow-x: auto;
+    }
+    
+    code {
+        background-color: #f5f7fa;
+        padding: 0.2rem 0.4rem;
+        border-radius: 0.2rem;
+        color: #333;
+        font-size: 0.9em;
+    }
+    
+    // Table styling
+    table {
+        border-collapse: collapse;
+        margin: 0.5rem 0;
+        width: 100%;
+        
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 0.5rem;
+        }
+        
+        th {
+            background-color: #f5f7fa;
+        }
+    }
+}
+
+.userInput {
+    background-color: #f0f4f8 !important;
+    border-radius: 0.5rem !important;
+    padding: 0.75rem 1rem !important;
+    max-width: 80%;
+    line-height: 1.5;
+    color: #343a40;
+}
+
+.copy-btn {
+    vertical-align: top;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    
+    &:hover {
+        background-color: #e9ecef;
+    }
+    
+    .bi {
+        font-size: 0.9rem;
+    }
+}
+
+.message-container {
+    margin-bottom: 1rem !important;
+    
+    .btn {
+        margin-right: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+}
+
+// Welcome message styling
+.welcome-message {
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+    
+    h4 {
+        color: #0d6efd;
+        margin-bottom: 1rem;
+    }
+    
+    .alert {
+        display: inline-block;
+        text-align: left;
+    }
+    
+    .badge {
+        font-family: monospace;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+// Accordion Footer
+.accordion-footer {
+    padding: 0.5rem 1.25rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.125);
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+// Blockquote Styling
+.custom-blockquote {
+    border-left: 5px solid #007bff;
+    background-color: #f8f9fa;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+// Ensuring navbar text is always white
+.navbar-dark .navbar-nav .nav-link {
+    color: white;
+}
+
+// Navbar toggler icon styling
+.navbar-dark .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16' width='16' height='16'%3e%3cpath d='M1.5 2.5A.5.5 0 0 1 2 2h12a.5.5 0 0 1 0 1H2a.5.5 0 0 1-.5-.5zm0 4A.5.5 0 0 1 2 6h12a.5.5 0 0 1 0 1H2a.5.5 0 0 1-.5-.5zm0 4A.5.5 0 0 1 2 10h12a.5.5 0 0 1 0 1H2a.5.5 0 0 1-.5-.5z'%3e%3c/path%3e%3c/svg%3e");
+}
+
+// ==============================
+// 🌟 Definition Lists
+// ==============================
+.dl-horizontal {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.dl-horizontal dt, .dl-horizontal dd {
+    flex: 0 0 auto;
+    margin-right: 10px;
+}
+
+.dl-horizontal dd {
+    margin-right: 20px;
+}
+
+// ==============================
+// 🌟 Custom Popovers
+// ==============================
+.custom-popover {
+    max-width: 80vw;
+}
+
+// Card theming
+.card {
+    background-color: var(--bs-card-bg);
+    border-color: var(--bs-border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.card-header {
+    background-color: var(--bs-card-cap-bg);
+    border-color: var(--bs-border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}

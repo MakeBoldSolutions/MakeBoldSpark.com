@@ -1,0 +1,35 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityRole>
+@{
+    ViewData["Title"] = "Role Manager";
+}
+
+<div class="site-page-header">
+    <span class="site-eyebrow">Admin</span>
+    <h1>Role Manager</h1>
+</div>
+<form method="post" asp-action="AddRole" asp-controller="RoleManager">
+    <div class="input-group mb-4" style="max-width:420px">
+        <input name="roleName" class="form-control" placeholder="New role name" aria-label="New role name">
+        <button class="btn btn-primary">Add New Role</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+
+            <th>Id</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var role in Model)
+        {
+            <tr>
+                <td>@role.Id</td>
+                <td>@role.Name</td>
+            </tr>
+        }
+
+    </tbody>
+</table>

@@ -1,0 +1,285 @@
+@model string
+@{
+    ViewData["Title"] = "The Kitchen Sink";
+    ViewData["Description"] = "Bootstrap 5 UI components showcase for PromptSpark";
+    ViewData["Keywords"] = "Bootstrap 5, UI Components, PromptSpark, Design System";
+}
+
+@section Styles {
+    <link href="/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="promptspark-container ps-workspace ps-preview">
+    <div class="ps-page-container">
+        <div class="ps-page-width ps-workspace-body">
+            <div class="ps-page-header ps-workspace-header ps-workspace-title">
+                <span class="ps-workspace-kicker">PromptSpark / Reference</span>
+                <h1>
+                    <i class="bi bi-palette me-3"></i>The Kitchen Sink
+                </h1>
+                <div class="ps-alert ps-alert-info" role="alert">
+                    <i class="bi bi-info-circle me-2"></i>
+                    This is a showcase of all the UI elements available with the PromptSpark design system and Bootstrap 5.
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            @if (!string.IsNullOrEmpty(Model))
+            {
+                <!-- Safe rendering of pre-validated content -->
+                <div class="ps-content-display">
+                    <div class="ps-alert ps-alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Note:</strong> Content display has been secured to prevent XSS vulnerabilities.
+                    </div>
+                    <div class="ps-card">
+                        <div class="ps-card-header">
+                            <h3>Content Preview</h3>
+                        </div>
+                        <div class="ps-card-body">
+                            <p class="text-muted">
+                                Content length: @Model.Length characters
+                            </p>
+                            <p>
+                                For security reasons, raw HTML content is not displayed directly. 
+                                Please use proper view models and tag helpers for content rendering.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <!-- Default Kitchen Sink Content -->
+                <div class="row g-4">
+                    <!-- Buttons Section -->
+                    <div class="col-12">
+                        <div class="ps-card">
+                            <div class="ps-card-header">
+                                <h3><i class="bi bi-cursor me-2"></i>Buttons</h3>
+                            </div>
+                            <div class="ps-card-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <button class="ps-btn ps-btn-primary">Primary</button>
+                                    <button class="ps-btn ps-btn-secondary">Secondary</button>
+                                    <button class="ps-btn ps-btn-success">Success</button>
+                                    <button class="ps-btn ps-btn-warning">Warning</button>
+                                    <button class="ps-btn ps-btn-danger">Danger</button>
+                                    <button class="ps-btn ps-btn-outline">Outline</button>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button class="ps-btn ps-btn-primary btn-sm">Small</button>
+                                    <button class="ps-btn ps-btn-primary">Regular</button>
+                                    <button class="ps-btn ps-btn-primary btn-lg">Large</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards Section -->
+                    <div class="col-12">
+                        <div class="ps-card">
+                            <div class="ps-card-header">
+                                <h3><i class="bi bi-layers me-2"></i>Cards</h3>
+                            </div>
+                            <div class="ps-card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="ps-content-card">
+                                            <div class="ps-content-card-header">
+                                                <h5>Card Title</h5>
+                                            </div>
+                                            <div class="ps-content-card-body">
+                                                <p>Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                                <a asp-area="PromptSpark" asp-controller="Explorer" asp-action="Index" class="ps-btn ps-btn-primary">Explore Sparks</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ps-content-card">
+                                            <div class="ps-content-card-header">
+                                                <h5>Another Card</h5>
+                                            </div>
+                                            <div class="ps-content-card-body">
+                                                <p>Card with different content to show variety in the design system.</p>
+                                                <a asp-area="PromptSpark" asp-controller="Home" asp-action="LearnMore" class="ps-btn ps-btn-outline-primary">Learn more</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="ps-content-card">
+                                            <div class="ps-content-card-header">
+                                                <h5>Featured Card</h5>
+                                            </div>
+                                            <div class="ps-content-card-body">
+                                                <p>This card showcases the hover effects and animations built into the system.</p>
+                                                <a asp-area="PromptSpark" asp-controller="Home" asp-action="Chat" class="ps-btn ps-btn-success">Get started</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts Section -->
+                    <div class="col-12">
+                        <div class="ps-card">
+                            <div class="ps-card-header">
+                                <h3><i class="bi bi-exclamation-triangle me-2"></i>Alerts</h3>
+                            </div>
+                            <div class="ps-card-body">
+                                <div class="ps-alert ps-alert-primary" role="alert">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    A simple primary alert—check it out!
+                                </div>
+                                <div class="ps-alert ps-alert-secondary" role="alert">
+                                    <i class="bi bi-question-circle me-2"></i>
+                                    A simple secondary alert—check it out!
+                                </div>
+                                <div class="ps-alert ps-alert-success" role="alert">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    A simple success alert—check it out!
+                                </div>
+                                <div class="ps-alert ps-alert-danger" role="alert">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    A simple danger alert—check it out!
+                                </div>
+                                <div class="ps-alert ps-alert-warning" role="alert">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    A simple warning alert—check it out!
+                                </div>
+                                <div class="ps-alert ps-alert-info" role="alert">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    A simple info alert—check it out!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forms Section -->
+                    <div class="col-12">
+                        <div class="ps-card">
+                            <div class="ps-card-header">
+                                <h3><i class="bi bi-pencil-square me-2"></i>Forms</h3>
+                            </div>
+                            <div class="ps-card-body">
+                                <form class="ps-form">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="firstName" class="form-label">First Name</label>
+                                            <input type="text" class="form-control" id="firstName" placeholder="Enter first name">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lastName" class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" id="lastName" placeholder="Enter last name">
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="email" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="email" placeholder="Enter email">
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="message" class="form-label">Message</label>
+                                            <textarea class="form-control" id="message" rows="3" placeholder="Enter your message"></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="ps-btn ps-btn-primary">Submit</button>
+                                            <button type="reset" class="ps-btn ps-btn-outline-secondary ms-2">Reset</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typography Section -->
+                    <div class="col-12">
+                        <div class="ps-card">
+                            <div class="ps-card-header">
+                                <h3><i class="bi bi-fonts me-2"></i>Typography</h3>
+                            </div>
+                            <div class="ps-card-body">
+                                <h1>Heading 1</h1>
+                                <h2>Heading 2</h2>
+                                <h3>Heading 3</h3>
+                                <h4>Heading 4</h4>
+                                <h5>Heading 5</h5>
+                                <h6>Heading 6</h6>
+                                
+                                <p class="lead">This is a lead paragraph that stands out from regular text.</p>
+                                <p>This is a regular paragraph with <strong>bold text</strong>, <em>italic text</em>, and a <a asp-area="PromptSpark" asp-controller="Explorer" asp-action="Index">link to Explorer</a>.</p>
+                                
+                                <blockquote class="blockquote">
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+                                    <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lists Section -->
+                    <div class="col-12">
+                        <div class="ps-card">
+                            <div class="ps-card-header">
+                                <h3><i class="bi bi-list-ul me-2"></i>Lists</h3>
+                            </div>
+                            <div class="ps-card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Unordered List</h5>
+                                        <ul>
+                                            <li>First item</li>
+                                            <li>Second item</li>
+                                            <li>Third item</li>
+                                            <li>Fourth item</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Ordered List</h5>
+                                        <ol>
+                                            <li>First item</li>
+                                            <li>Second item</li>
+                                            <li>Third item</li>
+                                            <li>Fourth item</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips for any elements with title attributes
+            const tooltips = document.querySelectorAll('[title]');
+            tooltips.forEach(element => {
+                new bootstrap.Tooltip(element);
+            });
+
+            // Add some interactive behavior to buttons
+            document.querySelectorAll('.ps-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Button clicked:', this.textContent.trim());
+                });
+            });
+
+            // Add form validation demo
+            document.querySelector('.ps-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Form submission prevented for demo purposes!');
+            });
+        });
+    </script>
+}
+
+
+
+

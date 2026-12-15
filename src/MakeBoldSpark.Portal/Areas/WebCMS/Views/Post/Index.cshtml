@@ -1,0 +1,637 @@
+@model List<MakeBoldSpark.Core.Data.Post>
+@using MakeBoldSpark.Core.Models
+@{
+    ViewData["Title"] = "Blog Posts";
+    var filter = ViewData["Filter"] is PublishedStatus status ? status : PublishedStatus.All;
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-controller="Blog" asp-action="Index">Blog</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Posts</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+                        Blog Posts
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Manage your blog posts and content
+                        @if (Model.Any())
+                        {
+                            <span class="badge bg-secondary ms-2">@Model.Count posts</span>
+                        }
+                    </p>
+                </div>
+                <div>
+                    <a asp-controller="Blog" asp-action="Index" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Blog
+                    </a>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i> Create New Post
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-start border-primary border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small">Total Posts</div>
+                            <div class="fs-5 fw-bold text-primary">@Model.Count</div>
+                        </div>
+                        <i class="bi bi-file-earmark-text text-primary opacity-75 fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-start border-success border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small">Published</div>
+                            <div class="fs-5 fw-bold text-success">@Model.Count(p => p.Published > DateTime.MinValue)</div>
+                        </div>
+                        <i class="bi bi-check-circle text-success opacity-75 fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-start border-warning border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small">Drafts</div>
+                            <div class="fs-5 fw-bold text-warning">@Model.Count(p => p.Published <= DateTime.MinValue)</div>
+                        </div>
+                        <i class="bi bi-clock text-warning opacity-75 fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-start border-info border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small">Featured</div>
+                            <div class="fs-5 fw-bold text-info">@Model.Count(p => p.IsFeatured)</div>
+                        </div>
+                        <i class="bi bi-star text-info opacity-75 fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Search posts by title or content..." id="searchInput">
+                                <button class="btn btn-outline-secondary" type="button" onclick="clearSearch()">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="btn-group w-100" role="group" aria-label="Post filters">
+                                <a asp-action="Index" asp-route-filter="@PublishedStatus.All" 
+                                   class="btn @(filter == PublishedStatus.All ? "btn-primary" : "btn-outline-primary")">
+                                    <i class="bi bi-list me-1"></i> All
+                                </a>
+                                <a asp-action="Index" asp-route-filter="@PublishedStatus.Published" 
+                                   class="btn @(filter == PublishedStatus.Published ? "btn-success" : "btn-outline-success")">
+                                    <i class="bi bi-check-circle me-1"></i> Published
+                                </a>
+                                <a asp-action="Index" asp-route-filter="@PublishedStatus.Drafts" 
+                                   class="btn @(filter == PublishedStatus.Drafts ? "btn-warning" : "btn-outline-warning")">
+                                    <i class="bi bi-clock me-1"></i> Drafts
+                                </a>
+                                <a asp-action="Index" asp-route-filter="@PublishedStatus.Featured" 
+                                   class="btn @(filter == PublishedStatus.Featured ? "btn-info" : "btn-outline-info")">
+                                    <i class="bi bi-star me-1"></i> Featured
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Posts Grid/Table -->
+    <div class="row">
+        <div class="col-12">
+            @if (Model.Any())
+            {
+                <!-- View Toggle Buttons -->
+                <div class="d-flex justify-content-end mb-3">
+                    <div class="btn-group" role="group" aria-label="View toggle">
+                        <button type="button" class="btn btn-outline-secondary btn-sm active" onclick="toggleView('table')" id="tableViewBtn">
+                            <i class="bi bi-table"></i> Table
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleView('grid')" id="gridViewBtn">
+                            <i class="bi bi-grid-3x3"></i> Grid
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table View -->
+                <div id="tableView" class="card">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th width="5%"></th>
+                                        <th width="40%">Post</th>
+                                        <th width="15%">Author</th>
+                                        <th width="10%">Status</th>
+                                        <th width="15%">Published</th>
+                                        <th width="10%">Views</th>
+                                        <th width="5%">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="postsTableBody">
+                                    @foreach (var post in Model)
+                                    {
+                                        <tr class="post-row" 
+                                            data-title="@post.Title.ToLower()" 
+                                            data-description="@(post.Description?.ToLower() ?? "")"
+                                            data-content="@(post.Content?.ToLower() ?? "")">
+                                            <td class="text-center">
+                                                @if (post.IsFeatured)
+                                                {
+                                                    <i class="bi bi-star-fill text-warning" title="Featured Post"></i>
+                                                }
+                                                @if (post.PostType == PostType.Page)
+                                                {
+                                                    <i class="bi bi-file-earmark-richtext text-info" title="Static Page"></i>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-start">
+                                                    @if (!string.IsNullOrEmpty(post.Cover))
+                                                    {
+                                                        <img src="@post.Cover" alt="Cover" class="me-3 rounded" 
+                                                             style="width: 60px; height: 40px; object-fit: cover;">
+                                                    }
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="mb-1">
+                                                            <a asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none fw-bold">
+                                                                @post.Title
+                                                            </a>
+                                                        </h6>
+                                                        @if (!string.IsNullOrEmpty(post.Description))
+                                                        {
+                                                            <p class="text-muted small mb-1">
+                                                                @(post.Description.Length > 100 ? post.Description.Substring(0, 100) + "..." : post.Description)
+                                                            </p>
+                                                        }
+                                                        @if (!string.IsNullOrEmpty(post.Slug))
+                                                        {
+                                                            <small class="text-muted">
+                                                                <i class="bi bi-link-45deg me-1"></i>/@post.Slug
+                                                            </small>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (post.AuthorId > 0)
+                                                {
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="bi bi-person-circle me-2 text-muted"></i>
+                                                        <small>ID: @post.AuthorId</small>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <small class="text-muted">No author</small>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="d-flex flex-column gap-1">
+                                                    @if (post.Published > DateTime.MinValue)
+                                                    {
+                                                        <span class="badge bg-success">Published</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-warning text-dark">Draft</span>
+                                                    }
+                                                    @if (post.IsFeatured)
+                                                    {
+                                                        <span class="badge bg-info">Featured</span>
+                                                    }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (post.Published > DateTime.MinValue)
+                                                {
+                                                    <div>
+                                                        <div class="fw-medium">@post.Published.ToString("MMM dd, yyyy")</div>
+                                                        <small class="text-muted">@post.Published.ToString("h:mm tt")</small>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="text-center">
+                                                        <small class="text-muted">Not published</small>
+                                                    </div>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-secondary">@post.PostViews</span>
+                                            </td>
+                                            <td>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <a class="dropdown-item" asp-action="Details" asp-route-id="@post.Id">
+                                                                <i class="bi bi-eye me-2"></i> View Details
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-action="Edit" asp-route-id="@post.Id">
+                                                                <i class="bi bi-pencil me-2"></i> Edit Post
+                                                            </a>
+                                                        </li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        @if (post.Published > DateTime.MinValue)
+                                                        {
+                                                            <li>
+                                                                <a class="dropdown-item" href="#" onclick="togglePublish(@post.Id, false)">
+                                                                    <i class="bi bi-eye-slash me-2"></i> Unpublish
+                                                                </a>
+                                                            </li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li>
+                                                                <a class="dropdown-item" href="#" onclick="togglePublish(@post.Id, true)">
+                                                                    <i class="bi bi-eye me-2"></i> Publish
+                                                                </a>
+                                                            </li>
+                                                        }
+                                                        @if (post.IsFeatured)
+                                                        {
+                                                            <li>
+                                                                <a class="dropdown-item" href="#" onclick="toggleFeatured(@post.Id, false)">
+                                                                    <i class="bi bi-star me-2"></i> Remove Feature
+                                                                </a>
+                                                            </li>
+                                                        }
+                                                        else
+                                                        {
+                                                            <li>
+                                                                <a class="dropdown-item" href="#" onclick="toggleFeatured(@post.Id, true)">
+                                                                    <i class="bi bi-star-fill me-2"></i> Feature Post
+                                                                </a>
+                                                            </li>
+                                                        }
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li>
+                                                            <a class="dropdown-item text-danger" href="#" 
+                                                               data-bs-toggle="modal" data-bs-target="#deleteModal" 
+                                                               data-post-id="@post.Id" data-post-title="@post.Title">
+                                                                <i class="bi bi-trash me-2"></i> Delete
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid View (Initially Hidden) -->
+                <div id="gridView" class="d-none">
+                    <div class="row" id="postsGridBody">
+                        @foreach (var post in Model)
+                        {
+                            <div class="col-lg-4 col-md-6 mb-4 post-card" 
+                                 data-title="@post.Title.ToLower()" 
+                                 data-description="@(post.Description?.ToLower() ?? "")"
+                                 data-content="@(post.Content?.ToLower() ?? "")">
+                                <div class="card h-100">
+                                    @if (!string.IsNullOrEmpty(post.Cover))
+                                    {
+                                        <img src="@post.Cover" class="card-img-top" alt="Post cover" style="height: 200px; object-fit: cover;">
+                                    }
+                                    <div class="card-header py-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="d-flex gap-1">
+                                                @if (post.Published > DateTime.MinValue)
+                                                {
+                                                    <span class="badge bg-success">Published</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning text-dark">Draft</span>
+                                                }
+                                                @if (post.IsFeatured)
+                                                {
+                                                    <span class="badge bg-info">Featured</span>
+                                                }
+                                            </div>
+                                            <small class="text-muted">@post.PostViews views</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="card-title">
+                                            <a asp-action="Details" asp-route-id="@post.Id" class="text-decoration-none">
+                                                @post.Title
+                                            </a>
+                                        </h6>
+                                        @if (!string.IsNullOrEmpty(post.Description))
+                                        {
+                                            <p class="card-text small text-muted">
+                                                @(post.Description.Length > 150 ? post.Description.Substring(0, 150) + "..." : post.Description)
+                                            </p>
+                                        }
+                                        <div class="d-flex justify-content-between align-items-center text-muted small">
+                                            <span>
+                                                <i class="bi bi-person-circle me-1"></i>
+                                                Author: @post.AuthorId
+                                            </span>
+                                            @if (post.Published > DateTime.MinValue)
+                                            {
+                                                <span>@post.Published.ToString("MMM dd")</span>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="d-flex gap-1">
+                                            <a asp-action="Details" asp-route-id="@post.Id" class="btn btn-outline-info btn-sm flex-fill">
+                                                <i class="bi bi-eye me-1"></i> View
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@post.Id" class="btn btn-outline-primary btn-sm flex-fill">
+                                                <i class="bi bi-pencil me-1"></i> Edit
+                                            </a>
+                                            <button type="button" class="btn btn-outline-danger btn-sm" 
+                                                    data-bs-toggle="modal" data-bs-target="#deleteModal" 
+                                                    data-post-id="@post.Id" data-post-title="@post.Title">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-file-earmark-text text-muted" style="font-size: 5rem;"></i>
+                        <h4 class="mt-3 text-muted">No posts found</h4>
+                        <p class="text-muted mb-4">
+                            @if (filter == PublishedStatus.All)
+                            {
+                                <span>Get started by creating your first blog post.</span>
+                            }
+                            else
+                            {
+                                <span>No posts match the selected filter. Try a different filter or create a new post.</span>
+                            }
+                        </p>
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a asp-action="Create" class="btn btn-primary">
+                                <i class="bi bi-plus-circle me-1"></i> Create New Post
+                            </a>
+                            @if (filter != PublishedStatus.All)
+                            {
+                                <a asp-action="Index" asp-route-filter="@PublishedStatus.All" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left me-1"></i> View All Posts
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="bi bi-exclamation-triangle text-warning me-2"></i>
+                    Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this post?</p>
+                <div class="alert alert-warning">
+                    <strong>Post:</strong> <span id="deletePostTitle"></span>
+                    <br><small>This action cannot be undone.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i> Delete Post
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Search functionality
+            $('#searchInput').on('input', function() {
+                var searchTerm = $(this).val().toLowerCase();
+                
+                // Filter table rows
+                $('#postsTableBody .post-row').each(function() {
+                    var title = $(this).data('title') || '';
+                    var description = $(this).data('description') || '';
+                    var content = $(this).data('content') || '';
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm) || content.includes(searchTerm)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+                
+                // Filter grid cards
+                $('#postsGridBody .post-card').each(function() {
+                    var title = $(this).data('title') || '';
+                    var description = $(this).data('description') || '';
+                    var content = $(this).data('content') || '';
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm) || content.includes(searchTerm)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+            
+            // Auto-dismissible success messages
+            setTimeout(function() {
+                $('.alert-success').fadeOut();
+            }, 5000);
+        });
+
+        // Clear search
+        function clearSearch() {
+            $('#searchInput').val('');
+            $('.post-row, .post-card').show();
+        }
+
+        // Toggle view between table and grid
+        function toggleView(viewType) {
+            if (viewType === 'table') {
+                $('#tableView').removeClass('d-none');
+                $('#gridView').addClass('d-none');
+                $('#tableViewBtn').addClass('active');
+                $('#gridViewBtn').removeClass('active');
+            } else {
+                $('#tableView').addClass('d-none');
+                $('#gridView').removeClass('d-none');
+                $('#tableViewBtn').removeClass('active');
+                $('#gridViewBtn').addClass('active');
+            }
+        }
+
+        // Toggle publish status
+        function togglePublish(postId, publish) {
+            $.ajax({
+                url: '@Url.Action("TogglePublish")',
+                type: 'POST',
+                data: {
+                    id: postId,
+                    publish: publish,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        showAlert('success', response.message);
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1500);
+                    } else {
+                        showAlert('danger', response.message);
+                    }
+                },
+                error: function() {
+                    showAlert('danger', 'An error occurred while updating the post status.');
+                }
+            });
+        }
+
+        // Toggle featured status
+        function toggleFeatured(postId, featured) {
+            $.ajax({
+                url: '@Url.Action("ToggleFeatured")',
+                type: 'POST',
+                data: {
+                    id: postId,
+                    featured: featured,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        showAlert('success', response.message);
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1500);
+                    } else {
+                        showAlert('danger', response.message);
+                    }
+                },
+                error: function() {
+                    showAlert('danger', 'An error occurred while updating the featured status.');
+                }
+            });
+        }
+
+        // Show alert
+        function showAlert(type, message) {
+            var alertHtml = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    <i class="bi bi-${type === 'success' ? 'check-circle-fill' : 'exclamation-triangle-fill'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            $('.container-fluid').prepend(alertHtml);
+        }
+
+        // Handle delete modal
+        $('#deleteModal').on('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var postId = button.getAttribute('data-post-id');
+            var postTitle = button.getAttribute('data-post-title');
+            
+            $('#deletePostTitle').text(postTitle);
+            $('#deleteForm').attr('action', '@Url.Action("Delete")/' + postId);
+        });
+    </script>
+}

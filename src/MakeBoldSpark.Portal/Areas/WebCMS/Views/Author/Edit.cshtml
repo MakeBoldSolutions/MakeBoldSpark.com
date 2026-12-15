@@ -1,0 +1,299 @@
+@model MakeBoldSpark.Core.Data.Author
+@{
+    ViewData["Title"] = "Edit Author";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Authors</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.DisplayName</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Edit</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-pencil-square text-primary me-2"></i>
+                        Edit Author
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Modify profile information for @Model.DisplayName
+                    </p>
+                </div>
+                <div>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-eye me-1"></i> View
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Authors
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data"
+          data-original-displayname="@Model.DisplayName" 
+          data-original-email="@Model.Email" 
+          data-current-avatar="@Model.Avatar"
+          data-bio-length="@(Model.Bio?.Length ?? 0)">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        @Html.HiddenFor(m => m.CreatedDate)
+        @Html.HiddenFor(m => m.Password)
+        
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-person text-primary me-2"></i>
+                            Author Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Display Name -->
+                        <div class="mb-3">
+                            <label asp-for="DisplayName" class="form-label fw-bold">Display Name *</label>
+                            <input asp-for="DisplayName" class="form-control" placeholder="Enter author's display name" maxlength="160">
+                            <div class="form-text">This name will appear on blog posts and author profiles</div>
+                            <span asp-validation-for="DisplayName" class="text-danger"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold">Email Address *</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="Enter email address" maxlength="160">
+                            <div class="form-text">Used for login and notifications</div>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- Password Change Link -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Password</label>
+                            <div class="d-flex align-items-center">
+                                <span class="text-muted me-3">Password is hidden for security</span>
+                                <a asp-action="ChangePassword" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-key me-1"></i> Change Password
+                                </a>
+                            </div>
+                            <div class="form-text">Click the button above to change the author's password</div>
+                        </div>
+
+                        <!-- Biography -->
+                        <div class="mb-3">
+                            <label asp-for="Bio" class="form-label fw-bold">Biography</label>
+                            <textarea asp-for="Bio" class="form-control" rows="4" placeholder="Write a brief biography for this author..." maxlength="2000"></textarea>
+                            <div class="form-text">Optional biography that appears on the author's profile (max 2000 characters)</div>
+                            <div class="d-flex justify-content-between">
+                                <span asp-validation-for="Bio" class="text-danger"></span>
+                                <small class="text-muted"><span id="bio-count">0</span>/2000</small>
+                            </div>
+                        </div>
+
+                        <!-- Avatar URL -->
+                        <div class="mb-3">
+                            <label asp-for="Avatar" class="form-label fw-bold">Avatar URL</label>
+                            <input asp-for="Avatar" class="form-control" placeholder="https://example.com/avatar.jpg" maxlength="400">
+                            <div class="form-text">URL to the author's profile image</div>
+                            <span asp-validation-for="Avatar" class="text-danger"></span>
+                        </div>
+
+                        <!-- Current Avatar -->
+                        @if (!string.IsNullOrEmpty(Model.Avatar))
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Current Avatar</label>
+                                <div class="border rounded p-2">
+                                    <img src="@Model.Avatar" alt="Current avatar" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;">
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Avatar Preview -->
+                        <div id="avatar-preview" class="mb-3" style="display: none;">
+                            <label class="form-label fw-bold">New Avatar Preview</label>
+                            <div class="border rounded p-2">
+                                <img id="preview-image" src="" alt="Avatar preview" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Author Status -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-info-circle text-info me-2"></i>
+                            Author Status
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span>Current Role:</span>
+                            @if (Model.IsAdmin)
+                            {
+                                <span class="badge bg-danger fs-6">Administrator</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info fs-6">Author</span>
+                            }
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span>Member Since:</span>
+                            <span class="text-muted">@Model.CreatedDate.ToString("MMM dd, yyyy")</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span>Last Updated:</span>
+                            <span class="text-muted">@Model.UpdatedDate.ToString("MMM dd, yyyy")</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Total Posts:</span>
+                            <span class="fw-medium">@Model.Posts.Count</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Author Permissions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-shield-check text-warning me-2"></i>
+                            Permissions
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check">
+                            <input asp-for="IsAdmin" class="form-check-input" type="checkbox">
+                            <label asp-for="IsAdmin" class="form-check-label fw-bold">
+                                <i class="bi bi-star text-warning me-1"></i>
+                                Administrator
+                            </label>
+                            <div class="form-text">Administrators have full access to all blog management features</div>
+                        </div>
+                        
+                        <div class="alert alert-warning mt-3" role="alert">
+                            <h6 class="alert-heading">Permission Change Warning</h6>
+                            <p class="mb-0">Changing administrator status will affect the author's access to blog management features.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-lightning text-warning me-2"></i>
+                            Quick Actions
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a asp-action="ChangePassword" asp-route-id="@Model.Id" class="btn btn-outline-warning">
+                                <i class="bi bi-key me-2"></i>
+                                Change Password
+                            </a>
+                            
+                            <a asp-controller="Post" asp-action="Index" asp-route-authorId="@Model.Id" class="btn btn-outline-info">
+                                <i class="bi bi-list me-2"></i>
+                                View All Posts
+                            </a>
+                            
+                            <a asp-controller="Post" asp-action="Create" asp-route-authorId="@Model.Id" class="btn btn-outline-success">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Create New Post
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help & Tips -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-question-circle text-info me-2"></i>
+                            Edit Tips
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0 small">
+                            <li class="mb-2">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>
+                                <strong>Display Name:</strong> Changes will appear on all existing posts
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>
+                                <strong>Email:</strong> Must remain unique across all authors
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>
+                                <strong>Password:</strong> Use the Change Password link for security
+                            </li>
+                            <li class="mb-0">
+                                <i class="bi bi-lightbulb text-warning me-2"></i>
+                                <strong>Admin Status:</strong> Be careful when removing admin privileges
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancel
+                    </a>
+                    <div>
+                        <button type="button" class="btn btn-outline-primary me-2" onclick="previewChanges()">
+                            <i class="bi bi-eye me-1"></i> Preview Changes
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script src="~/portal/js/author-edit.js"></script>
+}
+

@@ -1,0 +1,27 @@
+@model UserPromptDto
+@{
+    ViewData["Title"] = "Delete User Prompt";
+}
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <p class="ps-workspace-kicker">PromptSpark / User prompts</p>
+            <h1 class="ps-workspace-title">Delete this prompt?</h1>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-primary">All user prompts</a>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel" aria-labelledby="delete-prompt-warning">
+            <h2 id="delete-prompt-warning">This cannot be undone.</h2>
+            <p>You are about to delete user prompt <strong>@Model.UserPromptId</strong>.</p>
+            <blockquote>@Model.UserPrompt</blockquote>
+            <form asp-action="Delete" asp-route-id="@Model.UserPromptId" method="post">
+                <input type="hidden" name="id" value="@Model.UserPromptId" />
+                <div class="ps-workspace-actions">
+                    <button type="submit" class="btn btn-danger">Delete prompt</button>
+                    <a asp-action="Details" asp-route-id="@Model.UserPromptId" class="btn btn-outline-primary">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>

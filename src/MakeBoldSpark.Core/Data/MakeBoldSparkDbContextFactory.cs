@@ -7,7 +7,7 @@ public class MakeBoldSparkCoreDbContextFactory : IDesignTimeDbContextFactory<Mak
     public MakeBoldSparkCoreDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<MakeBoldSparkCoreDbContext>();
-        optionsBuilder.UseSqlite("Data Source=c:\\websites\\MakeBoldSpark\\MakeBoldSpark.db");
+        optionsBuilder.UseSqlite("Data Source=cms-design.db");
 
         return new MakeBoldSparkCoreDbContext(optionsBuilder.Options);
     }

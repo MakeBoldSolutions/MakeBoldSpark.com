@@ -1,0 +1,205 @@
+@{
+    ViewData["Title"] = "PromptSpark Navigation Test";
+    ViewData["Description"] = "Test page for on-page navigation and scrolling behavior";
+}
+
+@section Styles {
+    <link href="/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="container-fluid ps-navigation-test">
+    <div class="row">
+        <!-- Column 1: Navigation -->
+        <div class="navigation col-2">
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#section1" data-section="section1">
+                    <i class="bi bi-rocket-takeoff me-2"></i>Section 1
+                </a>
+                <a class="nav-link" href="#section2" data-section="section2">
+                    <i class="bi bi-gear me-2"></i>Section 2
+                </a>
+                <a class="nav-link" href="#section3" data-section="section3">
+                    <i class="bi bi-graph-up me-2"></i>Section 3
+                </a>
+                <a class="nav-link" href="#section4" data-section="section4">
+                    <i class="bi bi-lightbulb me-2"></i>Section 4
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Column 2: Content -->
+        <div class="content col-10">
+            <div id="section1" class="content-section">
+                <h2>Getting Started with PromptSpark</h2>
+                <h3>Introduction</h3>
+                <p>Welcome to PromptSpark, your comprehensive platform for managing and optimizing AI prompt engineering. This section will guide you through the fundamental concepts and help you get started with your first prompt configuration.</p>
+                
+                <h3>Core Concepts</h3>
+                <p>PromptSpark is built around three main components that work together to create a powerful prompt engineering workflow:</p>
+                <ul>
+                    <li><strong>Core Sparks:</strong> The foundational templates that define behavior and output expectations</li>
+                    <li><strong>Spark Variants:</strong> Different implementations that allow for A/B testing and optimization</li>
+                    <li><strong>User Prompts:</strong> Test inputs used to evaluate and validate prompt performance</li>
+                </ul>
+                
+                <h3>Quick Start Guide</h3>
+                <p>To begin using PromptSpark effectively, follow these essential steps:</p>
+                <ol>
+                    <li>Explore existing sparks in the Explorer section</li>
+                    <li>Create your first Core Spark definition</li>
+                    <li>Develop variants to test different approaches</li>
+                    <li>Generate user prompts for comprehensive testing</li>
+                    <li>Analyze results and iterate on your designs</li>
+                </ol>
+                
+                <p>The platform provides intuitive tools and comprehensive analytics to help you optimize your AI interactions and achieve better results with less effort.</p>
+            </div>
+            
+            <div id="section2" class="content-section">
+                <h2>Advanced Configuration and Optimization</h2>
+                <h3>Performance Tuning</h3>
+                <p>Once you've mastered the basics, PromptSpark offers advanced features for fine-tuning your AI interactions. These tools help you achieve optimal performance across different use cases and scenarios.</p>
+                
+                <h3>Variant Analysis</h3>
+                <p>The platform's analytical capabilities allow you to compare different prompt variants side-by-side, examining metrics such as response quality, processing time, and token usage. This data-driven approach ensures you make informed decisions about prompt optimization.</p>
+                
+                <h3>Workflow Management</h3>
+                <p>PromptSpark supports complex workflows that can handle multiple prompt chains, conditional logic, and dynamic content generation. These features enable sophisticated AI applications that adapt to user needs in real-time.</p>
+                
+                <h3>Integration Capabilities</h3>
+                <p>The system provides robust APIs and integration options that allow you to incorporate PromptSpark functionality into your existing applications and workflows. Whether you're building chat applications, content generators, or analytical tools, PromptSpark scales to meet your needs.</p>
+                
+                <h3>Best Practices</h3>
+                <p>Learn from industry best practices and proven methodologies for prompt engineering. Our comprehensive guides cover everything from basic prompt structure to advanced optimization techniques, helping you avoid common pitfalls and achieve consistent results.</p>
+                
+                <p>Regular monitoring and iteration are key to maintaining optimal performance. The platform provides automated tools for continuous improvement and performance tracking.</p>
+            </div>
+            
+            <div id="section3" class="content-section">
+                <h2>Analytics and Performance Monitoring</h2>
+                <h3>Real-time Metrics</h3>
+                <p>PromptSpark provides comprehensive analytics that give you deep insights into how your prompts are performing. Track key metrics such as response accuracy, user satisfaction, processing time, and resource utilization across all your prompt variants.</p>
+                
+                <h3>Historical Trends</h3>
+                <p>Understand how your prompts evolve over time with detailed historical analysis. The platform maintains complete records of all prompt iterations, allowing you to identify patterns, track improvements, and understand the impact of changes.</p>
+                
+                <h3>A/B Testing Framework</h3>
+                <p>Built-in A/B testing capabilities make it easy to compare different prompt approaches scientifically. Set up controlled experiments, define success metrics, and let the platform automatically collect and analyze results to determine the best-performing variants.</p>
+                
+                <h3>Custom Dashboards</h3>
+                <p>Create personalized dashboards that focus on the metrics most important to your specific use cases. Whether you're optimizing for speed, accuracy, cost, or user engagement, the flexible dashboard system adapts to your needs.</p>
+                
+                <h3>Automated Reporting</h3>
+                <p>Stay informed with automatic reports that highlight key performance indicators, identify potential issues, and suggest optimization opportunities. These reports can be scheduled and customized to match your team's workflow and requirements.</p>
+                
+                <h3>Performance Optimization</h3>
+                <p>Use the analytics insights to continuously improve your prompt performance. The platform provides actionable recommendations based on data analysis, helping you make informed decisions about prompt modifications and optimizations.</p>
+                
+                <p>Advanced filtering and segmentation options allow you to analyze performance across different user groups, time periods, and use cases, providing the granular insights needed for sophisticated optimization strategies.</p>
+            </div>
+            
+            <div id="section4" class="content-section">
+                <h2>Advanced Features and Integration</h2>
+                <h3>Enterprise Capabilities</h3>
+                <p>PromptSpark scales to meet enterprise needs with advanced features designed for large-scale deployments. Multi-tenant architecture, role-based access control, and comprehensive audit trails ensure security and compliance in enterprise environments.</p>
+                
+                <h3>API Integration</h3>
+                <p>Seamlessly integrate PromptSpark into your existing systems using our comprehensive REST API. The API provides programmatic access to all platform features, enabling custom integrations and automated workflows that fit your specific requirements.</p>
+                
+                <h3>Machine Learning Integration</h3>
+                <p>Leverage advanced machine learning capabilities to automatically optimize prompts based on performance data. The platform can learn from usage patterns and automatically suggest improvements, reducing the manual effort required for prompt optimization.</p>
+                
+                <h3>Collaboration Tools</h3>
+                <p>Built-in collaboration features enable teams to work together effectively on prompt development. Share prompts, collaborate on improvements, track changes, and maintain version control across your entire team's prompt library.</p>
+                
+                <h3>Security and Compliance</h3>
+                <p>Enterprise-grade security features protect your prompts and data. End-to-end encryption, secure API access, comprehensive logging, and compliance with industry standards ensure your prompt engineering work remains secure and auditable.</p>
+                
+                <h3>Custom Extensions</h3>
+                <p>Extend PromptSpark's functionality with custom plugins and extensions. The platform's modular architecture allows you to add specialized features, integrate with additional AI models, and customize the user experience to match your organization's specific needs.</p>
+                
+                <h3>Training and Support</h3>
+                <p>Comprehensive training resources, documentation, and support services help your team maximize the value of PromptSpark. From getting started guides to advanced optimization techniques, we provide the knowledge and support needed for success.</p>
+                
+                <p>Regular platform updates ensure you always have access to the latest features and capabilities, keeping your prompt engineering workflows at the cutting edge of AI technology.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            
+            // Handle navigation link clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Smooth scroll to target section
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Update active navigation based on scroll position
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        const navLink = document.querySelector(`[data-section="${id}"]`);
+                        
+                        if (navLink) {
+                            // Remove active class from all links
+                            navLinks.forEach(l => l.classList.remove('active'));
+                            
+                            // Add active class to current section's link
+                            navLink.classList.add('active');
+                        }
+                    }
+                });
+            }, {
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            });
+            
+            // Observe all sections
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Add entrance animations to sections
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                sectionObserver.observe(section);
+            });
+        });
+    </script>
+}

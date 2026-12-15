@@ -1,0 +1,5 @@
+host/bin/
+host/obj/
+ResponseController.Tests/bin/
+ResponseController.Tests/obj/
+rendered/

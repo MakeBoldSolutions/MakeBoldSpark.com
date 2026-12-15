@@ -31,8 +31,18 @@ using MakeBoldSpark.Core.Infrastructure.Logging;
 using MakeBoldSpark.Recipe.Data;
 using MakeBoldSpark.Recipe.Interfaces;
 using MakeBoldSpark.Recipe.Providers;
+using MakeBoldSpark.Api.Features.Llm;
+using WebSpark.Portal;
 
 // Repeatable administrator-provisioning procedure (tasks.md T014, gate finding critic-007):
+if (args.Length > 0 && args[0] == "prepare-webspark")
+{
+    if (args.Length != 2) throw new ArgumentException("Usage: prepare-webspark <new-or-copied-data-directory>");
+    foreach (var result in await WebSparkDataPreparation.PrepareAsync(args[1]))
+        Console.WriteLine($"{result.Name}: {result.Tables} tables verified ({(result.Existing ? "existing copy" : "new")}).");
+    return;
+}
+
 //   dotnet run --project src/MakeBoldSpark.Api -- bootstrap-admin <email> <password> [displayName]
 // Hashes the password with the same PasswordHasher<Author> the login endpoint verifies
 // against, then inserts or updates that Author row with isAdmin = true, and exits — does not
@@ -136,6 +146,17 @@ if (args.Length > 0 && args[0] == "bootstrap-admin")
 }
 
 var builder = WebApplication.CreateBuilder(args);
+if (builder.Configuration["DataSettingsFile"] is { Length: > 0 } dataSettingsFile)
+    builder.Configuration.AddJsonFile(dataSettingsFile, optional: false).AddEnvironmentVariables().AddCommandLine(args);
+builder.WebHost.UseStaticWebAssets();
+
+if (args.Length > 0 && args[0] == "issue-llm-token")
+{
+    if (args.Length != 3 || !int.TryParse(args[2], out var minutes))
+        throw new ArgumentException("Usage: issue-llm-token <service-name> <lifetime-minutes>");
+    Console.WriteLine(IntegrationToken.Create(builder.Configuration, args[1], minutes, DateTimeOffset.UtcNow));
+    return;
+}
 
 LoggingUtility.ConfigureLogging(builder, "MakeBoldSpark.Api");
 
@@ -143,6 +164,8 @@ builder.WebHost.UseShutdownTimeout(TimeSpan.FromSeconds(15));
 
 // Auth (must register scheme + policies — SS-1 fix)
 builder.Services.AddMakeBoldSparkAuth(builder.Configuration, builder.Environment);
+builder.Services.AddLlmIntegration();
+builder.Services.AddWebSparkModules(builder.Configuration, builder.Environment);
 
 // CORS
 builder.Services.AddMakeBoldSparkCors(builder.Configuration, builder.Environment);
@@ -351,11 +374,19 @@ builder.Services.AddOpenApi(options =>
 
 var app = builder.Build();
 
+if (args.Length > 0 && args[0] == "grant-admin")
+{
+    Environment.ExitCode = await WebSpark.Portal.Utilities.AdminAccess.GrantAsync(app.Services, args.ElementAtOrDefault(1), Console.Out);
+    await app.DisposeAsync();
+    return;
+}
+
 // Middleware pipeline
 app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseCors(CorsSetup.PolicyName);
 app.UseDefaultFiles();   // serves wwwroot/index.html at "/"
 app.UseStaticFiles();    // serves wwwroot/**
+app.UseWebSparkModules();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -412,6 +443,9 @@ app.MapApiTestSpark(options =>
 
 app.MapMakeBoldSparkCms();
 app.MapMakeBoldSparkRecipeClient();
+app.MapLlmIntegration();
+app.MapRecipeGenerationIntegration();
+app.MapWebSparkModules();
 
 // Warn if weather key is missing
 var startupLogger = app.Services.GetRequiredService<ILogger<Program>>();

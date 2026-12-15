@@ -1,0 +1,109 @@
+@using Microsoft.AspNetCore.Http
+@using Microsoft.Extensions.Options
+@using MakeBoldSpark.Core.Models
+@using WebSpark.Portal.Services.Seo
+@inject IHttpContextAccessor HttpContextAccessor
+@inject ICanonicalUrlHelper CanonicalUrlHelper
+@inject INavigationMetadataService NavMeta
+@inject IOptions<SeoOptions> SeoOptionsAccessor
+@{
+    var currentYear = DateTime.UtcNow.Year.ToString();
+    var status = new MakeBoldSpark.Core.Models.ApplicationStatus(System.Reflection.Assembly.GetExecutingAssembly());
+    var request = HttpContextAccessor.HttpContext;
+    var path = request?.Request.Path.Value ?? "/";
+    
+    // Get canonical URL and metadata for social sharing
+    var canonicalUrl = request != null ? CanonicalUrlHelper.GetCanonicalUrl(request) : string.Empty;
+    var (navTitle, navDesc, _, _) = NavMeta.TryMatch(path);
+    var seoOptions = SeoOptionsAccessor.Value;
+    
+    // Build share content with proper URL encoding
+    var shareTitle = System.Net.WebUtility.UrlEncode(
+        ViewData["Title"] as string ?? navTitle ?? seoOptions.SiteName
+    );
+    var shareDescription = System.Net.WebUtility.UrlEncode(
+        ViewData["Description"] as string ?? navDesc ?? seoOptions.DefaultDescription
+    );
+    var shareUrl = System.Net.WebUtility.UrlEncode(canonicalUrl);
+    
+    // Social share URLs
+    var linkedInShareUrl = $"https://www.linkedin.com/shareArticle?mini=true&url={shareUrl}&title={shareTitle}&summary={shareDescription}";
+    var twitterShareUrl = $"https://twitter.com/intent/tweet?url={shareUrl}&text={shareTitle}&via={seoOptions.TwitterHandle}";
+    var facebookShareUrl = $"https://www.facebook.com/sharer/sharer.php?u={shareUrl}";
+    var emailShareUrl = $"mailto:?subject={shareTitle}&body=Check out this page: {canonicalUrl}";
+}
+
+<div class="footer-content container px-4">
+        <div class="row gx-5 text-center text-md-start">
+            
+            <!-- Left section: Social Icons -->
+            <div class="col-12 col-md-3 mb-3 d-flex justify-content-center justify-content-md-start">
+                <div class="icon-list-social d-flex">
+                    <a class="icon-list-social-link me-2" href="https://www.linkedin.com/in/markhazleton/">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a class="icon-list-social-link me-2" href="https://github.com/markhazleton/">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a class="icon-list-social-link me-2" href="https://stackoverflow.com/users/479571/markhazleton">
+                        <i class="bi bi-stack-overflow"></i>
+                    </a>
+                    <a class="icon-list-social-link me-2" href="https://www.instagram.com/markhazleton">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a class="icon-list-social-link" href="https://www.youtube.com/c/markhazleton">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Center section: Link to main site & social sharing -->
+            <div class="col-12 col-md-6 mb-3">
+                <div class="d-flex justify-content-center flex-column flex-md-row align-items-center">
+                    <span class="me-md-2 mb-2 mb-md-0">&copy; 2002-@currentYear <a href="https://markhazleton.com">Mark Hazleton</a></span>
+                    <div class="d-flex justify-content-center">
+                        <a href="@linkedInShareUrl" class="btn btn-secondary btn-sm me-1" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="@twitterShareUrl" class="btn btn-info btn-sm me-1" target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                        <a href="@facebookShareUrl" class="btn btn-primary btn-sm me-1" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="@emailShareUrl" class="btn btn-danger btn-sm me-1" target="_blank" rel="noopener noreferrer" aria-label="Share via Email">
+                            <i class="bi bi-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right section: Terms, Privacy links & Version number -->
+            <div class="col-12 col-md-3 text-center text-md-end small">
+                <div class="d-flex flex-column align-items-center align-items-md-end">
+                    <div>
+                        <a href="/home/privacy" class="me-md-2">Privacy Policy</a>
+                        &middot;
+                        <a href="/home/terms" class="me-md-2">Terms &amp; Conditions</a>
+                        &middot;
+                        <a asp-area="Identity" asp-page="/Account/Login">Log in</a>
+                    </div>
+                    <nav aria-label="Application logins" class="d-flex flex-wrap justify-content-center justify-content-md-end gap-2 mt-2">
+                        <a href="/recipes/">Recipes login</a>
+                        <a href="/cms/login">CMS login</a>
+                        <a href="/Identity/Account/Login?ReturnUrl=%2FPromptSpark">PromptSpark login</a>
+                    </nav>
+                    <div class="mt-2">
+                        <span> @status.BuildVersion.ToString()</span>
+                    </div>
+                    <div class="mt-1">
+                        <a href="https://web.makeboldspark.com">WebSpark</a> &mdash;
+                        built by <a href="https://markhazleton.com">Mark Hazleton</a> &middot;
+                        <a href="https://makeboldsolutions.com">Make Bold Solutions</a> &middot;
+                        <a href="https://makeboldspark.com">Make Bold Spark</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+

@@ -1,0 +1,41 @@
+@model Workflow
+
+@{
+    ViewData["Title"] = "Workflow outline";
+    ViewData["Workflow"] = Model; // Pass the entire workflow to ViewData
+    ViewData["VisitedNodes"] = new List<string>(); // Initialize visited nodes list
+}
+
+<div class="ps-workspace ps-preview">
+<partial name="~/Areas/PromptSpark/Views/Workflow/_WorkflowTabs.cshtml" model="@((Model.WorkFlowFileName ?? "", "Tree"))" />
+<header class="ps-workspace-header ps-page-hero">
+    <div class="ps-page-width">
+        <p class="ps-workspace-kicker">PromptSpark / Conversation structure</p>
+        <h1 class="ps-workspace-title">Follow the conversation.</h1>
+        <p class="ps-workspace-intro">A tree view of the starting question and its connected response paths.</p>
+    </div>
+</header>
+<div class="ps-page-width ps-workspace-body">
+<div class="tree ps-workspace-panel">
+    @if (Model.Nodes != null && Model.Nodes.Count > 0)
+    {
+        var startNode = Model.Nodes.FirstOrDefault(n => n.Id == Model.StartNode);
+        if (startNode != null)
+        {
+            <ul class="list-group">
+                <!-- Pass the startNode to _TreeNode without creating a new ViewDataDictionary -->
+                <partial name="_TreeNode" model="startNode" />
+            </ul>
+        }
+        else
+        {
+            <p class="text-danger">Start node not found.</p>
+        }
+    }
+    else
+    {
+        <p>No nodes available in the workflow.</p>
+    }
+</div>
+</div>
+</div>

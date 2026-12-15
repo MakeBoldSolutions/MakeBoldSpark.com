@@ -1,0 +1,68 @@
+@using WebSpark.Portal.Services.Seo
+@inject IStructuredDataService StructuredDataService
+
+@{
+    var path = ViewContext.HttpContext.Request.Path.Value ?? "/";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var isHomePage = controller == "Home" && action == "Index" && string.IsNullOrEmpty(ViewContext.RouteData.Values["area"]?.ToString());
+    
+    var schemas = new List<IStructuredDataSchema>();
+    
+    // Always include Organization schema on all pages
+    schemas.Add(StructuredDataService.GetOrganizationSchema());
+    
+    // Add WebSite schema with search action (home page only)
+    if (isHomePage)
+    {
+        var websiteSchema = StructuredDataService.GetWebSiteSchema();
+        if (websiteSchema != null)
+        {
+            schemas.Add(websiteSchema);
+        }
+    }
+    
+    // Add breadcrumbs for non-home pages
+    if (!isHomePage && path != "/")
+    {
+        var breadcrumbSchema = StructuredDataService.GetBreadcrumbSchema(path);
+        if (breadcrumbSchema != null)
+        {
+            schemas.Add(breadcrumbSchema);
+        }
+    }
+    
+    // Content-specific schemas from ViewData
+    // Controllers set these via ViewData["ArticleSchema"], ViewData["RecipeSchema"], etc.
+    
+    var articleSchema = ViewData["ArticleSchema"] as IStructuredDataSchema;
+    if (articleSchema != null)
+    {
+        schemas.Add(articleSchema);
+    }
+    
+    var recipeSchema = ViewData["RecipeSchema"] as IStructuredDataSchema;
+    if (recipeSchema != null)
+    {
+        schemas.Add(recipeSchema);
+    }
+    
+    var howToSchema = ViewData["HowToSchema"] as IStructuredDataSchema;
+    if (howToSchema != null)
+    {
+        schemas.Add(howToSchema);
+    }
+    
+    var faqSchema = ViewData["FAQSchema"] as IStructuredDataSchema;
+    if (faqSchema != null)
+    {
+        schemas.Add(faqSchema);
+    }
+}
+
+@foreach (var schema in schemas)
+{
+<script type="application/ld+json">
+    @Html.Raw(StructuredDataService.ToJsonLd(schema))
+</script>
+}

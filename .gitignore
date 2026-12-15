@@ -468,3 +468,7 @@ publish/
 
 # Machine-local assistant permissions and preferences
 .claude/settings.local.json
+
+# Runtime state for the imported application modules
+/src/MakeBoldSpark.Api/Data/
+/src/MakeBoldSpark.Api/logs/

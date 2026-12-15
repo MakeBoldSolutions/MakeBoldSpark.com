@@ -1,0 +1,15 @@
+{
+  "name": "webspark-workflow-explorer-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:browser": "playwright test",
+    "test:host": "dotnet run --project host/WorkflowExplorer.TestHost.csproj --urls http://127.0.0.1:5019"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

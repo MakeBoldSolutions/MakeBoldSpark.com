@@ -1,0 +1,44 @@
+@model Workflow
+@{
+    ViewData["Title"] = $"Workflow Chat - {Model.WorkFlowName}";
+    ViewData["Description"] = "Talk through a PromptSpark workflow and edit the step you are on.";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/portal/css/workflow-chat.css" asp-append-version="true" />
+}
+
+<div class="ps-workspace ps-preview">
+    <partial name="~/Areas/PromptSpark/Views/Workflow/_WorkflowTabs.cshtml" model="@((Model.WorkFlowFileName ?? "", "Chat"))" />
+    <div class="wc-layout" id="workflow-chat"
+         data-file-name="@Model.WorkFlowFileName"
+         data-workflow-url="@Url.Action("GetWorkflowData", "Workflow", new { area = "PromptSpark", fileName = Model.WorkFlowFileName })"
+         data-edit-url="@Url.Action("EditNode", "Workflow", new { area = "PromptSpark", fileName = Model.WorkFlowFileName })">
+        <section class="wc-chat" aria-labelledby="wc-title">
+            <header class="wc-header">
+                <h1 id="wc-title">Workflow Chat</h1>
+                <span id="wc-status" class="wc-status" role="status">Connecting…</span>
+                <button type="button" id="wc-restart" class="btn btn-outline-primary btn-sm" disabled>Start over</button>
+            </header>
+            <ol id="wc-messages" class="wc-messages" aria-live="polite" aria-label="Conversation"></ol>
+            <div id="wc-options" class="wc-options" role="group" aria-label="Suggested answers"></div>
+            <form id="wc-form" class="wc-form">
+                <label for="wc-input" class="visually-hidden">Your answer</label>
+                <input id="wc-input" class="form-control" maxlength="1000" autocomplete="off" placeholder="Choose an answer, or ask something else" disabled />
+                <button type="submit" id="wc-send" class="btn btn-primary" disabled>Send</button>
+            </form>
+        </section>
+        <aside class="wc-step" aria-labelledby="wc-step-title">
+            <h2 id="wc-step-title">Where you are</h2>
+            <p id="wc-step-question" class="wc-step-question">The conversation has not started yet.</p>
+            <a id="wc-step-edit" class="btn btn-outline-primary btn-sm" hidden>Edit this step</a>
+            <h3>Steps so far</h3>
+            <ol id="wc-path" class="wc-path"></ol>
+            <p class="wc-hint">Changes to a step apply the next time you start the conversation.</p>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/portal/js/workflow-chat.js" asp-append-version="true"></script>
+}

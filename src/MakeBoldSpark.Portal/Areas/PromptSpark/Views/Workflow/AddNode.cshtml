@@ -1,0 +1,369 @@
+@model Node
+
+@{
+    ViewData["Title"] = "Add New Node";
+    ViewData["Description"] = "Create a new conversation node for your workflow";
+    ViewData["Keywords"] = "PromptSpark, Add Node, Workflow Builder, AI Conversation";
+}
+
+@section Styles {
+    <link href="/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="ps-workspace ps-preview">
+    <partial name="~/Areas/PromptSpark/Views/Workflow/_WorkflowTabs.cshtml" model="@(((string?)ViewBag.FileName ?? "", "Details"))" />
+    <!-- PromptSpark Header -->
+    <header class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width ps-workspace-title">
+            <p class="ps-workspace-kicker">PromptSpark / Add a conversation step</p>
+            <!-- Spark Title -->
+            <div class="ps-spark-title">
+                <div class="ps-spark-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+                <div>
+                    <h1 class="mb-2">Add New Node</h1>
+                    <span class="ps-output-type-badge-header">
+                        <i class="bi bi-diagram-2"></i>
+                        Workflow Builder
+                    </span>
+                </div>
+            </div>
+
+            <p class="lead mt-3 mb-0">
+                Create a new conversation node with questions and response options
+            </p>
+        </div>
+    </header>
+
+    <div class="ps-page-width ps-workspace-body">
+        <form asp-action="AddNode" method="post" class="ps-node-editor-form">
+            <input type="hidden" name="fileName" value="@ViewBag.FileName" />
+            
+            <!-- Node Configuration Section -->
+            <div class="ps-content-card animate__animated animate__fadeInUp">
+                <div class="ps-content-card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-gear me-2"></i>
+                        Node Configuration
+                    </h4>
+                </div>
+                <div class="ps-content-card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="ps-form-group">
+                                <label asp-for="Id" class="ps-form-label">
+                                    <i class="bi bi-hash me-2"></i>Node ID
+                                </label>
+                                <input asp-for="Id" 
+                                       class="form-control ps-form-control" 
+                                       placeholder="Enter unique node identifier (e.g., node1, start, end)..." />
+                                <span asp-validation-for="Id" class="text-danger"></span>
+                                <div class="ps-form-help">
+                                    The Node ID must be unique within the workflow. Use simple identifiers like "start", "question1", etc.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ps-config-section">
+                                <h6><i class="bi bi-info-circle me-2"></i>Node Guidelines</h6>
+                                <ul class="ps-guidelines-list">
+                                    <li>Use descriptive, unique IDs</li>
+                                    <li>Start with a letter or underscore</li>
+                                    <li>Avoid spaces and special characters</li>
+                                    <li>Consider workflow flow when naming</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Node Question Section -->
+            <div class="ps-content-card animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="ps-content-card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-question-circle me-2"></i>
+                        Node Question
+                    </h4>
+                </div>
+                <div class="ps-content-card-body">
+                    <div class="ps-form-group">
+                        <label asp-for="Question" class="ps-form-label">
+                            <i class="bi bi-chat me-2"></i>Question Text
+                        </label>
+                        <textarea asp-for="Question" 
+                                  class="form-control ps-form-control" 
+                                  rows="4" 
+                                  placeholder="Enter the question that will be presented to users at this node..."></textarea>
+                        <span asp-validation-for="Question" class="text-danger"></span>
+                        <div class="ps-form-help">
+                            This question will guide the conversation flow. Make it clear and engaging for users.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Node Answers Section -->
+            <div class="ps-content-card animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="ps-content-card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <i class="bi bi-reply me-2"></i>
+                            Response Options
+                        </h4>
+                        <button type="button" class="btn ps-btn-spark ps-btn-spark-outline" onclick="addAnswer()">
+                            <i class="bi bi-plus-lg me-2"></i>Add Response
+                        </button>
+                    </div>
+                </div>
+                <div class="ps-content-card-body">
+                    <div id="answersContainer" class="ps-answers-container">
+                        <div class="ps-empty-state">
+                            <div class="ps-empty-state-icon">
+                                <i class="bi bi-reply"></i>
+                            </div>
+                            <h5>No Response Options</h5>
+                            <p class="text-muted">
+                                Add response options to create conversation paths from this node.
+                            </p>
+                            <button type="button" class="btn ps-btn-spark ps-btn-spark-primary" onclick="addAnswer()">
+                                <i class="bi bi-plus-lg me-2"></i>Add First Response
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="ps-content-card animate__animated animate__fadeInUp animate__delay-3s">
+                <div class="ps-content-card-body">
+                    <div class="ps-form-actions">
+                        <button type="submit" class="btn ps-btn-spark ps-btn-spark-primary btn-lg">
+                            <i class="bi bi-floppy me-2"></i>Create Node
+                        </button>
+                        <a asp-action="Details" 
+                           asp-route-fileName="@ViewBag.FileName" 
+                           class="btn ps-btn-spark ps-btn-spark-outline btn-lg">
+                            <i class="bi bi-x-lg me-2"></i>Cancel
+                        </a>
+                        <div class="ps-form-help">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                The new node will be added to the workflow file and available immediately.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="ps-floating-actions">
+        <a href="/PromptSpark" 
+           class="ps-floating-btn ps-btn-info-float" 
+           title="PromptSpark Home">
+            <i class="bi bi-house"></i>
+        </a>
+        <a asp-action="Details" 
+           asp-route-fileName="@ViewBag.FileName" 
+           class="ps-floating-btn ps-btn-secondary-float" 
+           title="Back to Workflow">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <button type="button" 
+                class="ps-floating-btn ps-btn-primary-float" 
+                onclick="document.querySelector('form').submit()"
+                title="Create Node">
+            <i class="bi bi-floppy"></i>
+        </button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize animations
+            const animatedElements = document.querySelectorAll('.animate__animated');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            });
+
+            animatedElements.forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+
+        // Enhanced JavaScript for dynamic answer management
+        function addAnswer() {
+            const answersContainer = document.getElementById("answersContainer");
+            const answerIndex = answersContainer.children.length;
+
+            // Remove empty state if it exists
+            const emptyState = answersContainer.querySelector('.ps-empty-state');
+            if (emptyState) {
+                emptyState.remove();
+            }
+
+            const answerHtml = `
+                <div class="ps-answer-card" data-index="${answerIndex}">
+                    <div class="ps-answer-header">
+                        <div class="ps-answer-number">
+                            <span class="ps-answer-badge">${answerIndex + 1}</span>
+                        </div>
+                        <div class="ps-answer-title">
+                            <h6>Response Option ${answerIndex + 1}</h6>
+                        </div>
+                        <div class="ps-answer-actions">
+                            <button type="button" 
+                                    class="btn ps-btn-action btn-sm btn-danger" 
+                                    onclick="removeAnswer(this)"
+                                    title="Remove Response">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="ps-answer-content">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="ps-form-group">
+                                    <label class="ps-form-label">
+                                        <i class="bi bi-chat-dots me-2"></i>Response Text
+                                    </label>
+                                    <input name="Answers[${answerIndex}].Response" 
+                                           class="form-control ps-form-control"
+                                           placeholder="User's response option..." />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="ps-form-group">
+                                    <label class="ps-form-label">
+                                        <i class="bi bi-arrow-right me-2"></i>Next Node
+                                    </label>
+                                    <input name="Answers[${answerIndex}].NextNode" 
+                                           class="form-control ps-form-control"
+                                           placeholder="Node ID..." />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="ps-form-group">
+                                    <label class="ps-form-label">
+                                        <i class="bi bi-robot me-2"></i>System Prompt
+                                    </label>
+                                    <input name="Answers[${answerIndex}].SystemPrompt" 
+                                           class="form-control ps-form-control"
+                                           placeholder="AI prompt..." />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            answersContainer.insertAdjacentHTML("beforeend", answerHtml);
+            
+            // Animate the new card
+            const newCard = answersContainer.lastElementChild;
+            newCard.style.opacity = '0';
+            newCard.style.transform = 'translateY(20px)';
+            requestAnimationFrame(() => {
+                newCard.style.transition = 'all 0.3s ease';
+                newCard.style.opacity = '1';
+                newCard.style.transform = 'translateY(0)';
+            });
+        }
+
+        function removeAnswer(button) {
+            const answerCard = button.closest(".ps-answer-card");
+            const answersContainer = document.getElementById("answersContainer");
+            
+            // Animate removal
+            answerCard.style.transition = 'all 0.3s ease';
+            answerCard.style.opacity = '0';
+            answerCard.style.transform = 'translateX(-100%)';
+            
+            setTimeout(() => {
+                answerCard.remove();
+                
+                // Update the name attributes and numbers for remaining answers
+                Array.from(answersContainer.children).forEach((card, index) => {
+                    if (card.classList.contains('ps-answer-card')) {
+                        card.setAttribute("data-index", index);
+                        
+                        // Update badge number
+                        const badge = card.querySelector('.ps-answer-badge');
+                        if (badge) badge.textContent = index + 1;
+                        
+                        // Update title
+                        const title = card.querySelector('.ps-answer-title h6');
+                        if (title) title.textContent = `Response Option ${index + 1}`;
+                        
+                        // Update input names
+                        const responseInput = card.querySelector("input[name$='Response']");
+                        const nextNodeInput = card.querySelector("input[name$='NextNode']");
+                        const systemPromptInput = card.querySelector("input[name$='SystemPrompt']");
+                        
+                        if (responseInput) responseInput.setAttribute("name", `Answers[${index}].Response`);
+                        if (nextNodeInput) nextNodeInput.setAttribute("name", `Answers[${index}].NextNode`);
+                        if (systemPromptInput) systemPromptInput.setAttribute("name", `Answers[${index}].SystemPrompt`);
+                    }
+                });
+                
+                // Show empty state if no answers remain
+                if (answersContainer.children.length === 0) {
+                    const emptyStateHtml = `
+                        <div class="ps-empty-state">
+                            <div class="ps-empty-state-icon">
+                                <i class="bi bi-reply"></i>
+                            </div>
+                            <h5>No Response Options</h5>
+                            <p class="text-muted">
+                                Add response options to create conversation paths from this node.
+                            </p>
+                            <button type="button" class="btn ps-btn-spark ps-btn-spark-primary" onclick="addAnswer()">
+                                <i class="bi bi-plus-lg me-2"></i>Add First Response
+                            </button>
+                        </div>
+                    `;
+                    answersContainer.innerHTML = emptyStateHtml;
+                }
+            }, 300);
+        }
+    </script>
+}
+
+<style>
+    .ps-guidelines-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .ps-guidelines-list li {
+        display: flex;
+        align-items: center;
+        gap: var(--ps-space-2);
+        margin-bottom: var(--ps-space-2);
+        font-size: var(--ps-text-sm);
+        color: var(--ps-gray-600);
+    }
+
+    .ps-guidelines-list li::before {
+        content: "✓";
+        color: var(--ps-success);
+        font-weight: var(--ps-font-bold);
+        flex-shrink: 0;
+    }
+</style>

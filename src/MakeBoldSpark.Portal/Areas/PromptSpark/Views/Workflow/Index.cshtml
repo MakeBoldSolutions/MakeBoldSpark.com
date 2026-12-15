@@ -1,0 +1,57 @@
+@model List<string>
+@{
+    ViewData["Title"] = "Workflow Chat";
+    ViewData["Description"] = "Talk through guided conversations, see how they connect, and edit their steps.";
+    var workflows = Model ?? new List<string>();
+}
+
+<div class="ps-workspace ps-preview">
+    <header class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width">
+            <p class="ps-workspace-kicker">PromptSpark / Guided conversations</p>
+            <div class="ps-workspace-heading-row">
+                <div>
+                    <h1 class="ps-workspace-title">Workflow Chat</h1>
+                    <p class="ps-workspace-intro">Pick a guided conversation and talk it through. You can see its map and edit any step along the way.</p>
+                </div>
+                <div class="ps-workspace-count"><strong>@workflows.Count</strong><span>Available workflow@(workflows.Count == 1 ? "" : "s")</span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="ps-page-width ps-workspace-body">
+        <div class="ps-workspace-toolbar">
+            <div><h2>Choose a workflow</h2></div>
+            <a asp-area="PromptSpark" asp-controller="Explorer" asp-action="Index" class="ps-workspace-text-link">Explore Sparks <span aria-hidden="true">↗</span></a>
+        </div>
+        @if (workflows.Count == 0)
+        {
+            <section class="ps-workspace-panel ps-workspace-empty" aria-labelledby="workflow-empty-title">
+                <h3 id="workflow-empty-title">No workflows available yet.</h3>
+                <p>Configured conversation files will appear here when they are available. You can explore Sparks in the meantime.</p>
+                <a asp-area="PromptSpark" asp-controller="Explorer" asp-action="Index" class="btn btn-primary">Explore Sparks</a>
+            </section>
+        }
+        else
+        {
+            <div class="ps-workspace-workflow-list">
+                @for (var index = 0; index < workflows.Count; index++)
+                {
+                    var workflowFile = workflows[index];
+                    <article class="ps-workspace-workflow-row">
+                        <span class="ps-workspace-row-number" aria-hidden="true">@((index + 1).ToString("00")) /</span>
+                        <div class="ps-workspace-workflow-info">
+                            <h3>@System.IO.Path.GetFileNameWithoutExtension(workflowFile).Replace("_", " ")</h3>
+                            <p><span>Conversation template</span><code>@workflowFile</code></p>
+                        </div>
+                        <nav class="ps-workspace-actions" aria-label="Actions for @workflowFile">
+                            <a asp-area="PromptSpark" asp-controller="Workflow" asp-action="Chat" asp-route-fileName="@workflowFile" class="btn btn-primary">Start chat</a>
+                            <a asp-area="PromptSpark" asp-controller="Workflow" asp-action="Flowchart" asp-route-fileName="@workflowFile" class="btn btn-outline-primary">Map</a>
+                            <a asp-area="PromptSpark" asp-controller="Workflow" asp-action="Details" asp-route-fileName="@workflowFile" class="btn btn-outline-primary">Edit</a>
+                        </nav>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</div>

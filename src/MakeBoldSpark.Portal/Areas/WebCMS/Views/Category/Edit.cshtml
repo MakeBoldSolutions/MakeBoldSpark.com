@@ -1,0 +1,506 @@
+@model MakeBoldSpark.Core.Models.CategoryItem
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Categories</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Category</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Edit</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-pencil-square text-primary me-2"></i>
+                        Edit Category
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Modify information for category: <strong>@Model.Category</strong>
+                    </p>
+                </div>
+                <div>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-eye me-1"></i> View
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-tag text-primary me-2"></i>
+                        Category Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="editCategoryForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" id="categoryId" value="@Model.Id">
+                        
+                        <!-- Category Name -->
+                        <div class="mb-3">
+                            <label for="categoryName" class="form-label fw-bold">Category Name *</label>
+                            <input type="text" class="form-control" id="categoryName" value="@Model.Category" placeholder="Enter category name" maxlength="100" required>
+                            <div class="form-text">The name of the category as it will appear to readers</div>
+                            <div class="invalid-feedback">Please enter a category name.</div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label for="categoryDescription" class="form-label fw-bold">Description</label>
+                            <textarea class="form-control" id="categoryDescription" rows="4" placeholder="Enter a brief description of this category..." maxlength="500">@Model.Description</textarea>
+                            <div class="form-text">Optional description to help readers understand what this category contains</div>
+                            <div class="d-flex justify-content-between">
+                                <div></div>
+                                <small class="text-muted"><span id="desc-count">@(Model.Description?.Length ?? 0)</span>/500</small>
+                            </div>
+                        </div>
+
+                        <!-- Category Preview -->
+                        <div class="mb-3" id="category-preview">
+                            <label class="form-label fw-bold">Live Preview</label>
+                            <div class="border rounded p-3 bg-light">
+                                <h6 class="mb-1">
+                                    <i class="bi bi-tag text-primary me-2"></i>
+                                    <span id="preview-name">@Model.Category</span>
+                                </h6>
+                                <p class="mb-0 text-muted small" id="preview-description">@(Model.Description ?? "No description provided")</p>
+                            </div>
+                        </div>
+
+                        <!-- Changes Detection -->
+                        <div class="mb-3" id="changes-indicator" style="display: none;">
+                            <div class="alert alert-info" role="alert">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Changes detected:</strong> Don't forget to save your changes.
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">
+                                <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="saveBtn" disabled>
+                                <i class="bi bi-save me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Category Status -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-info-circle text-info me-2"></i>
+                        Category Status
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Current Name:</span>
+                        <strong class="text-primary">@Model.Category</strong>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Total Posts:</span>
+                        <span class="badge bg-info fs-6">@Model.PostCount</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span>Created:</span>
+                        <span class="text-muted">@Model.DateCreated.ToString("MMM dd, yyyy")</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Status:</span>
+                        <span class="fw-medium">
+                            @if (Model.PostCount > 0)
+                            {
+                                <span class="text-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Empty</span>
+                            }
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-lightning text-warning me-2"></i>
+                        Quick Actions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-info">
+                            <i class="bi bi-eye me-2"></i>
+                            View Category Details
+                        </a>
+                        
+                        @if (Model.PostCount > 0)
+                        {
+                            <a asp-controller="Post" asp-action="Index" asp-route-categoryId="@Model.Id" class="btn btn-outline-success">
+                                <i class="bi bi-list me-2"></i>
+                                View Posts (@Model.PostCount)
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Post" asp-action="Create" asp-route-categoryId="@Model.Id" class="btn btn-outline-success">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Create First Post
+                            </a>
+                        }
+                        
+                        <hr />
+                        
+                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                            <i class="bi bi-trash me-2"></i>
+                            Delete Category
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Guidelines -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-check2-square text-success me-2"></i>
+                        Edit Guidelines
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-info me-2"></i>
+                            <strong>Name Changes:</strong> Will affect how the category appears on all existing posts
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-info me-2"></i>
+                            <strong>Description:</strong> Helps readers understand the category's purpose
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-info me-2"></i>
+                            <strong>SEO Impact:</strong> Consider search engine optimization when naming
+                        </li>
+                        <li class="mb-0">
+                            <i class="bi bi-info-circle text-info me-2"></i>
+                            <strong>Consistency:</strong> Keep naming conventions consistent across categories
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Help & Tips -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-question-circle text-info me-2"></i>
+                        Need Help?
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Best Practices:</strong> Use clear, descriptive names that readers will recognize
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>URL Impact:</strong> Category names may appear in post URLs
+                        </li>
+                        <li class="mb-0">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Organization:</strong> Think about how categories relate to each other
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger" id="deleteModalLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @if (Model.PostCount > 0)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Cannot Delete:</strong> This category has <strong>@Model.PostCount posts</strong> associated with it.
+                    </div>
+                    
+                    <p>To delete this category, you must first:</p>
+                    <ul>
+                        <li>Remove this category from all associated posts</li>
+                        <li>Or delete the posts that use this category</li>
+                    </ul>
+                    
+                    <p class="mb-0">
+                        <a asp-controller="Post" asp-action="Index" asp-route-categoryId="@Model.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-list me-1"></i> View Posts in this Category
+                        </a>
+                    </p>
+                }
+                else
+                {
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Warning:</strong> You are about to delete the category <strong>@Model.Category</strong>.
+                    </div>
+                    
+                    <p>This action will:</p>
+                    <ul>
+                        <li>Permanently remove the category</li>
+                        <li>Cannot be undone</li>
+                    </ul>
+                    
+                    <p class="mb-0"><strong>Are you sure you want to proceed?</strong></p>
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                @if (Model.PostCount == 0)
+                {
+                    <button type="button" class="btn btn-danger" onclick="deleteCategory()">
+                        <i class="bi bi-trash me-1"></i> Delete Category
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">
+                        <i class="bi bi-arrow-left me-1"></i> Keep Category
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            var originalName = '@Model.Category';
+            var originalDescription = '@(Model.Description ?? "")';
+            
+            // Description character counter
+            $('#categoryDescription').on('input', function() {
+                var length = $(this).val().length;
+                $('#desc-count').text(length);
+                
+                if (length > 500) {
+                    $('#desc-count').addClass('text-danger');
+                } else if (length > 450) {
+                    $('#desc-count').addClass('text-warning').removeClass('text-danger');
+                } else {
+                    $('#desc-count').removeClass('text-warning text-danger');
+                }
+                
+                checkForChanges();
+            });
+            
+            // Real-time preview updates
+            $('#categoryName, #categoryDescription').on('input', function() {
+                updatePreview();
+                checkForChanges();
+            });
+            
+            function updatePreview() {
+                var name = $('#categoryName').val() || 'Category Name';
+                var description = $('#categoryDescription').val() || 'No description provided';
+                
+                $('#preview-name').text(name);
+                $('#preview-description').text(description);
+            }
+            
+            function checkForChanges() {
+                var currentName = $('#categoryName').val();
+                var currentDescription = $('#categoryDescription').val();
+                
+                var hasChanges = (currentName !== originalName) || (currentDescription !== originalDescription);
+                
+                if (hasChanges) {
+                    $('#changes-indicator').show();
+                    $('#saveBtn').prop('disabled', false);
+                } else {
+                    $('#changes-indicator').hide();
+                    $('#saveBtn').prop('disabled', true);
+                }
+            }
+            
+            // Form submission
+            $('#editCategoryForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var categoryName = $('#categoryName').val().trim();
+                
+                if (!categoryName) {
+                    $('#categoryName').addClass('is-invalid');
+                    return;
+                } else {
+                    $('#categoryName').removeClass('is-invalid');
+                }
+                
+                var categoryData = {
+                    Id: $('#categoryId').val(),
+                    Category: categoryName,
+                    Description: $('#categoryDescription').val()
+                };
+                
+                // Show loading state
+                var submitBtn = $('#saveBtn');
+                var originalText = submitBtn.html();
+                submitBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
+                
+                $.ajax({
+                    url: '@Url.Action("Edit")',
+                    method: 'POST',
+                    data: {
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
+                        category: categoryData
+                    }
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        showAlert('success', response.message || 'Category updated successfully!');
+                        
+                        // Update original values
+                        originalName = categoryData.Category;
+                        originalDescription = categoryData.Description;
+                        
+                        // Reset change detection
+                        checkForChanges();
+                        
+                        // Optionally redirect after a delay
+                        setTimeout(function() {
+                            window.location.href = '@Url.Action("Details", new { id = Model.Id })';
+                        }, 2000);
+                    } else {
+                        showAlert('danger', response.message || 'Failed to update category.');
+                        submitBtn.prop('disabled', false).html(originalText);
+                    }
+                })
+                .fail(function(xhr, status, error) {
+                    console.error('Error:', error);
+                    showAlert('danger', 'An error occurred while updating the category.');
+                    submitBtn.prop('disabled', false).html(originalText);
+                });
+            });
+            
+            // Form validation
+            $('#categoryName').on('blur', function() {
+                var value = $(this).val().trim();
+                if (!value) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+            
+            window.resetForm = function() {
+                $('#categoryName').val(originalName);
+                $('#categoryDescription').val(originalDescription);
+                updatePreview();
+                checkForChanges();
+                $('#categoryName, #categoryDescription').removeClass('is-invalid');
+                $('#desc-count').text(originalDescription.length).removeClass('text-warning text-danger');
+            };
+            
+            window.deleteCategory = function() {
+                $.post('@Url.Action("Delete")/' + @Model.Id, {
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        showAlert('success', response.message || 'Category deleted successfully!');
+                        setTimeout(() => {
+                            window.location.href = '@Url.Action("Index")';
+                        }, 1500);
+                    } else {
+                        showAlert('danger', response.message || 'Failed to delete category.');
+                    }
+                })
+                .fail(function() {
+                    showAlert('danger', 'An error occurred while deleting the category.');
+                });
+                
+                $('#deleteModal').modal('hide');
+            };
+            
+            function showAlert(type, message) {
+                var alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+                $('.container-fluid').prepend(alertHtml);
+                
+                // Auto-dismiss after 5 seconds
+                setTimeout(function() {
+                    $(`.alert-${type}`).fadeOut();
+                }, 5000);
+            }
+            
+            // Auto-dismiss existing success messages
+            setTimeout(function() {
+                $('.alert-success').fadeOut();
+            }, 5000);
+            
+            // Initialize
+            checkForChanges();
+        });
+    </script>
+}
+

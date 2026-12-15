@@ -1,0 +1,25 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <p class="ps-workspace-kicker">PromptSpark / Request error</p>
+            <h1 class="ps-workspace-title">We couldn’t complete that request.</h1>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel" role="alert">
+            <p>An error occurred while processing your request. Return to PromptSpark and try again.</p>
+            @if (Model?.ShowRequestId == true)
+            {
+                <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+            }
+            <a asp-area="PromptSpark" asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to PromptSpark</a>
+        </section>
+    </div>
+</div>
+
+

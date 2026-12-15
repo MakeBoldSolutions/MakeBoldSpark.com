@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    @await Html.PartialAsync("Sections/Meta/_metatags")
+    @await Html.PartialAsync("Sections/Meta/_structureddata")
+    @await RenderSectionAsync("Meta", required: false)
+    
+    <!-- Preload critical assets for Core Web Vitals -->
+    <link rel="preload" href="~/portal/dist/css/webspark.min.css" as="style" asp-append-version="true" />
+    <link rel="preload" href="~/portal/dist/js/webspark.min.js" as="script" asp-append-version="true" />
+    
+    <!-- Preconnect to external domains for faster resource loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    
+    <link href="~/portal/dist/css/webspark.min.css" rel="stylesheet" asp-append-version="true" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    @await RenderSectionAsync("Styles", required: false)
+    @await RenderSectionAsync("PageStyles", required: false)
+    <link href="~/portal/css/brand-refresh.css" rel="stylesheet" asp-append-version="true" />
+    @await RenderSectionAsync("HeadScripts", required: false)
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    @Html.AntiForgeryToken()
+    <header>
+        @if (string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase)
+            && string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Index", StringComparison.OrdinalIgnoreCase)
+            && string.IsNullOrEmpty(ViewContext.RouteData.Values["area"]?.ToString()))
+        {
+            <div class="ws-announcement-topline">
+                <span>A path forward, with room to think aloud.</span>
+                <a href="https://chat.makeboldspark.com/Home/Chat">Open the conversation <span aria-hidden="true">↗</span></a>
+            </div>
+        }
+        @await Html.PartialAsync("Sections/Navigation")
+    </header>
+    <main class="flex-shrink-0">
+        <div class="container-fluid py-4 site-content">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="site-footer mt-auto py-3">
+        @await Html.PartialAsync("Sections/Footer/_footer")
+    </footer>
+
+    @await Html.PartialAsync("Sections/Footer/_footer_scripts")
+    @await Html.PartialAsync("~/Views/Shared/_AntiforgeryAjax.cshtml")
+    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("PageScripts", required: false)
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * PromptSpark Main Stylesheet                                * *
+// * * Modern AI-powered interface styling                        * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// Bootstrap imports
+@import "../../../node_modules/bootstrap/scss/functions";
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/mixins";
+
+// PromptSpark foundation
+@import "variables";
+
+// Shared components
+@import "shared";
+
+// Component-specific styles
+@import "navigation";
+@import "explorer";
+@import "details";
+@import "chat";
+@import "workflow";
+@import "chatcompletion";

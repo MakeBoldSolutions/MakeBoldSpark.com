@@ -284,6 +284,7 @@ Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
  serilog.extensions.logging/11.0.1/lib/net11.0/Serilog.Extensions.Logging.dll
  serilog.formatting.compact/3.1.0/lib/net10.0/Serilog.Formatting.Compact.dll
  serilog.settings.configuration/11.0.1/lib/net11.0/Serilog.Settings.Configuration.dll
+ serilog.sinks.async/2.2.0/lib/net10.0/Serilog.Sinks.Async.dll
  serilog.sinks.console/6.1.2/lib/net10.0/Serilog.Sinks.Console.dll
  serilog.sinks.debug/3.0.1/lib/net10.0/Serilog.Sinks.Debug.dll
  serilog.sinks.file/8.0.0/lib/net10.0/Serilog.Sinks.File.dll

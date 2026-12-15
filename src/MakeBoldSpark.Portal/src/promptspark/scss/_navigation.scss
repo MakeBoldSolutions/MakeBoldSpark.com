@@ -1,0 +1,261 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * PromptSpark Navigation - UNIFIED LAYOUT FIX                * *
+// * * Eliminates white space and connects navigation properly     * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// GLOBAL RESET: Remove any default spacing that creates white gaps
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden; // Prevent horizontal scroll
+}
+
+body.promptspark-area {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+// Enhanced navigation styling for PromptSpark area
+.promptspark-area {
+    // CRITICAL: Breadcrumb CONNECTED to navigation (no gap)
+    .ps-breadcrumb-nav {
+        background: var(--ps-gradient-primary) !important; // SAME as navbar background
+        margin: 0 !important; // CRITICAL: No margins at all
+        padding: var(--ps-space-3) 0 var(--ps-space-5) 0; // INCREASED bottom padding even more (space-4 to space-5)
+        border-bottom: 2px solid var(--ps-primary-dark); // Visual separator from content
+        position: relative; // NORMAL FLOW - not floating
+        z-index: 1025; // Below navbar but above content
+        
+        .breadcrumb {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--ps-radius-lg);
+            padding: var(--ps-space-3) var(--ps-space-4); // INCREASED padding for better visual presence
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 0 !important; // CRITICAL: No margin
+            font-size: var(--ps-text-sm); // Smaller, more compact
+            
+            .breadcrumb-item {
+                font-weight: var(--ps-font-medium);
+                
+                a {
+                    color: rgba(255, 255, 255, 0.9) !important; // White text on purple
+                    text-decoration: none;
+                    transition: var(--ps-transition-base);
+                    
+                    &:hover {
+                        color: white !important;
+                        text-decoration: underline;
+                    }
+                    
+                    i {
+                        margin-right: var(--ps-space-2);
+                        opacity: 0.8;
+                    }
+                }
+                
+                &.active {
+                    color: white !important; // White text for active
+                    font-weight: var(--ps-font-semibold);
+                }
+                
+                &::before {
+                    color: rgba(255, 255, 255, 0.6) !important; // White separator
+                }
+            }
+        }
+    }
+    
+    // CRITICAL: Header element must be seamless
+    .ps-header {
+        margin: 0 !important;
+        padding: 0 !important;
+        position: relative;
+        z-index: 1030;
+    }
+    
+    // Main content: PROPERLY spaced after unified navigation with MAXIMUM separation
+    .promptspark-container {
+        margin-top: 0 !important; // NO gap after navigation
+        padding-top: var(--ps-space-10) !important; // INCREASED from space-8 to space-10 for maximum separation
+        min-height: calc(100vh - 200px); // Ensure proper height
+        
+        .container-fluid {
+            padding-top: 0 !important; // Remove bootstrap padding
+            margin-top: 0 !important;
+        }
+    }
+    
+    // Header sections: PROPERLY positioned after navigation with MAXIMUM spacing
+    .ps-explorer-header,
+    .ps-spark-header,
+    .ps-chat-header,
+    .ps-workflow-header {
+        margin-top: var(--ps-space-6) !important; // INCREASED from space-4 to space-6 for more space
+        padding-top: var(--ps-space-4) !important; // INCREASED from space-2 to space-4 for visual breathing room
+        position: relative; // NORMAL FLOW
+        z-index: 1; // Above background but below navigation
+    }
+    
+    // Home page hero: PROPERLY positioned
+    &.promptspark-home {
+        .ps-hero-section {
+            margin-top: var(--ps-space-6) !important; // INCREASED space for home page
+            padding-top: 0 !important;
+        }
+    }
+}
+
+// LAYOUT CONTAINER FIX: Ensure no body padding conflicts
+.promptspark-area {
+    .container,
+    .container-fluid {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    
+    // Remove any Bootstrap spacing that interferes
+    > * {
+        margin-top: 0 !important;
+    }
+}
+
+// Footer: PROPERLY spaced
+.promptspark-area footer {
+    background: var(--ps-gradient-primary);
+    color: white;
+    border-top: 2px solid var(--ps-primary-dark);
+    margin-top: var(--ps-space-12);
+    
+    a {
+        color: rgba(255, 255, 255, 0.8);
+        transition: var(--ps-transition-base);
+        
+        &:hover {
+            color: white;
+            text-decoration: none;
+        }
+    }
+    
+    .text-muted {
+        color: rgba(255, 255, 255, 0.6) !important;
+    }
+}
+
+// Floating action buttons: PROPER positioning
+.ps-floating-actions {
+    position: fixed;
+    bottom: var(--ps-space-6);
+    right: var(--ps-space-6);
+    z-index: 1020;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ps-space-3);
+    
+    .ps-floating-btn {
+        width: var(--ps-space-14);
+        height: var(--ps-space-14);
+        border-radius: var(--ps-radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: var(--ps-text-xl);
+        box-shadow: var(--ps-shadow-lg);
+        transition: var(--ps-transition-base);
+        
+        &:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--ps-shadow-xl);
+            text-decoration: none;
+        }
+        
+        &.ps-btn-primary-float {
+            background: var(--ps-gradient-primary);
+            color: white;
+        }
+        
+        &.ps-btn-secondary-float {
+            background: var(--ps-gradient-secondary);
+            color: white;
+        }
+    }
+}
+
+// Mobile navigation: COMPACT and connected
+@media (max-width: 768px) {
+    .promptspark-area {
+        .ps-breadcrumb-nav {
+            padding: var(--ps-space-2) 0 var(--ps-space-4) 0; // INCREASED bottom padding on mobile
+            
+            .breadcrumb {
+                padding: var(--ps-space-2) var(--ps-space-3);
+                font-size: var(--ps-text-xs);
+            }
+        }
+        
+        .promptspark-container {
+            padding-top: var(--ps-space-8) !important; // INCREASED mobile spacing
+        }
+        
+        .ps-floating-actions {
+            bottom: var(--ps-space-4);
+            right: var(--ps-space-4);
+            
+            .ps-floating-btn {
+                width: var(--ps-space-12);
+                height: var(--ps-space-12);
+                font-size: var(--ps-text-lg);
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .promptspark-area {
+        .ps-breadcrumb-nav {
+            padding: var(--ps-space-2) 0 var(--ps-space-4) 0; // Maintain adequate spacing on small screens
+            
+            .breadcrumb {
+                padding: var(--ps-space-1) var(--ps-space-2);
+                font-size: var(--ps-text-xs);
+            }
+        }
+        
+        .promptspark-container {
+            padding-top: var(--ps-space-6) !important; // Sufficient spacing for small screens
+        }
+        
+        .ps-floating-actions {
+            .ps-floating-btn {
+                width: var(--ps-space-10);
+                height: var(--ps-space-10);
+                font-size: var(--ps-text-base);
+            }
+        }
+    }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+    .promptspark-area {
+        .ps-breadcrumb-nav .breadcrumb {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+    }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+    .promptspark-area {
+        .navbar-nav .nav-link,
+        .ps-floating-btn {
+            animation: none;
+            transition: none;
+            
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+}
