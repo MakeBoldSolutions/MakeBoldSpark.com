@@ -60,9 +60,17 @@
                 <span asp-validation-for="Role" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label asp-for="Workload" class="control-label"></label>
+                <select asp-for="Workload" asp-items="Html.GetEnumSelectList<AiWorkload>()" class="form-control" aria-describedby="workload-help">
+                    <option value="">Not set (general chat)</option>
+                </select>
+                <small id="workload-help">Conversation: characters and personas. Interactive: guided help towards an outcome. Task: generated text, code or JSON.</small>
+                <span asp-validation-for="Workload" class="text-danger"></span>
+            </div>
+            <div class="form-group">
                 <label asp-for="Model" class="control-label"></label>
                 <input asp-for="Model" class="form-control" placeholder="Inherit workload model" aria-describedby="model-inheritance" />
-                <small id="model-inheritance">Leave blank to inherit the workload model. Only gpt-6-luna is supported.</small>
+                <small id="model-inheritance">Leave blank to inherit the workload model. Pin a model only for an exception: gpt-6-luna or gpt-6.1-terra.</small>
                 <span asp-validation-for="Model" class="text-danger"></span>
             </div>
             <div class="form-group">

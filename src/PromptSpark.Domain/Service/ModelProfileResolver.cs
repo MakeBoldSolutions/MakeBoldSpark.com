@@ -8,11 +8,14 @@ namespace PromptSpark.Domain.Service;
 
 public sealed class ModelProfileResolver(IConfiguration configuration) : IModelProfileResolver
 {
-    // Finite inventory, not a discoverable/configurable capability registry.
-    private static readonly IReadOnlyDictionary<string, (string Effort, int Budget, bool Schema)> Models =
-        new Dictionary<string, (string, int, bool)>(StringComparer.Ordinal)
+    private static readonly string[] EveryEffort = ["none", "low", "medium", "high", "xhigh", "max"];
+
+    // Finite inventory, not a discoverable/configurable capability registry. The first effort is the default.
+    private static readonly IReadOnlyDictionary<string, (string[] Efforts, int Budget, bool Schema)> Models =
+        new Dictionary<string, (string[], int, bool)>(StringComparer.Ordinal)
         {
-            ["gpt-6-luna"] = ("none", 65536, true)
+            ["gpt-6-luna"] = (EveryEffort, 65536, true),
+            ["gpt-6.1-terra"] = (EveryEffort, 65536, true)
         };
 
     public ResolvedModelSettings Resolve(string profile, DefinitionDto? definition = null)
@@ -40,9 +43,9 @@ public sealed class ModelProfileResolver(IConfiguration configuration) : IModelP
         { model = definition.Model; sources["Model"] = "Definition"; }
         if (!Models.TryGetValue(model, out var capability)) throw new ArgumentException("Unsupported model setting.", "Model");
 
-        var effort = Configured("ReasoningEffort") ?? capability.Effort;
+        var effort = Configured("ReasoningEffort") ?? capability.Efforts[0];
         if (definition?.ReasoningEffort != null) { effort = definition.ReasoningEffort; sources["ReasoningEffort"] = "Definition"; }
-        if (effort is not ("none" or "low" or "medium" or "high" or "xhigh" or "max"))
+        if (!capability.Efforts.Contains(effort, StringComparer.Ordinal))
             throw new ArgumentException("Unsupported reasoning effort for selected model.", "ReasoningEffort");
 
         var budgetText = Configured("MaxCompletionTokens");

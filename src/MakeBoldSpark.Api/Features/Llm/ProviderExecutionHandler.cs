@@ -1,27 +1,38 @@
+using PromptSpark.Domain.Service;
+
 namespace MakeBoldSpark.Api.Features.Llm;
 
-public sealed class ProviderBudgetExceededException() : Exception("The model execution budget is exhausted.");
-
-/// <summary>One process-wide budget shared by REST and SDK calls through the provider client.</summary>
+/// <summary>
+/// One process-wide budget shared by REST and SDK calls through the provider client. Conversation calls use a
+/// costlier model, so they also have a smaller daily limit inside the overall one.
+/// </summary>
 public sealed class ProviderExecutionBudget(IConfiguration configuration, TimeProvider clock)
 {
     private readonly SemaphoreSlim concurrent = new(2, 2);
     private readonly object sync = new();
     private DateOnly day;
     private int requests;
+    private int conversations;
 
-    public async Task<IDisposable> EnterAsync(CancellationToken ct)
+    public async Task<IDisposable> EnterAsync(CancellationToken ct, bool conversation = false)
     {
         if (!configuration.GetValue<bool>("Llm:Enabled"))
             throw new InvalidOperationException("Model execution is disabled.");
-        if (!await concurrent.WaitAsync(0, ct)) throw new ProviderBudgetExceededException();
+        if (!await concurrent.WaitAsync(0, ct))
+            throw new ProviderBudgetExceededException("The chat service is busy. Please try again in a moment.");
         lock (sync)
         {
             var today = DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
-            if (day != today) { day = today; requests = 0; }
+            if (day != today) { day = today; requests = 0; conversations = 0; }
             var limit = Math.Clamp(configuration.GetValue("Llm:DailyRequestLimit", 30), 1, 10000);
-            if (requests >= limit) { concurrent.Release(); throw new ProviderBudgetExceededException(); }
+            var conversationLimit = Math.Clamp(configuration.GetValue("Llm:DailyConversationLimit", 20), 0, 10000);
+            if (requests >= limit || conversation && conversations >= conversationLimit)
+            {
+                concurrent.Release();
+                throw new ProviderBudgetExceededException("Today's chat limit has been reached. Please try again tomorrow.");
+            }
             requests++;
+            if (conversation) conversations++;
         }
         return new Lease(concurrent);
     }
@@ -33,11 +44,11 @@ public sealed class ProviderExecutionBudget(IConfiguration configuration, TimePr
     }
 }
 
-public sealed class ProviderExecutionHandler(ProviderExecutionBudget budget) : DelegatingHandler
+public sealed class ProviderExecutionHandler(ProviderExecutionBudget budget, bool conversation = false) : DelegatingHandler
 {
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
-        var lease = await budget.EnterAsync(ct);
+        var lease = await budget.EnterAsync(ct, conversation);
         try
         {
             var response = await base.SendAsync(request, ct);

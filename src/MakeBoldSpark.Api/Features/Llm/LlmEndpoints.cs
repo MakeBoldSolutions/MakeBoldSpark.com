@@ -21,9 +21,10 @@ public static class LlmEndpoints
             .RequireAuthenticatedUser().RequireAssertion(context => context.User.IsInRole("Admin") ||
                 context.User.FindAll("scope").Any(claim => claim.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries).Contains(Scope)))));
         services.AddSingleton<ProviderExecutionBudget>();
-        services.AddTransient<ProviderExecutionHandler>();
-        services.AddHttpClient("HttpClientService", client => client.Timeout = TimeSpan.FromSeconds(90))
-            .AddHttpMessageHandler<ProviderExecutionHandler>();
+        foreach (var name in new[] { ModelProfiles.DefaultHttpClient, ModelProfiles.ConversationHttpClient })
+            services.AddHttpClient(name, client => client.Timeout = TimeSpan.FromSeconds(90))
+                .AddHttpMessageHandler(provider => new ProviderExecutionHandler(
+                    provider.GetRequiredService<ProviderExecutionBudget>(), name == ModelProfiles.ConversationHttpClient));
         return services;
     }
 

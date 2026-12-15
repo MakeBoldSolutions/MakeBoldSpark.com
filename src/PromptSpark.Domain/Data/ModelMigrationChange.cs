@@ -1,3 +1,5 @@
+using PromptSpark.Domain.Models;
+
 namespace PromptSpark.Domain.Data;
 
 public sealed class ModelMigrationChange
@@ -11,6 +13,8 @@ public sealed class ModelMigrationChange
     public string NewTemperature { get; set; } = "";
     public string? OldReasoningEffort { get; set; }
     public string? NewReasoningEffort { get; set; }
+    public AiWorkload? OldWorkload { get; set; }
+    public AiWorkload? NewWorkload { get; set; }
     public string ChangedFields { get; set; } = "";
     public DateTime BeforeUpdated { get; set; }
     public DateTime AfterUpdated { get; set; }

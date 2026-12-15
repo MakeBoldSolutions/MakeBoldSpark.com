@@ -71,6 +71,37 @@ public sealed class LlmBoundaryTests
         using var tomorrow = await budget.EnterAsync(default);
     }
 
+    [TestMethod]
+    public async Task ConversationLimit_StopsCharacterCallsOnly_AndResetsAtTheNextUtcDay()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?> { ["Llm:Enabled"] = "true" }).Build();
+        var clock = new TestClock(); var budget = new ProviderExecutionBudget(configuration, clock);
+        for (var call = 0; call < 20; call++) (await budget.EnterAsync(default, conversation: true)).Dispose();
+        Func<Task> character = async () => (await budget.EnterAsync(default, conversation: true)).Dispose();
+        Func<Task> other = async () => (await budget.EnterAsync(default)).Dispose();
+        await character.Should().ThrowAsync<ProviderBudgetExceededException>().WithMessage("*tomorrow*");
+        for (var call = 0; call < 10; call++) await other.Should().NotThrowAsync("a refused call must release its slot and the rest of the daily limit stays available");
+        await other.Should().ThrowAsync<ProviderBudgetExceededException>();
+        clock.Today = clock.Today.AddDays(1);
+        await character.Should().NotThrowAsync();
+    }
+
+    /// <summary>Uses the host's real registration: an unregistered client name would silently have no limit.</summary>
+    [TestMethod]
+    public async Task ConversationProfile_IsLimitedThroughTheRegisteredClient()
+    {
+        using var factory = new PortalWebApplicationFactory().WithWebHostBuilder(builder => builder.ConfigureAppConfiguration((_, configuration) =>
+            configuration.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Llm:Enabled"] = "true", ["Llm:DailyConversationLimit"] = "0", ["OPENAI_API_KEY"] = "synthetic-key", ["OPENAI_URL"] = "http://127.0.0.1:9/v1"
+            })));
+        var settings = factory.Services.GetRequiredService<IModelProfileResolver>().Resolve(PromptSpark.Domain.Models.OpenAI.ModelProfiles.Conversation);
+        var history = new ChatHistory(); history.AddUserMessage("Synthetic");
+        Func<Task> call = async () => await factory.Services.GetRequiredService<IModelChatClientFactory>().GetChatClient(settings)
+            .GetChatMessageContentsAsync(history, OpenAIRequestSettingsBuilder.BuildSemanticKernel(settings));
+        await call.Should().ThrowAsync<ProviderBudgetExceededException>();
+    }
+
     public sealed class BoundaryAuth(IOptionsMonitor<AuthenticationSchemeOptions> options, ILoggerFactory logger, UrlEncoder encoder)
         : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
     {

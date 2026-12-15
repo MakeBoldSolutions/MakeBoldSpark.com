@@ -38,6 +38,10 @@ public static class WebSparkModules
     public const string ManagementPolicy = "WebSparkManagement";
     public const string ApiManagementPolicy = "WebSparkApiManagement";
     public const string AccountPolicy = "WebSparkAccount";
+    /// <summary>Lets everyone in, while still recognizing a signed-in administrator.</summary>
+    public const string PublicPolicy = "WebSparkPublic";
+    public const string PublicReadCorsPolicy = "WebSparkPublicRead";
+    public const string PublicChatCorsPolicy = "WebSparkPublicChat";
 
     public static IServiceCollection AddWebSparkModules(this IServiceCollection services, IConfiguration configuration, IWebHostEnvironment environment)
     {
@@ -85,9 +89,17 @@ public static class WebSparkModules
         {
             options.AddPolicy(ManagementPolicy, policy => policy.AddAuthenticationSchemes(IdentityConstants.ApplicationScheme).RequireAuthenticatedUser().RequireRole("Admin"));
             options.AddPolicy(ApiManagementPolicy, policy => policy.AddAuthenticationSchemes("Bearer", IdentityConstants.ApplicationScheme).RequireAuthenticatedUser().RequireRole("Admin"));
+            // Always succeeds: a missing, expired or invalid credential is treated as anonymous.
+            options.AddPolicy(PublicPolicy, policy => policy.AddAuthenticationSchemes("Bearer", IdentityConstants.ApplicationScheme).RequireAssertion(_ => true));
             options.AddPolicy(AccountPolicy, policy => policy.AddAuthenticationSchemes(IdentityConstants.ApplicationScheme).RequireAuthenticatedUser());
             options.AddPolicy(RecipeChatAuthenticationHandler.Policy, policy => policy.AddAuthenticationSchemes(RecipeChatAuthenticationHandler.Scheme)
                 .RequireAuthenticatedUser().RequireAssertion(context => context.User.IsInRole("Admin") || context.User.HasClaim("scope", "recipe-chat.invoke")));
+        });
+        services.AddCors(options =>
+        {
+            options.AddPolicy(PublicReadCorsPolicy, policy => policy.AllowAnyOrigin().AllowAnyHeader().WithMethods("GET"));
+            options.AddPolicy(PublicChatCorsPolicy, policy => policy
+                .WithOrigins(configuration.GetSection("WebSpark:ChatOrigins").Get<string[]>() ?? []).AllowAnyHeader().AllowAnyMethod());
         });
         services.TryAddTransient<IEmailSender, PortalEmailSender>();
         services.AddControllersWithViews(options => options.Conventions.Add(new ManagementConvention()))
@@ -189,7 +201,7 @@ public static class WebSparkModules
         app.MapRazorPages();
         app.MapControllerRoute("webspark-management", "{area:exists}/{controller=Home}/{action=Index}/{id?}");
         app.MapHub<PromptSparkHub>("/promptSparkHub").RequireAuthorization(ManagementPolicy);
-        app.MapHub<ChatHub>("/chatHub").RequireAuthorization(ManagementPolicy);
+        app.MapHub<ChatHub>("/chatHub").RequireAuthorization(PublicPolicy).RequireCors(PublicChatCorsPolicy);
         if (Uri.TryCreate(app.Configuration["DemoSite:BaseUrl"], UriKind.Absolute, out var demo) &&
             demo.Scheme == Uri.UriSchemeHttps && string.IsNullOrEmpty(demo.UserInfo))
         {
@@ -212,11 +224,15 @@ public static class WebSparkModules
             var policy = controller.ControllerType == typeof(Areas.RecipeSpark.Controllers.api.RecipeChatApiController)
                 ? RecipeChatAuthenticationHandler.Policy : controller.ControllerType.IsDefined(typeof(ApiControllerAttribute), inherit: true)
                     ? ApiManagementPolicy : ManagementPolicy;
-            controller.Filters.Add(new AuthorizeFilter(policy));
             // Endpoint middleware runs before MVC filters. Publish the named scheme there too,
             // so legacy [Authorize] attributes cannot accidentally select the API's default JWT scheme.
-            foreach (var selector in controller.Actions.SelectMany(action => action.Selectors))
-                selector.EndpointMetadata.Add(new AuthorizeAttribute(policy));
+            foreach (var action in controller.Actions)
+            {
+                var actionPolicy = action.Attributes.OfType<PublicReadAttribute>().Any() ? PublicPolicy : policy;
+                action.Filters.Add(new AuthorizeFilter(actionPolicy));
+                foreach (var selector in action.Selectors)
+                    selector.EndpointMetadata.Add(new AuthorizeAttribute(actionPolicy));
+            }
             if (policy == ApiManagementPolicy)
                 controller.Filters.Add(new ServiceFilterAttribute(typeof(Filters.CookieApiAntiforgeryFilter)));
             if (!controller.ControllerType.IsDefined(typeof(ApiControllerAttribute), inherit: true))

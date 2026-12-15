@@ -22,6 +22,7 @@ public class GPTDefinitionService(GPTDbContext context, IGPTService service) : I
             Role = definitionDto.Role,
             Model = definitionDto.Model,
             ReasoningEffort = definitionDto.ReasoningEffort,
+            Workload = definitionDto.Workload,
             Temperature = definitionDto.Temperature
         };
 
@@ -49,6 +50,7 @@ public class GPTDefinitionService(GPTDbContext context, IGPTService service) : I
                 Role = definitionDto.Role,
                 Model = definitionDto.Model,
                 ReasoningEffort = definitionDto.ReasoningEffort,
+                Workload = definitionDto.Workload,
                 Temperature = definitionDto.Temperature
             };
             context.Definitions.Add(existingDefinition);
@@ -63,6 +65,7 @@ public class GPTDefinitionService(GPTDbContext context, IGPTService service) : I
             existingDefinition.Role = definitionDto.Role;
             existingDefinition.Model = definitionDto.Model;
             existingDefinition.ReasoningEffort = definitionDto.ReasoningEffort;
+            existingDefinition.Workload = definitionDto.Workload;
             existingDefinition.Temperature = definitionDto.Temperature;
             existingDefinition.Updated = DateTime.Now;
             context.Definitions.Update(existingDefinition);

@@ -39,7 +39,7 @@ public class ConversationService : ConcurrentDictionaryService<Conversation>
             if (!string.IsNullOrEmpty(chatEntry.UserMessage))
                 chatHistory.AddUserMessage(chatEntry.UserMessage);
             if (!string.IsNullOrEmpty(chatEntry.BotResponse))
-                chatHistory.AddSystemMessage(chatEntry.BotResponse);
+                chatHistory.AddAssistantMessage(chatEntry.BotResponse);
         }
         return chatHistory;
     }

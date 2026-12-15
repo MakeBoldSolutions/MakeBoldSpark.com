@@ -25,6 +25,7 @@ public class DefinitionDto
     [System.ComponentModel.DataAnnotations.DisplayFormat(ConvertEmptyStringToNull = false)]
     public string Temperature { get; set; } = string.Empty;
     public string? ReasoningEffort { get; set; }
+    public AiWorkload? Workload { get; set; }
     public List<DefinitionResponseDto> DefinitionResponses { get; set; } = [];
     public Guid ConversationId { get; set; } = Guid.NewGuid();
     public string Slug

@@ -14,7 +14,7 @@ public class DefinitionModelCheckTests
     [DataRow("gpt-3.5-turbo")]
     [DataRow("gpt-4o")]
     [DataRow("gpt-4o-mini")]
-    public void ActualSettings_FlagRetiredPinsAndUseLunaForEveryProfile(string model)
+    public void ActualSettings_FlagRetiredPinsAndReserveTerraForConversation(string model)
     {
         var resolver = DevelopmentResolver();
         var check = DefinitionModelCheck.Evaluate(new DefinitionDto
@@ -24,7 +24,7 @@ public class DefinitionModelCheckTests
         check.ProfileModel.Should().Be("gpt-6-luna");
         foreach (var profile in ModelProfiles.All)
         {
-            resolver.Resolve(profile).RequestedModel.Should().Be("gpt-6-luna");
+            resolver.Resolve(profile).RequestedModel.Should().Be(profile == ModelProfiles.Conversation ? "gpt-6.1-terra" : "gpt-6-luna");
             resolver.Resolve(profile).ReasoningEffort.Should().Be("none");
         }
     }

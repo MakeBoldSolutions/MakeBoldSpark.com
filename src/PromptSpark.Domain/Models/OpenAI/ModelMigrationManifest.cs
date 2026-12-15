@@ -6,13 +6,14 @@ namespace PromptSpark.Domain.Models.OpenAI;
 
 public sealed class ModelMigrationManifest
 {
-    public int Version { get; set; } = 1;
+    public const int CurrentVersion = 2;
+    public int Version { get; set; } = CurrentVersion;
     public string PreviewUtc { get; set; } = "";
     public string DatabaseIdentity { get; set; } = "";
     public string Hash { get; set; } = "";
     public List<ModelMigrationRow> Rows { get; set; } = [];
     public static JsonSerializerOptions JsonOptions { get; } = new()
-    { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = true };
+    { Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() }, PropertyNamingPolicy = JsonNamingPolicy.CamelCase, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = true };
 
     public void RefreshHash() => Hash = ComputeHash();
     public string ComputeHash()
@@ -44,10 +45,12 @@ public sealed class ModelMigrationRow
     public string OriginalModel { get; set; } = "";
     public string OriginalTemperature { get; set; } = "";
     public string? OriginalReasoningEffort { get; set; }
+    public AiWorkload? OriginalWorkload { get; set; }
     public DateTime OriginalUpdated { get; set; }
     public string ProposedModel { get; set; } = "";
     public string ProposedTemperature { get; set; } = "";
     public string? ProposedReasoningEffort { get; set; }
+    public AiWorkload? ProposedWorkload { get; set; }
     public string Classification { get; set; } = "";
     public string Rationale { get; set; } = "";
     public bool Include { get; set; }

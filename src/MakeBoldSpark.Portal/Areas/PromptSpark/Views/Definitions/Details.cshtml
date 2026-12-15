@@ -40,6 +40,12 @@
                                 @Html.DisplayFor(model => model.Role)
                             </dd>
                             <dt class="col-sm-2">
+                                Workload
+                            </dt>
+                            <dd class="col-sm-10">
+                                @(Model?.Workload?.ToString() ?? "Not set")
+                            </dd>
+                            <dt class="col-sm-2">
                                 Model
                             </dt>
                             <dd class="col-sm-10">

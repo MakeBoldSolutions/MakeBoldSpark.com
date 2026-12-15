@@ -48,7 +48,7 @@ public class ModelSchemaMigrationTests
             base.OnModelCreating(model);
             model.Ignore<ModelMigrationChange>();
             model.Ignore<ModelMigrationBatch>();
-            model.Entity<GPTDefinition>().Ignore(x => x.ReasoningEffort);
+            model.Entity<GPTDefinition>().Ignore(x => x.ReasoningEffort).Ignore(x => x.Workload);
             model.Entity<GPTDefinitionResponse>().Ignore(x => x.RequestedModel).Ignore(x => x.EffectiveReasoningEffort);
         }
     }

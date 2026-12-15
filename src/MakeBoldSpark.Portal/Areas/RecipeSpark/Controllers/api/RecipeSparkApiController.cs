@@ -24,6 +24,9 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
             _recipeService = recipeService ?? throw new ArgumentNullException(nameof(recipeService));
         }
 
+        /// <summary>Unapproved recipes are visible to administrators only.</summary>
+        private bool CanRead(RecipeModel recipe) => recipe.IsApproved || User.IsInRole(AdminAccess.Role);
+
         #region Recipe Endpoints
 
         /// <summary>
@@ -34,6 +37,7 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
         /// <param name="pageNumber">Page number for pagination (default: 1)</param>
         /// <param name="pageSize">Page size for pagination (default: 20, max: 100)</param>
         /// <returns>List of recipes</returns>
+        [PublicRead]
         [HttpGet("recipes")]
         [ProducesResponseType(typeof(ApiResponse<IEnumerable<RecipeModel>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -48,7 +52,7 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
                 _logger.LogInformation("Getting recipes with filters - CategoryId: {CategoryId}, SearchTerm: {SearchTerm}, Page: {PageNumber}, Size: {PageSize}",
                     categoryId, searchTerm, pageNumber, pageSize);
 
-                var allRecipes = _recipeService.Get().AsQueryable();
+                var allRecipes = _recipeService.Get().Where(CanRead).AsQueryable();
 
                 // Apply category filter
                 if (categoryId.HasValue)
@@ -104,6 +108,7 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
         /// </summary>
         /// <param name="id">Recipe ID</param>
         /// <returns>Recipe details</returns>
+        [PublicRead]
         [HttpGet("recipes/{id:int}")]
         [ProducesResponseType(typeof(ApiResponse<RecipeModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
@@ -113,8 +118,9 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
             {
                 _logger.LogInformation("Getting recipe with ID: {RecipeId}", id);
 
+                // The service returns an empty recipe, not null, when the ID does not exist.
                 var recipe = _recipeService.Get(id);
-                if (recipe == null)
+                if (recipe == null || recipe.Id != id || !CanRead(recipe))
                 {
                     return NotFound(new ApiErrorResponse
                     {
@@ -316,6 +322,7 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
         /// </summary>
         /// <param name="includeInactive">Include inactive categories</param>
         /// <returns>List of categories</returns>
+        [PublicRead]
         [HttpGet("categories")]
         [ProducesResponseType(typeof(ApiResponse<IEnumerable<RecipeCategoryModel>>), StatusCodes.Status200OK)]
         public ActionResult<ApiResponse<IEnumerable<RecipeCategoryModel>>> GetCategories(
@@ -354,6 +361,7 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
         /// </summary>
         /// <param name="id">Category ID</param>
         /// <returns>Category details</returns>
+        [PublicRead]
         [HttpGet("categories/{id:int}")]
         [ProducesResponseType(typeof(ApiResponse<RecipeCategoryModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
@@ -371,6 +379,8 @@ namespace WebSpark.Portal.Areas.RecipeSpark.Controllers.Api
                         Message = $"Category with ID {id} not found"
                     });
                 }
+
+                category.Recipes = [.. category.Recipes.Where(CanRead)];
 
                 return Ok(new ApiResponse<RecipeCategoryModel>
                 {

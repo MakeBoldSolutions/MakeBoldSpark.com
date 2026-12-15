@@ -7,359 +7,372 @@ using PromptSpark.Domain.Data;
 
 #nullable disable
 
-namespace PromptSpark.Domain.Migrations
+namespace PromptSpark.Domain.Migrations;
+
+[DbContext(typeof(GPTDbContext))]
+partial class GPTDbContextModelSnapshot : ModelSnapshot
 {
-    [DbContext(typeof(GPTDbContext))]
-    partial class GPTDbContextModelSnapshot : ModelSnapshot
+    // If you encounter a merge conflict in the line below, it means you need to
+    // discard one of the migration branches and recreate its migrations on top of
+    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
+    public override string LastMigrationId => "20261215200003_PromptWorkload";
+
+    protected override void BuildModel(ModelBuilder modelBuilder)
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
-        {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.7");
+        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinition", b =>
-                {
-                    b.Property<int>("DefinitionId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinition", b =>
+            {
+                b.Property<int>("DefinitionId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("Created")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("DefinitionType")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("DefinitionType")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("GPTName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("GPTName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Model")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("OutputType")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("OutputType")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Prompt")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Prompt")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("PromptHash")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("PromptHash")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("ReasoningEffort")
-                        .HasColumnType("TEXT");
+                b.Property<string>("ReasoningEffort")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("Role")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("Role")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("Temperature")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Temperature")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("Updated")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("Updated")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("DefinitionId");
+                b.Property<int?>("Workload")
+                    .HasColumnType("INTEGER");
 
-                    b.HasIndex("GPTName")
-                        .IsUnique();
+                b.HasKey("DefinitionId");
 
-                    b.ToTable("Definitions");
-                });
+                b.HasIndex("GPTName")
+                    .IsUnique();
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinitionResponse", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                b.ToTable("Definitions");
+            });
 
-                    b.Property<int>("CompletionTokens")
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinitionResponse", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT");
+                b.Property<int>("CompletionTokens")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("DefinitionId")
-                        .HasColumnType("INTEGER");
+                b.Property<DateTime>("Created")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("DefinitionType")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<int>("DefinitionId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("EffectiveReasoningEffort")
-                        .HasColumnType("TEXT");
+                b.Property<string>("DefinitionType")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<long>("ElapsedMilliseconds")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("EffectiveReasoningEffort")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("GPTDescription")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<long>("ElapsedMilliseconds")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("GPTName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("GPTDescription")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Model")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("GPTName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("OutputType")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("PromptTokens")
-                        .HasColumnType("INTEGER");
+                b.Property<int>("OutputType")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("RequestedModel")
-                        .HasColumnType("TEXT");
+                b.Property<int>("PromptTokens")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<int>("ResponseId")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("RequestedModel")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("SystemPrompt")
-                        .HasColumnType("TEXT");
+                b.Property<int>("ResponseId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("SystemResponse")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("SystemPrompt")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Temperature")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("SystemResponse")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("TotalTokens")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("Temperature")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("Updated")
-                        .HasColumnType("TEXT");
+                b.Property<int>("TotalTokens")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("UserExpectedResponse")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("Updated")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("UserPrompt")
-                        .HasColumnType("TEXT");
+                b.Property<string>("UserExpectedResponse")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                b.Property<string>("UserPrompt")
+                    .HasColumnType("TEXT");
 
-                    b.HasIndex("DefinitionId");
+                b.HasKey("Id");
 
-                    b.HasIndex("ResponseId");
+                b.HasIndex("DefinitionId");
 
-                    b.ToTable("DefinitionResponses");
-                });
+                b.HasIndex("ResponseId");
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinitionType", b =>
-                {
-                    b.Property<string>("DefinitionType")
-                        .HasColumnType("TEXT");
+                b.ToTable("DefinitionResponses");
+            });
 
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinitionType", b =>
+            {
+                b.Property<string>("DefinitionType")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("Created")
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("OutputType")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("Updated")
-                        .HasColumnType("TEXT");
+                b.Property<int>("OutputType")
+                    .HasColumnType("INTEGER");
 
-                    b.HasKey("DefinitionType");
+                b.Property<DateTime>("Updated")
+                    .HasColumnType("TEXT");
 
-                    b.HasIndex("DefinitionType")
-                        .IsUnique();
+                b.HasKey("DefinitionType");
 
-                    b.ToTable("DefinitionTypes");
-                });
+                b.HasIndex("DefinitionType")
+                    .IsUnique();
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.GPTUserPrompt", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                b.ToTable("DefinitionTypes");
+            });
 
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("PromptSpark.Domain.Data.GPTUserPrompt", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("DefinitionType")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("Created")
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("Updated")
-                        .HasColumnType("TEXT");
+                b.Property<string>("DefinitionType")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("UserExpectedResponse")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("Updated")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("UserPrompt")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("UserExpectedResponse")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("Id");
+                b.Property<string>("UserPrompt")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasIndex("UserPrompt")
-                        .IsUnique();
+                b.HasKey("Id");
 
-                    b.HasIndex("UserPrompt", "DefinitionType")
-                        .IsUnique();
+                b.HasIndex("UserPrompt")
+                    .IsUnique();
 
-                    b.ToTable("Chats");
-                });
+                b.HasIndex("UserPrompt", "DefinitionType")
+                    .IsUnique();
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationBatch", b =>
-                {
-                    b.Property<Guid>("BatchId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
+                b.ToTable("Chats");
+            });
 
-                    b.Property<DateTime>("AppliedUtc")
-                        .HasColumnType("TEXT");
+        modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationBatch", b =>
+            {
+                b.Property<Guid>("BatchId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("CreatedUtc")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("AppliedUtc")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("DatabaseIdentity")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("ManifestHash")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("DatabaseIdentity")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<int>("ManifestVersion")
-                        .HasColumnType("INTEGER");
+                b.Property<string>("ManifestHash")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Operator")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<int>("ManifestVersion")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("RollbackOperator")
-                        .HasColumnType("TEXT");
+                b.Property<string>("Operator")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime?>("RolledBackUtc")
-                        .HasColumnType("TEXT");
+                b.Property<string>("RollbackOperator")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("State")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<DateTime?>("RolledBackUtc")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("BatchId");
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasIndex("ManifestHash")
-                        .IsUnique();
+                b.HasKey("BatchId");
 
-                    b.ToTable("ModelMigrationBatches");
-                });
+                b.HasIndex("ManifestHash")
+                    .IsUnique();
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationChange", b =>
-                {
-                    b.Property<Guid>("BatchId")
-                        .HasColumnType("TEXT");
+                b.ToTable("ModelMigrationBatches");
+            });
 
-                    b.Property<int>("DefinitionId")
-                        .HasColumnType("INTEGER");
+        modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationChange", b =>
+            {
+                b.Property<Guid>("BatchId")
+                    .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("AfterUpdated")
-                        .HasColumnType("TEXT");
+                b.Property<int>("DefinitionId")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<DateTime>("BeforeUpdated")
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("AfterUpdated")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("ChangedFields")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<DateTime>("BeforeUpdated")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Classification")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("ChangedFields")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("NewModel")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("Classification")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("NewReasoningEffort")
-                        .HasColumnType("TEXT");
+                b.Property<string>("NewModel")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("NewTemperature")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("NewReasoningEffort")
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("OldModel")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("NewTemperature")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("OldReasoningEffort")
-                        .HasColumnType("TEXT");
+                b.Property<int?>("NewWorkload")
+                    .HasColumnType("INTEGER");
 
-                    b.Property<string>("OldTemperature")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("OldModel")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.Property<string>("Rationale")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                b.Property<string>("OldReasoningEffort")
+                    .HasColumnType("TEXT");
 
-                    b.HasKey("BatchId", "DefinitionId");
+                b.Property<string>("OldTemperature")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.ToTable("ModelMigrationChanges");
-                });
+                b.Property<int?>("OldWorkload")
+                    .HasColumnType("INTEGER");
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinitionResponse", b =>
-                {
-                    b.HasOne("PromptSpark.Domain.Data.GPTDefinition", "Definition")
-                        .WithMany("GPTResponses")
-                        .HasForeignKey("DefinitionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<string>("Rationale")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
-                    b.HasOne("PromptSpark.Domain.Data.GPTUserPrompt", "Response")
-                        .WithMany("GPTResponses")
-                        .HasForeignKey("ResponseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.HasKey("BatchId", "DefinitionId");
 
-                    b.Navigation("Definition");
+                b.ToTable("ModelMigrationChanges");
+            });
 
-                    b.Navigation("Response");
-                });
+        modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinitionResponse", b =>
+            {
+                b.HasOne("PromptSpark.Domain.Data.GPTDefinition", "Definition")
+                    .WithMany("GPTResponses")
+                    .HasForeignKey("DefinitionId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationChange", b =>
-                {
-                    b.HasOne("PromptSpark.Domain.Data.ModelMigrationBatch", "Batch")
-                        .WithMany("Changes")
-                        .HasForeignKey("BatchId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                b.HasOne("PromptSpark.Domain.Data.GPTUserPrompt", "Response")
+                    .WithMany("GPTResponses")
+                    .HasForeignKey("ResponseId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                    b.Navigation("Batch");
-                });
+                b.Navigation("Definition");
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinition", b =>
-                {
-                    b.Navigation("GPTResponses");
-                });
+                b.Navigation("Response");
+            });
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.GPTUserPrompt", b =>
-                {
-                    b.Navigation("GPTResponses");
-                });
+        modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationChange", b =>
+            {
+                b.HasOne("PromptSpark.Domain.Data.ModelMigrationBatch", "Batch")
+                    .WithMany("Changes")
+                    .HasForeignKey("BatchId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
 
-            modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationBatch", b =>
-                {
-                    b.Navigation("Changes");
-                });
+                b.Navigation("Batch");
+            });
+
+        modelBuilder.Entity("PromptSpark.Domain.Data.GPTDefinition", b =>
+            {
+                b.Navigation("GPTResponses");
+            });
+
+        modelBuilder.Entity("PromptSpark.Domain.Data.GPTUserPrompt", b =>
+            {
+                b.Navigation("GPTResponses");
+            });
+
+        modelBuilder.Entity("PromptSpark.Domain.Data.ModelMigrationBatch", b =>
+            {
+                b.Navigation("Changes");
+            });
 #pragma warning restore 612, 618
-        }
     }
 }

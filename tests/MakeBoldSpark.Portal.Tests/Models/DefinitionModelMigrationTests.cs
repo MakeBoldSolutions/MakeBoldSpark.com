@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using PromptSpark.Domain.Data;
+using PromptSpark.Domain.Models;
 using PromptSpark.Domain.Models.OpenAI;
 using PromptSpark.Domain.Service;
 
@@ -20,7 +21,7 @@ public class DefinitionModelMigrationTests
         var manifest = await f.Service.PreviewAsync();
         manifest.Rows.Select(x => x.DefinitionId).Should().Contain(8);
         manifest.Rows.Single(x => x.DefinitionId == 9).Include.Should().BeFalse();
-        manifest.Rows.Should().OnlyContain(x => x.ProposedModel == "gpt-6-luna" && x.ProposedReasoningEffort == "none");
+        manifest.Rows.Should().OnlyContain(x => x.ProposedModel == "" && x.ProposedTemperature == x.OriginalTemperature && x.ProposedWorkload == null);
         await using (var db = f.Context()) (await db.ModelMigrationBatches.CountAsync()).Should().Be(0);
         f.Review(manifest);
         var applied = await f.Service.ApplyAsync(manifest, "test-operator");
@@ -43,6 +44,33 @@ public class DefinitionModelMigrationTests
             (await db.ModelMigrationChanges.CountAsync()).Should().Be(2);
         }
         (await f.History()).Should().Be(before);
+    }
+
+    [TestMethod]
+    public async Task ReviewedPrompt_InheritsItsWorkloadModelKeepsTemperatureAndRollsBack()
+    {
+        using var f = await MigrationFixture.Create();
+        await using (var db = f.Context())
+        {
+            db.Definitions.AddRange(new GPTDefinition { DefinitionId = 5, GPTName = "Wichita Pirate 4o", Model = "gpt-4o-mini", Temperature = "0.7" },
+                new GPTDefinition { DefinitionId = 6, GPTName = "Same ID, different prompt", Model = "gpt-4o" });
+            await db.SaveChangesAsync();
+        }
+        var manifest = await f.Service.PreviewAsync();
+        manifest.Rows.Single(x => x.DefinitionId == 6).Include.Should().BeFalse();
+        var applied = await f.Service.ApplyAsync(manifest, "test");
+        applied.ExitCode.Should().Be(0); applied.ChangedCount.Should().Be(1);
+        await using (var db = f.Context())
+        {
+            var pirate = (await db.Definitions.FindAsync(5))!;
+            pirate.Model.Should().BeEmpty(); pirate.Temperature.Should().Be("0.7"); pirate.Workload.Should().Be(AiWorkload.Conversation);
+        }
+        (await f.Service.RollbackAsync(applied.BatchId!.Value, "test")).ExitCode.Should().Be(0);
+        await using (var db = f.Context())
+        {
+            var pirate = (await db.Definitions.FindAsync(5))!;
+            pirate.Model.Should().Be("gpt-4o-mini"); pirate.Workload.Should().BeNull();
+        }
     }
 
     [TestMethod]
@@ -137,7 +165,7 @@ public class DefinitionModelMigrationTests
         using var f = await MigrationFixture.Create(); var manifest = await f.Service.PreviewAsync();
         foreach (var row in manifest.Rows) row.Include = row.DefinitionId == 9;
         var pin = manifest.Rows.Single(x => x.DefinitionId == 9);
-        pin.ProposedTemperature = pin.OriginalTemperature;
+        pin.ProposedReasoningEffort = "none";
         manifest.RefreshHash();
         var applied = await f.Service.ApplyAsync(manifest, "test"); applied.ExitCode.Should().Be(0);
         await using (var db = f.Context())
@@ -242,7 +270,7 @@ public class DefinitionModelMigrationTests
         using var f = await MigrationFixture.Create(); var manifest = await f.Service.PreviewAsync(); f.Review(manifest);
         if (failure == "hash") manifest.Hash = "bad";
         if (failure == "identity") { manifest.DatabaseIdentity = "other"; manifest.RefreshHash(); }
-        if (failure == "version") { manifest.Version = 2; manifest.RefreshHash(); }
+        if (failure == "version") { manifest.Version = 1; manifest.RefreshHash(); }
         if (failure == "settings") { manifest.Rows[0].ProposedModel = "unknown"; manifest.RefreshHash(); }
         var contexts = 0; var service = new DefinitionModelMigrationService(f.Path, f.Resolver, () => { contexts++; return f.Context(); });
         (await service.ApplyAsync(manifest, "test")).ExitCode.Should().Be(2); contexts.Should().Be(0);

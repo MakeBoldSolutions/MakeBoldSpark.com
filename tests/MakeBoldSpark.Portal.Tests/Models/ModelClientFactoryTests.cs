@@ -58,7 +58,7 @@ public class ModelClientFactoryTests
     internal static ModelChatClientFactory Factory(HttpClient client)
     {
         var httpFactory = new Mock<IHttpClientFactory>();
-        httpFactory.Setup(x => x.CreateClient("HttpClientService")).Returns(client);
+        httpFactory.Setup(x => x.CreateClient(It.IsIn(ModelProfiles.DefaultHttpClient, ModelProfiles.ConversationHttpClient))).Returns(client);
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             { ["OPENAI_API_KEY"] = "synthetic-test-key" }).Build();
         return new ModelChatClientFactory(httpFactory.Object, configuration, NullLoggerFactory.Instance);

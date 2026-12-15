@@ -41,18 +41,20 @@ public sealed class DefinitionModelMigrationService
         foreach (var definition in definitions)
         {
             var pinned = !string.IsNullOrWhiteSpace(definition.Model);
-            var recipe = definition.DefinitionId == 8;
-            // Classifications are suggestions for explicit review, never inferred demanding workloads.
+            var recipe = definition.DefinitionId == ModelProfiles.RecipeDefinitionId;
+            var reviewed = ReviewedWorkload(definition);
+            // A blank model inherits the workload's profile. Only classifications already reviewed are included by default.
             manifest.Rows.Add(new ModelMigrationRow
             {
                 DefinitionId = definition.DefinitionId, OriginalModel = definition.Model,
                 OriginalTemperature = definition.Temperature, OriginalReasoningEffort = definition.ReasoningEffort,
-                OriginalUpdated = definition.Updated, ProposedModel = "gpt-6-luna",
-                ProposedTemperature = "", ProposedReasoningEffort = "none",
-                Classification = pinned ? "pinned" : recipe ? "recipe" : "unclassified",
-                Rationale = pinned ? "Existing explicit pin; excluded pending operator review." :
+                OriginalUpdated = definition.Updated, ProposedModel = "",
+                ProposedTemperature = definition.Temperature, ProposedReasoningEffort = definition.ReasoningEffort,
+                OriginalWorkload = definition.Workload, ProposedWorkload = reviewed ?? definition.Workload,
+                Classification = reviewed != null ? "reviewed" : pinned ? "pinned" : recipe ? "recipe" : "unclassified",
+                Rationale = reviewed != null ? "Workload reviewed 2026-12-15; inherits that profile's model." : pinned ? "Existing explicit pin; excluded pending operator review." :
                     recipe ? "Definition 8 generates recipes; operator must review." : "Workload requires operator classification; excluded.",
-                Include = !pinned && recipe
+                Include = reviewed != null || !pinned && recipe
             });
         }
         manifest.RefreshHash();
@@ -76,7 +78,7 @@ public sealed class DefinitionModelMigrationService
     private void Validate(ModelMigrationManifest manifest, string identity)
     {
         if (manifest == null || string.IsNullOrWhiteSpace(identity) || identity.Length > 256 ||
-            manifest.Version != 1 || manifest.DatabaseIdentity != _database || manifest.Rows == null ||
+            manifest.Version != ModelMigrationManifest.CurrentVersion || manifest.DatabaseIdentity != _database || manifest.Rows == null ||
             manifest.Rows.Any(x => x == null) || manifest.Hash != manifest.ComputeHash() ||
             !DateTimeOffset.TryParse(manifest.PreviewUtc, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var preview) ||
             preview.Offset != TimeSpan.Zero || manifest.Rows == null ||
@@ -85,14 +87,16 @@ public sealed class DefinitionModelMigrationService
             throw new ArgumentException("Invalid manifest.");
         foreach (var row in manifest.Rows.Where(x => x.Include))
         {
-            if (row.Classification is not ("routine" or "demanding" or "recipe" or "pinned" or "unclassified") ||
+            if (row.Classification is not ("routine" or "demanding" or "recipe" or "pinned" or "unclassified" or "reviewed") ||
                 string.IsNullOrWhiteSpace(row.Rationale) || row.OriginalModel == null || row.OriginalTemperature == null ||
-                row.ProposedModel == null || row.ProposedTemperature == null)
+                row.ProposedModel == null || row.ProposedTemperature == null ||
+                row.ProposedWorkload is { } workload && !Enum.IsDefined(workload))
                 throw new ArgumentException("Invalid reviewed row.");
-            var settings = _resolver.Resolve(row.DefinitionId == 8 || row.Classification == "recipe"
-                ? ModelProfiles.RecipeGeneration : ModelProfiles.PromptSparkChat, new DefinitionDto
-            { Model = row.ProposedModel, Temperature = row.ProposedTemperature, ReasoningEffort = row.ProposedReasoningEffort });
-            if ((row.DefinitionId == 8 || row.Classification == "recipe") && !settings.SupportsStrictSchema)
+            var proposed = new DefinitionDto { DefinitionId = row.DefinitionId, Model = row.ProposedModel, Workload = row.ProposedWorkload,
+                Temperature = row.ProposedTemperature, ReasoningEffort = row.ProposedReasoningEffort };
+            var settings = _resolver.Resolve(row.Classification == "recipe" ? ModelProfiles.RecipeGeneration
+                : DefinitionModelCheck.ProfileFor(proposed), proposed);
+            if ((row.DefinitionId == ModelProfiles.RecipeDefinitionId || row.Classification == "recipe") && !settings.SupportsStrictSchema)
                 throw new ArgumentException("Recipe model lacks schema support.");
         }
     }
@@ -155,8 +159,8 @@ public sealed class DefinitionModelMigrationService
         {
             var change = batch?.Changes.SingleOrDefault(x => x.DefinitionId == row.DefinitionId);
             if (!definitions.TryGetValue(row.DefinitionId, out var current) ||
-                !(change == null ? Matches(current, row.OriginalModel, row.OriginalTemperature, row.OriginalReasoningEffort, row.OriginalUpdated) :
-                    Matches(current, change.NewModel, change.NewTemperature, change.NewReasoningEffort, change.AfterUpdated)))
+                !(change == null ? Matches(current, row.OriginalModel, row.OriginalTemperature, row.OriginalReasoningEffort, row.OriginalWorkload, row.OriginalUpdated) :
+                    Matches(current, change.NewModel, change.NewTemperature, change.NewReasoningEffort, change.NewWorkload, change.AfterUpdated)))
                 conflicts.Add(row.DefinitionId);
         }
         if (conflicts.Count != 0) return Result(3, batch?.BatchId, manifest.Hash, 0, conflicts, "Included definitions changed; preview and review again.");
@@ -175,12 +179,14 @@ public sealed class DefinitionModelMigrationService
                 DefinitionId = row.DefinitionId, OldModel = row.OriginalModel, NewModel = row.ProposedModel,
                 OldTemperature = row.OriginalTemperature, NewTemperature = row.ProposedTemperature,
                 OldReasoningEffort = row.OriginalReasoningEffort, NewReasoningEffort = row.ProposedReasoningEffort,
+                OldWorkload = row.OriginalWorkload, NewWorkload = row.ProposedWorkload,
                 ChangedFields = string.Join(",", fields), BeforeUpdated = row.OriginalUpdated, AfterUpdated = now,
                 Classification = row.Classification, Rationale = row.Rationale
             });
             if (fields.Contains("Model")) current.Model = row.ProposedModel;
             if (fields.Contains("Temperature")) current.Temperature = row.ProposedTemperature;
             if (fields.Contains("ReasoningEffort")) current.ReasoningEffort = row.ProposedReasoningEffort;
+            if (fields.Contains("Workload")) current.Workload = row.ProposedWorkload;
             current.Updated = now;
         }
         db.ModelMigrationBatches.Add(batch);
@@ -196,7 +202,7 @@ public sealed class DefinitionModelMigrationService
         var ids = batch.Changes.Select(x => x.DefinitionId).ToList();
         var definitions = await db.Definitions.Where(x => ids.Contains(x.DefinitionId)).ToDictionaryAsync(x => x.DefinitionId, ct);
         var conflicts = batch.Changes.Where(x => !definitions.TryGetValue(x.DefinitionId, out var current) ||
-            !Matches(current, x.NewModel, x.NewTemperature, x.NewReasoningEffort, x.AfterUpdated)).Select(x => x.DefinitionId).ToList();
+            !Matches(current, x.NewModel, x.NewTemperature, x.NewReasoningEffort, x.NewWorkload, x.AfterUpdated)).Select(x => x.DefinitionId).ToList();
         if (conflicts.Count != 0) return Result(3, id, batch.ManifestHash, 0, conflicts, "Rollback targets changed; nothing restored.");
         foreach (var change in batch.Changes)
         {
@@ -205,6 +211,7 @@ public sealed class DefinitionModelMigrationService
             if (fields.Contains("Model")) current.Model = change.OldModel;
             if (fields.Contains("Temperature")) current.Temperature = change.OldTemperature;
             if (fields.Contains("ReasoningEffort")) current.ReasoningEffort = change.OldReasoningEffort;
+            if (fields.Contains("Workload")) current.Workload = change.OldWorkload;
             current.Updated = change.BeforeUpdated;
         }
         batch.State = "RolledBack"; batch.RolledBackUtc = DateTime.UtcNow; batch.RollbackOperator = identity;
@@ -217,10 +224,39 @@ public sealed class DefinitionModelMigrationService
         if (row.OriginalModel != row.ProposedModel) fields.Add("Model");
         if (row.OriginalTemperature != row.ProposedTemperature) fields.Add("Temperature");
         if (row.OriginalReasoningEffort != row.ProposedReasoningEffort) fields.Add("ReasoningEffort");
+        if (row.OriginalWorkload != row.ProposedWorkload) fields.Add("Workload");
         return fields;
     }
-    private static bool Matches(GPTDefinition row, string model, string temperature, string? reasoning, DateTime updated) =>
-        row.Model == model && row.Temperature == temperature && row.ReasoningEffort == reasoning && row.Updated == updated;
+    // Classifications the owner reviewed. The name must match too, so a different store's IDs are never misread.
+    private static readonly IReadOnlyDictionary<int, (string Name, AiWorkload Workload)> Reviewed =
+        new Dictionary<int, (string, AiWorkload)>
+        {
+            [1] = ("Wichita Wisdom 3.5", AiWorkload.Conversation), [2] = ("ICT Sarcasm 3.5", AiWorkload.Conversation),
+            [3] = ("Wichita Wisdom 4o", AiWorkload.Conversation), [4] = ("ICT Sarcasm 4o", AiWorkload.Conversation),
+            [5] = ("Wichita Pirate 4o", AiWorkload.Conversation), [6] = ("Glam Guru 4o", AiWorkload.Conversation),
+            [7] = ("Corporate Couture 4o", AiWorkload.Conversation), [8] = ("MOM Recipe", AiWorkload.Task),
+            [9] = ("IVR Response", AiWorkload.Task), [10] = ("CRUD Code Partner 4o", AiWorkload.Task),
+            [11] = ("VB to C# GPT", AiWorkload.Task), [12] = ("C# Challenge Assistant 4o", AiWorkload.Interactive),
+            [13] = ("MarkHazleton.com", AiWorkload.Task), [14] = ("Boho Chic Whisperer 4o", AiWorkload.Conversation),
+            [15] = ("Alex English Tutor", AiWorkload.Conversation), [16] = ("Alex 2.0", AiWorkload.Conversation),
+            [17] = ("Alex 3.0", AiWorkload.Conversation), [18] = ("Residential Property Listings", AiWorkload.Task),
+            [19] = ("Luxury Property Listings", AiWorkload.Task), [20] = ("Wine Dinner Planner", AiWorkload.Interactive),
+            [21] = ("Succession Planner", AiWorkload.Interactive), [22] = ("Keller Texas Helpful", AiWorkload.Interactive),
+            [23] = ("Keller Y'all", AiWorkload.Conversation), [24] = ("Timeless Elegance Expert", AiWorkload.Conversation),
+            [25] = ("AzureDevOpsWiki", AiWorkload.Task), [26] = ("Joke Explainer", AiWorkload.Task),
+            [27] = ("Art Historian", AiWorkload.Interactive), [28] = ("GitHub ReadMe", AiWorkload.Task),
+            [29] = ("PromptSpark.Chat Workflow", AiWorkload.Task), [30] = ("Law And Order Classic Cast", AiWorkload.Task),
+            [31] = ("Barley", AiWorkload.Conversation), [32] = ("JSON Documenter", AiWorkload.Task),
+            [33] = ("Deserted Island Chat", AiWorkload.Conversation), [34] = ("Obituary Writer", AiWorkload.Task),
+            [35] = ("ShareSmallBizChat", AiWorkload.Interactive),
+            [36] = ("Professional Revenue Recognition Letter Generator", AiWorkload.Task),
+            [37] = ("Management Discussion & Analysis", AiWorkload.Interactive)
+        };
+    private static AiWorkload? ReviewedWorkload(GPTDefinition definition) =>
+        Reviewed.TryGetValue(definition.DefinitionId, out var entry) && entry.Name == definition.GPTName.Trim() ? entry.Workload : null;
+
+    private static bool Matches(GPTDefinition row, string model, string temperature, string? reasoning, AiWorkload? workload, DateTime updated) =>
+        row.Model == model && row.Temperature == temperature && row.ReasoningEffort == reasoning && row.Workload == workload && row.Updated == updated;
     private static ModelMigrationResult Result(int code, Guid? batch, string? hash, int count, IReadOnlyList<int> ids, string message) =>
         new(code, batch, hash, count, ids, message);
 }

@@ -16,7 +16,7 @@ public sealed class ModelChatClientFactory(
     {
         var options = new OpenAIClientOptions
         {
-            Transport = new HttpClientPipelineTransport(httpClientFactory.CreateClient("HttpClientService")),
+            Transport = new HttpClientPipelineTransport(httpClientFactory.CreateClient(ModelProfiles.HttpClientName(settings.Profile))),
             RetryPolicy = new ClientRetryPolicy(maxRetries: 3)
         };
         if (configuration["OPENAI_URL"] is { Length: > 0 } endpoint)

@@ -127,7 +127,7 @@ public class DefinitionsController(IGPTDefinitionService definitionService, IMod
         definition.Model ??= string.Empty;
         definition.Temperature ??= string.Empty;
         if (string.IsNullOrWhiteSpace(definition.ReasoningEffort)) definition.ReasoningEffort = null;
-        try { modelResolver.Resolve(definition.DefinitionId == 8 ? ModelProfiles.RecipeGeneration : ModelProfiles.PromptSparkChat, definition); }
+        try { modelResolver.Resolve(DefinitionModelCheck.ProfileFor(definition), definition); }
         catch (ArgumentException ex) { ModelState.AddModelError(ex.ParamName ?? string.Empty, ex.Message); }
     }
 

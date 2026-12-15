@@ -41,6 +41,7 @@ public class AdminWriteAccessTests
     private readonly Mock<IMenuService> _menus = new();
     private readonly Mock<IRecipeService> _recipes = new();
     private readonly Mock<IJShowService> _trivia = new();
+    private readonly Mock<PromptSpark.Domain.Service.IGPTDefinitionService> _definitions = new();
     private SqliteConnection _userDb = null!;
     private WebApplicationFactory<Program> _factory = null!;
 
@@ -62,6 +63,8 @@ public class AdminWriteAccessTests
             services.AddScoped(_ => _menus.Object);
             services.AddScoped(_ => _recipes.Object);
             services.AddScoped<WebSpark.Portal.Filters.CookieApiAntiforgeryFilter>();
+            services.RemoveAll<PromptSpark.Domain.Service.IGPTDefinitionService>();
+            services.AddScoped(_ => _definitions.Object);
             services.RemoveAll<IJShowService>();
             services.AddScoped(_ => _trivia.Object);
 
@@ -149,18 +152,116 @@ public class AdminWriteAccessTests
     [DataRow("/api/webcms/websites/1")]
     [DataRow("/api/webcms/websites/1/menu-hierarchy")]
     [DataRow("/api/webcms/menus")]
+    [DataRow("/api/webcms/menus/1")]
+    [DataRow("/api/webcms/dashboard/stats")]
+    [DataRow("/api/webcms/search?query=test")]
+    [DataRow("/api/promptspark/variant")]
     [DataRow("/api/recipespark/recipes")]
     [DataRow("/api/recipespark/categories")]
-    public async Task LegacyManagementApiRead_Anonymous_IsProtected(string path)
+    public async Task PublicRead_Anonymous_IsAllowedFromAnyOrigin(string path)
     {
         _websites.Setup(s => s.Get()).Returns([]);
         _menus.Setup(s => s.GetAllMenuItems()).Returns([]);
+        _menus.Setup(s => s.GetMenuEditAsync(1)).ReturnsAsync(new MakeBoldSpark.Core.Models.EditModels.MenuEditModel { Id = 1 });
+        _definitions.Setup(s => s.GetDefinitionsAsync()).ReturnsAsync([]);
         _recipes.Setup(s => s.Get()).Returns([]);
         _recipes.Setup(s => s.GetRecipeCategoryList()).Returns([]);
 
-        using var response = await SendAsync("GET", path, role: null);
+        using var response = await SendAsync("GET", path, role: null, origin: "https://any-site.example");
 
-        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        response.Headers.GetValues("Access-Control-Allow-Origin").Should().Equal("*");
+        response.Headers.Contains("Access-Control-Allow-Credentials").Should().BeFalse();
+    }
+
+    /// <summary>The recipe site sends a bearer value that is not a JWT; it must be treated as anonymous.</summary>
+    [TestMethod]
+    public async Task PublicRead_InvalidBearerToken_IsTreatedAsAnonymous()
+    {
+        _recipes.Setup(s => s.Get()).Returns([Recipe(1, approved: true), Recipe(2, approved: false)]);
+        using var factory = new WebSpark.Portal.Tests.PortalWebApplicationFactory().WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<IRecipeService>();
+            services.AddScoped(_ => _recipes.Object);
+        }));
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false });
+        client.DefaultRequestHeaders.Authorization = new("Bearer", "NOT-A-JWT");
+
+        using var read = await client.GetAsync("/api/recipespark/recipes");
+        using var write = await client.DeleteAsync("/api/recipespark/recipes/1");
+
+        read.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await RecipeIds(read)).Should().Equal(1);
+        write.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        _recipes.Verify(s => s.Delete(It.IsAny<int>()), Times.Never);
+    }
+
+    [TestMethod]
+    [DataRow(null, new[] { 1, 3 })]
+    [DataRow("Member", new[] { 1, 3 })]
+    [DataRow(AdminAccess.Role, new[] { 1, 2, 3 })]
+    public async Task RecipeList_ShowsUnapprovedRecipesToAdminsOnly(string? role, int[] expected)
+    {
+        _recipes.Setup(s => s.Get()).Returns([Recipe(1, approved: true), Recipe(2, approved: false), Recipe(3, approved: true)]);
+
+        using var response = await SendAsync("GET", "/api/recipespark/recipes?pageSize=100", role);
+
+        (await RecipeIds(response)).Should().Equal(expected);
+        using var body = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        body.RootElement.GetProperty("pagination").GetProperty("totalCount").GetInt32().Should().Be(expected.Length);
+    }
+
+    [TestMethod]
+    [DataRow(null, 1, HttpStatusCode.OK)]
+    [DataRow(null, 2, HttpStatusCode.NotFound)]
+    [DataRow("Member", 2, HttpStatusCode.NotFound)]
+    [DataRow(AdminAccess.Role, 2, HttpStatusCode.OK)]
+    [DataRow(null, 99, HttpStatusCode.NotFound)]
+    [DataRow(AdminAccess.Role, 99, HttpStatusCode.NotFound)]
+    public async Task SingleRecipe_UnapprovedIsNotFoundUnlessAdmin(string? role, int id, HttpStatusCode expected)
+    {
+        _recipes.Setup(s => s.Get(It.IsAny<int>())).Returns(new RecipeModel());
+        _recipes.Setup(s => s.Get(1)).Returns(Recipe(1, approved: true));
+        _recipes.Setup(s => s.Get(2)).Returns(Recipe(2, approved: false));
+
+        using var response = await SendAsync("GET", $"/api/recipespark/recipes/{id}", role);
+
+        response.StatusCode.Should().Be(expected);
+        if (expected == HttpStatusCode.NotFound) (await response.Content.ReadAsStringAsync()).Should().NotContain("Recipe name");
+    }
+
+    [TestMethod]
+    [DataRow(null, 1)]
+    [DataRow(AdminAccess.Role, 2)]
+    public async Task Category_ListsUnapprovedRecipesForAdminsOnly(string? role, int expected)
+    {
+        _recipes.Setup(s => s.GetRecipeCategoryById(1)).Returns(new RecipeCategoryModel
+            { Id = 1, Name = "Dinner", Recipes = [Recipe(1, approved: true), Recipe(2, approved: false)] });
+
+        using var response = await SendAsync("GET", "/api/recipespark/categories/1", role);
+
+        using var body = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        body.RootElement.GetProperty("data").GetProperty("recipes").GetArrayLength().Should().Be(expected);
+    }
+
+    [TestMethod]
+    [DataRow("/chatHub", "https://tailwind.makeboldspark.com", HttpStatusCode.OK, true)]
+    [DataRow("/chatHub", "https://any-site.example", HttpStatusCode.OK, false)]
+    [DataRow("/promptSparkHub", "https://tailwind.makeboldspark.com", HttpStatusCode.Redirect, false)]
+    public async Task HubNegotiation_Anonymous_OnlyChatIsOpenAndOnlyDemoSitesMayReadIt(string hub, string origin, HttpStatusCode expected, bool allowed)
+    {
+        using var response = await SendAsync("POST", hub + "/negotiate?negotiateVersion=1", role: null, origin);
+
+        response.StatusCode.Should().Be(expected);
+        response.Headers.Contains("Access-Control-Allow-Origin").Should().Be(allowed);
+    }
+
+    private static RecipeModel Recipe(int id, bool approved) => new() { Id = id, Name = $"Recipe name {id}", IsApproved = approved };
+
+    private static async Task<List<int>> RecipeIds(HttpResponseMessage response)
+    {
+        using var body = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        return [.. body.RootElement.GetProperty("data").EnumerateArray().Select(recipe => recipe.GetProperty("id").GetInt32())];
     }
 
     [TestMethod]
@@ -294,12 +395,13 @@ public class AdminWriteAccessTests
         admins.Select(a => a.Email).Should().Equal("owner@example.com");
     }
 
-    private async Task<HttpResponseMessage> SendAsync(string method, string path, string? role)
+    private async Task<HttpResponseMessage> SendAsync(string method, string path, string? role, string? origin = null)
     {
         var client = _factory.CreateClient(new() { AllowAutoRedirect = false, BaseAddress = new Uri("https://localhost") });
         using var request = new HttpRequestMessage(new HttpMethod(method), path);
         if (method is "POST" or "PUT") request.Content = JsonContent.Create(new { });
         if (role is not null) request.Headers.Add(HeaderAuthHandler.Header, role);
+        if (origin is not null) request.Headers.Add("Origin", origin);
         return await client.SendAsync(request);
     }
 

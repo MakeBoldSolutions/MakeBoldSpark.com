@@ -6,9 +6,12 @@ namespace PromptSpark.Domain.Models.OpenAI;
 public sealed record DefinitionModelCheck(bool IsValid, string Profile, string? EffectiveModel,
     string? ReasoningEffort, int? CompletionBudget, string? ProfileModel, string? Error)
 {
+    public static string ProfileFor(DefinitionDto definition) =>
+        definition.DefinitionId == ModelProfiles.RecipeDefinitionId ? ModelProfiles.RecipeGeneration : ModelProfiles.For(definition);
+
     public static DefinitionModelCheck Evaluate(DefinitionDto definition, IModelProfileResolver resolver)
     {
-        var profile = definition.DefinitionId == 8 ? ModelProfiles.RecipeGeneration : ModelProfiles.PromptSparkChat;
+        var profile = ProfileFor(definition);
         string? profileModel = null;
         try { profileModel = resolver.Resolve(profile).RequestedModel; }
         catch (ArgumentException) { /* A definition override can still provide valid settings. */ }

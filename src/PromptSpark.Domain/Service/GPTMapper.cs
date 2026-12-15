@@ -50,6 +50,7 @@ public static class GPTMapper
             Temperature = definition.Temperature,
             Model = definition.Model,
             ReasoningEffort = definition.ReasoningEffort,
+            Workload = definition.Workload,
             Prompt = definition.Prompt,
             PromptHash = definition.Prompt.GetHashCode().ToString(),
             Created = definition.Created,

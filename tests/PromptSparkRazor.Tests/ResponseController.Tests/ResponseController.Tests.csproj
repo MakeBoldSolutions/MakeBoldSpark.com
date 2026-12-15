@@ -21,6 +21,7 @@
     <Compile Include="../../../src/PromptSpark.Domain/Data/GPTDefinitionResponse.cs" Link="Production/GPTDefinitionResponse.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Data/GPTUserPrompt.cs" Link="Production/GPTUserPrompt.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionDto.cs" Link="Production/DefinitionDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/AiWorkload.cs" Link="Production/AiWorkload.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionResponseDto.cs" Link="Production/DefinitionResponseDto.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionTypeDto.cs" Link="Production/DefinitionTypeDto.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Models/UserPromptDto.cs" Link="Production/UserPromptDto.cs" />

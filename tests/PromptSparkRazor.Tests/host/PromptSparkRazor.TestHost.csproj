@@ -12,6 +12,7 @@
     <Compile Include="../../../src/MakeBoldSpark.Portal/ModuleNavigation.cs" Link="LinkedModels/ModuleNavigation.cs" />
     <!-- Use the authentic DTO source files available in this partial export. -->
     <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionDto.cs" Link="LinkedModels/DefinitionDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/AiWorkload.cs" Link="LinkedModels/AiWorkload.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Models/OpenAI/DefinitionModelCheck.cs" Link="LinkedModels/DefinitionModelCheck.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Models/OpenAI/OpenAIModelOptions.cs" Link="LinkedModels/OpenAIModelOptions.cs" />
     <Compile Include="../../../src/PromptSpark.Domain/Models/OpenAI/ResolvedModelSettings.cs" Link="LinkedModels/ResolvedModelSettings.cs" />

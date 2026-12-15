@@ -63,6 +63,22 @@ public class ModelProfileResolverTests
     }
 
     [TestMethod]
+    [DataRow(null, ModelProfiles.PromptSparkChat, "gpt-6-luna")]
+    [DataRow(AiWorkload.Conversation, ModelProfiles.Conversation, "gpt-6.1-terra")]
+    [DataRow(AiWorkload.Interactive, ModelProfiles.Interactive, "gpt-6-luna")]
+    [DataRow(AiWorkload.Task, ModelProfiles.Task, "gpt-6-luna")]
+    public void ShippedSettings_ChooseTheModelFromTheWorkload(AiWorkload? workload, string profile, string model)
+    {
+        var resolver = new ModelProfileResolver(new ConfigurationBuilder()
+            .AddJsonFile(Path.Combine(AppContext.BaseDirectory, "backend-settings.json")).Build());
+        var definition = new DefinitionDto { Workload = workload };
+        ModelProfiles.For(definition).Should().Be(profile);
+        resolver.Resolve(ModelProfiles.For(definition), definition).RequestedModel.Should().Be(model);
+        definition.Model = "gpt-6-luna";
+        resolver.Resolve(ModelProfiles.For(definition), definition).RequestedModel.Should().Be("gpt-6-luna", "an explicit pin still wins");
+    }
+
+    [TestMethod]
     public void DefinitionReasoning_OverridesProfileAndIsValidated()
     {
         var resolver = Resolver(("OpenAI:Profiles:PromptSparkChat:ReasoningEffort", "none"));

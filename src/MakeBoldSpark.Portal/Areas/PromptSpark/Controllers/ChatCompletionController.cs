@@ -172,7 +172,7 @@ public class ChatCompletionController(
 
         definitionDto = await definitionService.GetDefinitionDtoAsync(definitionDto.DefinitionId);
         ResolvedModelSettings settings;
-        try { settings = modelResolver.Resolve(ModelProfiles.PromptSparkChat, definitionDto); }
+        try { settings = modelResolver.Resolve(ModelProfiles.For(definitionDto), definitionDto); }
         catch (ArgumentException) { return StatusCode(503, "Model configuration is invalid."); }
         using var deadline = ResolvedModelSettings.CreateDeadline(HttpContext.RequestAborted);
         var operationToken = deadline.Token;
@@ -195,7 +195,6 @@ public class ChatCompletionController(
 
         var chatHistory = new ChatHistory();
         chatHistory.AddSystemMessage(definitionDto.Prompt);
-        chatHistory.AddSystemMessage("You are in a conversation, keep your answers brief, always ask follow-up questions.");
 
         // Parse the conversationHistory JSON string into a list of messages
         List<string> messages;
@@ -220,16 +219,15 @@ public class ChatCompletionController(
             }
             else
             {
-                chatHistory.AddSystemMessage(messages[i]); // Odd index - System
+                chatHistory.AddAssistantMessage(messages[i]); // Odd index - Assistant
                 await EnqueueLog(conversationId, "System", messages[i], definitionDto.Name);
             }
         }
         try
         {
-            // Add all current connections to the conversation group to ensure they receive messages
-            // Since we don't have access to individual connection IDs from the controller,
-            // we'll send to all clients instead of using groups for now
-            
+            // The hub is open to anonymous visitors, so a reply goes only to connections from this session.
+            var recipients = hubContext.Clients.Group(ChatHub.SessionGroupName(session.Id));
+
             var buffer = new StringBuilder();
             var rawMarkdownBuffer = new StringBuilder();
             var messageId = Guid.NewGuid().ToString();
@@ -260,9 +258,7 @@ public class ChatCompletionController(
                         fullHtmlContent.Append(contentToSend);                        // Convert full content to HTML each time to ensure complete message is shown
                         var htmlContent = Markdown.ToHtml(fullHtmlContent.ToString());
 
-                        // Send to all clients since we can't reliably manage groups from the controller
-                        // In a production environment, consider using a different approach for group management
-                        await hubContext.Clients.All.SendAsync("ReceiveMessage", "System", htmlContent, conversationId, messageId, !isFirstChunk, cancellationToken: operationToken);
+                        await recipients.SendAsync("ReceiveMessage", "System", htmlContent, conversationId, messageId, !isFirstChunk, cancellationToken: operationToken);
 
 
 
@@ -285,8 +281,7 @@ public class ChatCompletionController(
                 fullHtmlContent.Append(remainingContent);                // Convert full content to HTML
                 var htmlContent = Markdown.ToHtml(fullHtmlContent.ToString());
 
-                // Send final chunk to all clients
-                await hubContext.Clients.All.SendAsync("ReceiveMessage", "System", htmlContent, conversationId, messageId, !isFirstChunk, cancellationToken: operationToken);
+                await recipients.SendAsync("ReceiveMessage", "System", htmlContent, conversationId, messageId, !isFirstChunk, cancellationToken: operationToken);
 
 
             }
@@ -306,6 +301,7 @@ public class ChatCompletionController(
             }
         }
         catch (OperationCanceledException) { throw; }
+        catch (ProviderBudgetExceededException limit) { return StatusCode(429, limit.Message); }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error occurred while processing the chat completion request.");

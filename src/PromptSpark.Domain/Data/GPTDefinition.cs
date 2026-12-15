@@ -22,5 +22,6 @@ public class GPTDefinition
     public string Model { get; set; } = string.Empty;
     public string Temperature { get; set; } = string.Empty;
     public string? ReasoningEffort { get; set; }
+    public AiWorkload? Workload { get; set; }
     public List<GPTDefinitionResponse> GPTResponses { get; set; } = [];
 }

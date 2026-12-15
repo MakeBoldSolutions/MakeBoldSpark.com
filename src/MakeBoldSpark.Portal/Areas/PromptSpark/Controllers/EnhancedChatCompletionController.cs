@@ -159,7 +159,7 @@ public class EnhancedChatCompletionController(
 
         definitionDto = await definitionService.GetDefinitionDtoAsync(definitionDto.DefinitionId);
         ResolvedModelSettings settings;
-        try { settings = modelResolver.Resolve(ModelProfiles.PromptSparkChat, definitionDto); }
+        try { settings = modelResolver.Resolve(ModelProfiles.For(definitionDto), definitionDto); }
         catch (ArgumentException error)
         {
             logger.LogWarning("Invalid model settings for definition {DefinitionId}: {Setting}", definitionDto.DefinitionId, error.ParamName);
@@ -186,6 +186,10 @@ public class EnhancedChatCompletionController(
             return Ok(new { success = true, conversationId });
         }
         catch (OperationCanceledException) { throw; }
+        catch (ProviderBudgetExceededException limit)
+        {
+            return StatusCode(429, new { error = limit.Message, code = "DAILY_LIMIT_REACHED" });
+        }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error processing chat completion request for conversation {ConversationId}", conversationId);
@@ -315,7 +319,6 @@ public class EnhancedChatCompletionController(
     {
         var chatHistory = new ChatHistory();
         chatHistory.AddSystemMessage(definitionDto.Prompt);
-        chatHistory.AddSystemMessage("You are in a conversation, keep your answers brief, always ask follow-up questions.");
 
         // Trim conversation history if too long
         var trimmedHistory = TrimConversationHistory(conversationHistory);
@@ -328,7 +331,7 @@ public class EnhancedChatCompletionController(
             }
             else
             {
-                chatHistory.AddSystemMessage(trimmedHistory[i]);
+                chatHistory.AddAssistantMessage(trimmedHistory[i]);
             }
         }
 

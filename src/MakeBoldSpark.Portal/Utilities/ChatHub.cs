@@ -53,6 +53,14 @@ public class ChatHub : Hub
 
     private static readonly ConcurrentDictionary<string, List<ChatEntry>> ChatHistoryCache = new();
 
+    private static readonly object AnonymousHistory = new();
+
+    /// <summary>
+    /// Demo-site visitors are anonymous, so the connection owns their conversations. Two visitors who send
+    /// the same conversation ID stay separate.
+    /// </summary>
+    private string Owner => Context.UserIdentifier ?? $"anonymous:{Context.ConnectionId}";
+
     public async Task SendMessage(string user, string message, string? conversationId = null, string variantName = "helpful")
     {
         _logger.LogInformation("SignalR SendMessage {ConversationId} variant {VariantName}", conversationId, variantName);
@@ -77,7 +85,7 @@ public class ChatHub : Hub
 
         _logger.LogInformation("Processing message for conversation: {ConversationId}", conversationId);
 
-        var ownedId = PromptSpark.Domain.PromptSparkChat.ConversationOwnership.Scope(Context.UserIdentifier, conversationId);
+        var ownedId = PromptSpark.Domain.PromptSparkChat.ConversationOwnership.Scope(Owner, conversationId);
         // Add connection to the conversation group
         await Groups.AddToGroupAsync(Context.ConnectionId, ownedId);
 
@@ -85,7 +93,7 @@ public class ChatHub : Hub
         {
             var definitions = await _gptDefinitionService.GetDefinitionsAsync();
             var definition = definitions.FirstOrDefault(x => x.Name == variantName) ?? new DefinitionDto { Prompt = "You are a general GPT for conversation" };
-            var settings = _modelResolver.Resolve(ModelProfiles.PromptSparkChat, definition);
+            var settings = _modelResolver.Resolve(ModelProfiles.For(definition), definition);
             using var deadline = ResolvedModelSettings.CreateDeadline(Context.ConnectionAborted);
             var operationToken = deadline.Token;
 
@@ -94,6 +102,7 @@ public class ChatHub : Hub
             {
                 chatHistoryList = new List<ChatEntry>();
                 ChatHistoryCache[ownedId] = chatHistoryList;
+                if (Context.UserIdentifier is null) Context.Items[ownedId] = AnonymousHistory;
                 _logger.LogInformation("Created new chat history for conversation: {ConversationId}", conversationId);
             }
 
@@ -107,7 +116,6 @@ public class ChatHub : Hub
 
             var chatHistory = new ChatHistory();
             chatHistory.AddSystemMessage(systemPrompt);
-            chatHistory.AddSystemMessage("You are a friendly and conversational assistant. Provide clear, engaging answers that invite further questions. Keep responses concise but leave room for curiosity, offering details that might naturally lead to follow-up questions. Use simple language, and if appropriate, suggest related topics to keep the conversation flowing.");
             
             // Add existing conversation history
             lock (chatHistoryList)
@@ -115,7 +123,7 @@ public class ChatHub : Hub
                 foreach (var chatEntry in chatHistoryList.TakeLast(12))
                 {
                     chatHistory.AddUserMessage(chatEntry.UserMessage);
-                    chatHistory.AddSystemMessage(chatEntry.BotResponse);
+                    chatHistory.AddAssistantMessage(chatEntry.BotResponse);
                 }
             }
             
@@ -150,6 +158,12 @@ public class ChatHub : Hub
             _logger.LogInformation("Successfully processed message for conversation: {ConversationId}", conversationId);
         }
         catch (OperationCanceledException) { throw; }
+        catch (ProviderBudgetExceededException limit)
+        {
+            _logger.LogWarning("Chat refused by the execution budget for conversation: {ConversationId}", conversationId);
+            await Clients.Group(ownedId).SendAsync("ReceiveMessage", "System",
+                $"<p class='text-danger'>{limit.Message}</p>", conversationId, $"error-{Guid.NewGuid()}", false);
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error processing message for conversation: {ConversationId}", conversationId);
@@ -299,6 +313,10 @@ public class ChatHub : Hub
             connectionId,
             exception?.Message ?? "No exception");
 
+        // Nothing can reach an anonymous conversation once its connection has gone.
+        foreach (var item in Context.Items.Where(item => ReferenceEquals(item.Value, AnonymousHistory)))
+            ChatHistoryCache.TryRemove((string)item.Key, out _);
+
         await base.OnDisconnectedAsync(exception);
     }
 
@@ -340,7 +358,7 @@ public async Task TestMethod() {{
 
 This message demonstrates proper **markdown rendering** with line breaks, formatting, and various elements that should be displayed correctly in the chat interface.";
 
-        await Clients.All.SendAsync("ReceiveMessage", 
+        await Clients.Caller.SendAsync("ReceiveMessage", 
             "TestBot", 
             markdownTestContent, 
             Context.ConnectionId, 

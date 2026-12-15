@@ -142,7 +142,7 @@ public class OpenAIChatCompletionService(
             ReasoningEffort = snapshot.EffectiveReasoningEffort, Prompt = snapshot.SystemPrompt ?? "",
             OutputType = snapshot.OutputType
         };
-        var settings = modelResolver.Resolve(ModelProfiles.PromptSparkChat, dto);
+        var settings = modelResolver.Resolve(ModelProfiles.For(dto), dto);
         using var deadline = ResolvedModelSettings.CreateDeadline(caller);
         var ct = deadline.Token;
         var prompt = snapshot.ResponseId > 0
@@ -171,7 +171,7 @@ public class OpenAIChatCompletionService(
         request.Content = new StringContent(JsonSerializer.Serialize(payload, options), Encoding.UTF8, "application/json");
         var watch = System.Diagnostics.Stopwatch.StartNew();
         // Provider-specific single attempt. Unrelated callers retain the shared Polly decorator.
-        using var httpResponse = await httpClientFactory.CreateClient("HttpClientService").SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+        using var httpResponse = await httpClientFactory.CreateClient(ModelProfiles.HttpClientName(settings.Profile)).SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
         httpResponse.EnsureSuccessStatusCode();
         var completion = JsonSerializer.Deserialize<OpenAiApiResponse>(await httpResponse.Content.ReadAsStringAsync(ct), options)
             ?? throw new InvalidOperationException("Provider returned no completion.");

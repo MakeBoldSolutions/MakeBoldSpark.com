@@ -47,6 +47,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers.Api
         /// <param name="template">Filter by template type</param>
         /// <param name="isRecipeSite">Filter by recipe site flag</param>
         /// <returns>Paginated list of websites</returns>
+        [PublicRead]
         [HttpGet("websites")]
         [ProducesResponseType(typeof(ApiResponse<PaginatedResult<WebsiteModel>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -124,6 +125,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers.Api
         /// </summary>
         /// <param name="id">Website ID</param>
         /// <returns>Website details</returns>
+        [PublicRead]
         [HttpGet("websites/{id:int}")]
         [ProducesResponseType(typeof(ApiResponse<WebsiteModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
@@ -426,6 +428,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers.Api
         /// <param name="parentId">Filter by parent menu ID</param>
         /// <param name="displayInNavigation">Filter by navigation visibility</param>
         /// <returns>Paginated list of menu items</returns>
+        [PublicRead]
         [HttpGet("menus")]
         [ProducesResponseType(typeof(ApiResponse<PaginatedResult<MenuModel>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
@@ -509,6 +512,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers.Api
         /// </summary>
         /// <param name="id">Menu item ID</param>
         /// <returns>Menu item details</returns>
+        [PublicRead]
         [HttpGet("menus/{id:int}")]
         [ProducesResponseType(typeof(ApiResponse<MenuEditModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
@@ -829,6 +833,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers.Api
         /// Get dashboard summary statistics
         /// </summary>
         /// <returns>Dashboard statistics</returns>
+        [PublicRead]
         [HttpGet("dashboard/stats")]
         [ProducesResponseType(typeof(ApiResponse<DashboardStats>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status500InternalServerError)]
@@ -875,6 +880,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers.Api
         /// </summary>
         /// <param name="websiteId">Website ID</param>
         /// <returns>Hierarchical menu structure</returns>
+        [PublicRead]
         [HttpGet("websites/{websiteId:int}/menu-hierarchy")]
         [ProducesResponseType(typeof(ApiResponse<List<MenuHierarchyItem>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
@@ -1002,6 +1008,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers.Api
         /// <param name="page">Page number</param>
         /// <param name="pageSize">Items per page</param>
         /// <returns>Search results</returns>
+        [PublicRead]
         [HttpGet("search")]
         [ProducesResponseType(typeof(ApiResponse<SearchResults>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]

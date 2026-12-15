@@ -10,6 +10,7 @@ public class VariantController(IGPTDefinitionService definitionService) : BasePr
     /// Returns a list of all variants
     /// </summary>
     /// <returns></returns>
+    [PublicRead]
     [HttpGet]
     [Route("")]
     [ProducesResponseType(StatusCodes.Status200OK)]
