@@ -1,0 +1,702 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * PromptSpark Workflow Styles                                * *
+// * * Modern workflow management interface styling               * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Workflow Grid Layout                                       * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: var(--ps-space-6);
+    margin-top: var(--ps-space-4);
+}
+
+.ps-workflow-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--ps-radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--ps-shadow-base);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--ps-gradient-primary);
+        opacity: 0;
+        transition: var(--ps-transition-base);
+        z-index: -1;
+        border-radius: var(--ps-radius-2xl);
+    }
+
+    &:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: var(--ps-shadow-2xl);
+
+        &::before {
+            opacity: 0.05;
+        }
+    }
+}
+
+.ps-workflow-card-header {
+    padding: var(--ps-space-6);
+    background: var(--ps-gradient-primary);
+    color: white;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ps-space-4);
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M20 20.5V18H18v2.5h-2.5V22H18v2.5h2V22h2.5v-1.5H20z'/%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+    }
+}
+
+.ps-workflow-icon {
+    width: var(--ps-space-12);
+    height: var(--ps-space-12);
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--ps-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--ps-text-xl);
+    flex-shrink: 0;
+    position: relative;
+    z-index: var(--ps-z-10);
+}
+
+.ps-workflow-info {
+    flex: 1;
+    position: relative;
+    z-index: var(--ps-z-10);
+}
+
+.ps-workflow-title {
+    margin: 0;
+    font-size: var(--ps-text-lg);
+    font-weight: var(--ps-font-bold);
+    text-transform: capitalize;
+}
+
+.ps-workflow-subtitle {
+    margin: 0;
+    font-size: var(--ps-text-sm);
+    opacity: 0.8;
+}
+
+.ps-workflow-status {
+    position: relative;
+    z-index: var(--ps-z-10);
+}
+
+.ps-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ps-space-1);
+    padding: var(--ps-space-1) var(--ps-space-3);
+    border-radius: var(--ps-radius-full);
+    font-size: var(--ps-text-xs);
+    font-weight: var(--ps-font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    &.ps-status-active {
+        background: rgba(34, 197, 94, 0.2);
+        color: #2f6b4f;
+        border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    &.ps-status-inactive {
+        background: rgba(156, 163, 175, 0.2);
+        color: #716e69;
+        border: 1px solid rgba(156, 163, 175, 0.3);
+    }
+
+    i {
+        font-size: var(--ps-text-xs);
+    }
+}
+
+.ps-workflow-card-body {
+    padding: var(--ps-space-6);
+}
+
+.ps-workflow-stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ps-space-3);
+    margin-bottom: var(--ps-space-5);
+}
+
+.ps-stat-item {
+    display: flex;
+    align-items: center;
+    gap: var(--ps-space-3);
+    font-size: var(--ps-text-sm);
+    color: var(--ps-gray-600);
+
+    i {
+        font-size: var(--ps-text-base);
+    }
+}
+
+.ps-workflow-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ps-space-2);
+    align-items: center;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Action Buttons                                              * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ps-space-3);
+    align-items: center;
+}
+
+.ps-btn-action {
+    width: var(--ps-space-8);
+    height: var(--ps-space-8);
+    border-radius: var(--ps-radius-base);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--ps-text-sm);
+    transition: var(--ps-transition-base);
+    text-decoration: none;
+
+    &:hover {
+        transform: translateY(-2px);
+        text-decoration: none;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Node Management Styles                                      * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--ps-space-5);
+}
+
+.ps-node-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--ps-radius-xl);
+    border: 1px solid var(--ps-gray-200);
+    overflow: hidden;
+    transition: var(--ps-transition-base);
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--ps-shadow-lg);
+        border-color: var(--ps-primary);
+    }
+}
+
+.ps-node-header {
+    padding: var(--ps-space-4);
+    background: var(--ps-gradient-soft);
+    border-bottom: 1px solid var(--ps-gray-200);
+    display: flex;
+    align-items: center;
+    gap: var(--ps-space-3);
+}
+
+.ps-node-id {
+    flex-shrink: 0;
+}
+
+.ps-node-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ps-space-8);
+    height: var(--ps-space-8);
+    background: var(--ps-gradient-primary);
+    color: white;
+    border-radius: var(--ps-radius-full);
+    font-weight: var(--ps-font-bold);
+    font-size: var(--ps-text-sm);
+}
+
+.ps-node-title {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h6 {
+        margin: 0;
+        font-weight: var(--ps-font-semibold);
+        color: var(--ps-gray-800);
+    }
+}
+
+.ps-node-actions {
+    display: flex;
+    gap: var(--ps-space-2);
+    opacity: 0;
+    transition: var(--ps-transition-base);
+
+    .ps-node-card:hover & {
+        opacity: 1;
+    }
+}
+
+.ps-node-content {
+    padding: var(--ps-space-4);
+}
+
+.ps-node-question {
+    margin-bottom: var(--ps-space-4);
+
+    strong {
+        display: block;
+        margin-bottom: var(--ps-space-2);
+        color: var(--ps-gray-700);
+        font-size: var(--ps-text-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    p {
+        margin: 0;
+        line-height: var(--ps-leading-relaxed);
+        color: var(--ps-gray-800);
+    }
+}
+
+.ps-node-answers {
+    strong {
+        display: block;
+        margin-bottom: var(--ps-space-2);
+        color: var(--ps-gray-700);
+        font-size: var(--ps-text-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+}
+
+.ps-answer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ps-space-2);
+}
+
+.ps-answer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--ps-space-2) var(--ps-space-3);
+    background: var(--ps-gray-50);
+    border-radius: var(--ps-radius-sm);
+    font-size: var(--ps-text-sm);
+
+    &.ps-answer-more {
+        justify-content: center;
+        font-style: italic;
+    }
+}
+
+.ps-answer-text {
+    flex: 1;
+    color: var(--ps-gray-700);
+}
+
+.ps-next-node {
+    font-size: var(--ps-text-xs);
+    color: var(--ps-primary);
+    font-weight: var(--ps-font-semibold);
+    background: rgba(var(--ps-primary-rgb), 0.1);
+    padding: var(--ps-space-1) var(--ps-space-2);
+    border-radius: var(--ps-radius-sm);
+}
+
+.ps-node-empty {
+    text-align: center;
+    padding: var(--ps-space-3);
+    background: var(--ps-gray-50);
+    border-radius: var(--ps-radius-sm);
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Node Editor Form Styles                                     * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-node-editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ps-space-6);
+}
+
+.ps-form-group {
+    margin-bottom: var(--ps-space-4);
+}
+
+.ps-form-label {
+    display: block;
+    margin-bottom: var(--ps-space-2);
+    font-weight: var(--ps-font-semibold);
+    color: var(--ps-gray-700);
+    font-size: var(--ps-text-sm);
+
+    i {
+        color: var(--ps-primary);
+    }
+}
+
+.ps-form-control {
+    border: 2px solid transparent;
+    border-radius: var(--ps-radius-lg);
+    padding: var(--ps-space-3) var(--ps-space-4);
+    background: var(--ps-gray-50);
+    transition: var(--ps-transition-base);
+    font-size: var(--ps-text-base);
+
+    &:focus {
+        border-color: var(--ps-primary);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(var(--ps-primary-rgb), 0.1);
+        outline: none;
+    }
+
+    &::placeholder {
+        color: var(--ps-gray-400);
+    }
+}
+
+.ps-form-help {
+    margin-top: var(--ps-space-2);
+    font-size: var(--ps-text-sm);
+    color: var(--ps-gray-500);
+}
+
+.ps-answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ps-space-5);
+}
+
+.ps-answer-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--ps-gray-200);
+    border-radius: var(--ps-radius-xl);
+    overflow: hidden;
+    transition: var(--ps-transition-base);
+
+    &:hover {
+        border-color: var(--ps-primary);
+        box-shadow: var(--ps-shadow-base);
+    }
+}
+
+.ps-answer-header {
+    padding: var(--ps-space-4);
+    background: var(--ps-gradient-soft);
+    border-bottom: 1px solid var(--ps-gray-200);
+    display: flex;
+    align-items: center;
+    gap: var(--ps-space-3);
+}
+
+.ps-answer-number {
+    flex-shrink: 0;
+}
+
+.ps-answer-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ps-space-8);
+    height: var(--ps-space-8);
+    background: var(--ps-gradient-primary);
+    color: white;
+    border-radius: var(--ps-radius-full);
+    font-weight: var(--ps-font-bold);
+    font-size: var(--ps-text-sm);
+}
+
+.ps-answer-title {
+    flex: 1;
+
+    h6 {
+        margin: 0;
+        font-weight: var(--ps-font-semibold);
+        color: var(--ps-gray-800);
+    }
+}
+
+.ps-answer-actions {
+    display: flex;
+    gap: var(--ps-space-2);
+}
+
+.ps-answer-content {
+    padding: var(--ps-space-4);
+}
+
+.ps-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ps-space-4);
+    align-items: center;
+    padding: var(--ps-space-6);
+    background: var(--ps-gradient-soft);
+    border-radius: var(--ps-radius-xl);
+    margin-top: var(--ps-space-6);
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Configuration Section Styles                               * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-config-section {
+    padding: var(--ps-space-4);
+    background: var(--ps-gray-50);
+    border-radius: var(--ps-radius-lg);
+    margin-bottom: var(--ps-space-4);
+
+    h6 {
+        margin-bottom: var(--ps-space-3);
+        color: var(--ps-gray-800);
+        font-weight: var(--ps-font-semibold);
+
+        i {
+            color: var(--ps-primary);
+        }
+    }
+
+    .row {
+        margin-bottom: var(--ps-space-1);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    dt {
+        font-weight: var(--ps-font-medium);
+        color: var(--ps-gray-600);
+        font-size: var(--ps-text-sm);
+    }
+
+    dd {
+        color: var(--ps-gray-800);
+        font-size: var(--ps-text-sm);
+
+        code {
+            background: var(--ps-gray-200);
+            padding: var(--ps-space-1) var(--ps-space-2);
+            border-radius: var(--ps-radius-sm);
+            font-size: var(--ps-text-xs);
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Responsive Design                                           * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+@media (max-width: 1024px) {
+    .ps-workflow-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: var(--ps-space-5);
+    }
+
+    .ps-nodes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: var(--ps-space-4);
+    }
+}
+
+@media (max-width: 768px) {
+    .ps-workflow-grid {
+        grid-template-columns: 1fr;
+        gap: var(--ps-space-4);
+    }
+
+    .ps-nodes-grid {
+        grid-template-columns: 1fr;
+        gap: var(--ps-space-4);
+    }
+
+    .ps-workflow-card-header {
+        padding: var(--ps-space-5);
+    }
+
+    .ps-workflow-card-body {
+        padding: var(--ps-space-5);
+    }
+
+    .ps-workflow-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        .btn {
+            justify-content: center;
+        }
+    }
+
+    .ps-action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+
+        .btn {
+            justify-content: center;
+        }
+    }
+
+    .ps-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        .btn {
+            justify-content: center;
+        }
+    }
+
+    .ps-node-header {
+        padding: var(--ps-space-3);
+    }
+
+    .ps-node-content {
+        padding: var(--ps-space-3);
+    }
+
+    .ps-answer-header {
+        padding: var(--ps-space-3);
+    }
+
+    .ps-answer-content {
+        padding: var(--ps-space-3);
+    }
+}
+
+@media (max-width: 480px) {
+    .ps-workflow-stats {
+        gap: var(--ps-space-2);
+    }
+
+    .ps-stat-item {
+        font-size: var(--ps-text-xs);
+    }
+
+    .ps-config-section {
+        padding: var(--ps-space-3);
+    }
+
+    .ps-form-actions {
+        padding: var(--ps-space-4);
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Animation Enhancements                                      * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+@keyframes ps-workflow-card-hover {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        transform: translateY(-8px) scale(1.02);
+    }
+}
+
+// Stagger animation for workflow cards
+.ps-workflow-card {
+    opacity: 0;
+    animation: ps-fade-in 0.6s ease-out forwards;
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+    &:nth-child(4) { animation-delay: 0.4s; }
+    &:nth-child(5) { animation-delay: 0.5s; }
+    &:nth-child(6) { animation-delay: 0.6s; }
+}
+
+// Stagger animation for node cards
+.ps-node-card {
+    opacity: 0;
+    animation: ps-fade-in 0.6s ease-out forwards;
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+    &:nth-child(4) { animation-delay: 0.4s; }
+    &:nth-child(5) { animation-delay: 0.5s; }
+    &:nth-child(6) { animation-delay: 0.6s; }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Accessibility and Performance                               * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// Reduce motion for users who prefer it
+@media (prefers-reduced-motion: reduce) {
+    .ps-workflow-card,
+    .ps-node-card,
+    .ps-answer-card {
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+            transform: none;
+        }
+    }
+
+    .ps-workflow-card,
+    .ps-node-card {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+// Focus styles for keyboard navigation
+.ps-workflow-card:focus-within,
+.ps-node-card:focus-within,
+.ps-answer-card:focus-within {
+    outline: 2px solid var(--ps-primary);
+    outline-offset: 2px;
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+    .ps-workflow-card,
+    .ps-node-card,
+    .ps-answer-card {
+        border: 2px solid var(--ps-gray-400);
+    }
+
+    .ps-status-badge {
+        border: 2px solid currentColor;
+    }
+}

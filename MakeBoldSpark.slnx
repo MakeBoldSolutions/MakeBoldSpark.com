@@ -9,4 +9,13 @@
   <Folder Name="/tests/">
     <Project Path="tests/MakeBoldSpark.Api.Tests/MakeBoldSpark.Api.Tests.csproj" />
   </Folder>
+  <Project Path="src/PromptSpark.Domain/PromptSpark.Domain.csproj" />
+  <Project Path="src/TriviaSpark.Domain/TriviaSpark.Domain.csproj" />
+  <Project Path="src/TriviaSpark.JShow/TriviaSpark.JShow.csproj" />
+  <Project Path="src/WebSpark.UserIdentity/WebSpark.UserIdentity.csproj" />
+  <Project Path="src/WebSpark.RecipeCookbook/WebSpark.RecipeCookbook.csproj" />
+  <Project Path="src/MakeBoldSpark.Portal/MakeBoldSpark.Portal.csproj" />
+  <Project Path="tools/PromptSpark.Recipe.Console/PromptSpark.Recipe.Console.csproj" />
+  <Project Path="tools/PromptSpark.SchemaTest/PromptSpark.SchemaTest.csproj" />
+  <Project Path="tests/MakeBoldSpark.Portal.Tests/WebSpark.Portal.Tests.csproj" />
 </Solution>

@@ -54,3 +54,32 @@ jobs:
       - name: Verify npm audit threshold
         working-directory: src/MakeBoldSpark.Web
         run: npm audit --audit-level=high
+
+  webspark-harnesses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Restore standalone harnesses
+        run: |
+          dotnet restore tests/PromptSparkRazor.Tests/host/PromptSparkRazor.TestHost.csproj
+          dotnet restore tests/PromptSparkRazor.Tests/ResponseController.Tests/ResponseController.Tests.csproj
+          dotnet restore tests/WorkflowExplorer.Tests/host/WorkflowExplorer.TestHost.csproj
+      - name: Verify controller and SQLite behavior
+        run: dotnet run --no-restore --project tests/PromptSparkRazor.Tests/ResponseController.Tests/ResponseController.Tests.csproj
+      - name: Build management assets
+        working-directory: src/MakeBoldSpark.Portal
+        run: npm ci && npm run build
+      - name: Render management Razor templates
+        run: node tests/PromptSparkRazor.Tests/smoke.mjs
+      - name: Install workflow browser harness
+        working-directory: tests/WorkflowExplorer.Tests
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Verify workflow JavaScript and browser behavior
+        working-directory: tests/WorkflowExplorer.Tests
+        run: npm test

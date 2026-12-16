@@ -1,0 +1,29 @@
+{
+  "menuItems": [
+    {
+      "role": "anonymous",
+      "text": "JShow",
+      "url": "/TriviaSpark/JShowMain"
+    },
+    {
+      "role": "admin",
+      "text": "All Questions",
+      "url": "/TriviaSpark/JShowQuestion"
+    },
+    {
+      "role": "admin",
+      "text": "JShow Admin",
+      "url": "/TriviaSpark/JShowAdmin"
+    },
+    {
+      "role": "admin",
+      "text": "Validate Json",
+      "url": "/TriviaSpark/JShowJson"
+    },
+    {
+      "role": "anonymous",
+      "text": "Trivia Match",
+      "url": "/TriviaSpark/TriviaMatch"
+    }
+  ]
+}

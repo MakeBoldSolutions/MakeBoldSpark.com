@@ -1,0 +1,625 @@
+@model DefinitionDto
+@{
+    var encodedName = System.Text.Encodings.Web.HtmlEncoder.Default.Encode(Model.Name);
+    var encodedDescription = System.Text.Encodings.Web.HtmlEncoder.Default.Encode(Model.Description);
+    ViewData["Title"] = $"Enhanced Chat with AI - {encodedName}";
+    ViewData["Description"] = $"Experience an enhanced interactive chat interface with {encodedName} powered by AI. Advanced features and modern design for professional conversations.";
+    ViewData["Keywords"] = $"PromptSpark, Enhanced AI Chat, SignalR, Interactive Chat, Chat Completions, .Net 9, Bootstrap 5, AI Communication, {encodedName}";
+    
+    // Determine the appropriate icon for the AI variant (matching Explorer)
+    var aiIcon = Model.OutputType switch 
+    {
+        OutputType.Markdown => "bi bi-markdown",
+        OutputType.JSON => "bi bi-code-slash",
+        OutputType.HTML => "bi bi-filetype-html",
+        OutputType.Text => "bi bi-file-earmark-text",
+        _ => "bi bi-gear"
+    };
+    
+    var outputTypeClass = $"ps-output-type-{Model.OutputType.ToString().ToLower()}";
+}
+
+@section Styles {
+    <link href="/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="promptspark-explorer ps-workspace ps-preview">
+    <!-- Header Section (exactly matching Explorer) -->
+    <div class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width ps-workspace-title">
+            <div class="row">
+                <div class="col-12">
+                    <span class="ps-workspace-kicker">PromptSpark</span>
+                    <h1 class="display-4 mb-3 ">
+                        <i class="@aiIcon me-3"></i>Enhanced @Model.Name Chat
+                    </h1>
+                    <p class="lead ">
+                        @encodedDescription - Enhanced Experience with Advanced Features
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ps-page-width ps-workspace-body">
+        <!-- Error/Success Messages -->
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show " role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show " role="alert">
+                <i class="bi bi-check-circle me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Enhanced Chat Interface -->
+        <div class="ps-search-container ">
+            <div class="row">
+                <div class="col-12">
+                    <!-- Enhanced Chat Interface -->
+                    <div class="ps-chat-interface">
+                        <!-- Enhanced Header with AI info and controls -->
+                        <div class="ps-connection-status mb-4">
+                            <div class="ps-filter-pill active" id="connectionStatus">
+                                <i class="bi bi-circle-fill me-2"></i>Connected
+                            </div>
+                            <span class="ps-output-type-badge @outputTypeClass">
+                                <i class="@aiIcon"></i>
+                                @Model.OutputType Format
+                            </span>
+                            <span class="ps-output-type-badge ps-output-type-other">
+                                <i class="bi bi-thermometer-half"></i>
+                                Temp: @Model.Temperature
+                            </span>
+                            <span class="ps-output-type-badge ps-output-type-other">
+                                <i class="bi bi-cpu"></i>
+                                @Model.Model
+                            </span>
+                            
+                            <!-- Enhanced Controls -->
+                            <div class="ps-filter-pills ms-auto">
+                                <button class="ps-filter-pill" id="settingsBtn" title="Chat settings">
+                                    <i class="bi bi-gear me-1"></i>Settings
+                                </button>
+                                <button class="ps-filter-pill" id="exportChatBtn" title="Export conversation">
+                                    <i class="bi bi-download me-1"></i>Export
+                                </button>
+                                <button class="ps-filter-pill" id="clearChatBtn" title="Clear conversation">
+                                    <i class="bi bi-trash me-1"></i>Clear
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Enhanced Chat Messages Container -->
+                        <div class="ps-chat-messages-area" id="messagesContainer">
+                            <!-- Enhanced Welcome message -->
+                            <div class="ps-welcome-message">
+                                <div class="ps-spark-card-header">
+                                    <h3 class="ps-spark-card-title">
+                                        <i class="@aiIcon"></i>
+                                        Welcome to Enhanced @Model.Name Chat
+                                    </h3>
+                                </div>
+                                <div class="ps-spark-card-body">
+                                    <p class="ps-spark-card-description">@Model.Description</p>
+                                    <p class="ps-spark-card-description">
+                                        <strong>Enhanced Features:</strong> Advanced conversation tools, export capabilities, customizable settings, and professional-grade interface.
+                                    </p>
+                                    <div class="ps-quick-starters">
+                                        <button class="ps-filter-pill" data-message="Tell me about yourself">
+                                            <i class="bi bi-person me-1"></i>About you
+                                        </button>
+                                        <button class="ps-filter-pill" data-message="What are your enhanced capabilities?">
+                                            <i class="bi bi-gear-wide-connected me-1"></i>Enhanced features
+                                        </button>
+                                        <button class="ps-filter-pill" data-message="Help me with a complex task">
+                                            <i class="bi bi-list-task me-1"></i>Complex task
+                                        </button>
+                                        <button class="ps-filter-pill" data-message="Show me what advanced features you have">
+                                            <i class="bi bi-rocket-takeoff me-1"></i>Advanced examples
+                                        </button>
+                                        <button class="ps-filter-pill" data-message="How can you help with professional work?">
+                                            <i class="bi bi-briefcase me-1"></i>Professional use
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Typing Indicator -->
+                        <div class="ps-typing-indicator ps-filter-pill" id="typingIndicator" style="display: none;">
+                            <div class="ps-typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span>@Model.Name is thinking deeply...</span>
+                        </div>
+                        
+                        <!-- Enhanced Chat Input -->
+                        <div class="ps-chat-input-section">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-chat"></i>
+                                </span>
+                                <textarea id="messageInput" 
+                                         class="form-control ps-search-input" 
+                                         placeholder="Type your enhanced message here..."
+                                         rows="1"
+                                         maxlength="4000"
+                                         aria-label="Enhanced chat message input"></textarea>
+                                <button class="btn ps-btn-spark ps-btn-spark-outline" id="voiceInputBtn" title="Voice input (Coming Soon)" disabled>
+                                    <i class="bi bi-mic"></i>
+                                </button>
+                                <button class="btn ps-btn-spark ps-btn-spark-outline" id="attachmentBtn" title="Attach file (Coming Soon)" disabled>
+                                    <i class="bi bi-paperclip"></i>
+                                </button>
+                                <button class="btn ps-btn-spark ps-btn-spark-primary" id="sendButton" title="Send message (Enter)" type="button">
+                                    <i class="bi bi-send me-2"></i>Send
+                                </button>
+                            </div>
+                            <div class="ps-input-hints">
+                                <div>
+                                    <small>Press <kbd>Enter</kbd> to send, <kbd>Shift+Enter</kbd> for new line, <kbd>Ctrl+/</kbd> for commands</small>
+                                </div>
+                                <div>
+                                    <span class="ps-char-count">0/4000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Statistics Overview -->
+        <div class="ps-stats-overview  animate__delay-2s">
+            <div class="ps-stats-grid">
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number" id="messageCount">0</div>
+                    <div class="ps-stat-label">Messages Sent</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number" id="wordCount">0</div>
+                    <div class="ps-stat-label">Words Processed</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number">@Model.Model</div>
+                    <div class="ps-stat-label">AI Model</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number" id="responseTime">0ms</div>
+                    <div class="ps-stat-label">Avg Response</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number" id="sessionTime">00:00</div>
+                    <div class="ps-stat-label">Session Time</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number">@Model.Temperature</div>
+                    <div class="ps-stat-label">Temperature</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Features Grid -->
+        <div class="ps-spark-grid  animate__delay-3s">
+            <!-- Professional Features Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-briefcase"></i>
+                        Professional Features
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Enhanced chat designed for professional use with advanced conversation management and export capabilities.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-download text-primary"></i>
+                            <span>Export conversations</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-gear-wide-connected text-info"></i>
+                            <span>Customizable settings</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge ps-output-type-other">
+                            <i class="bi bi-briefcase"></i>
+                            Professional
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced AI Capabilities Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-cpu"></i>
+                        Advanced AI Capabilities
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Experience enhanced AI reasoning with longer context windows and professional response quality.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-arrows-fullscreen text-success"></i>
+                            <span>Extended context (4000 chars)</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span>Professional quality</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge @outputTypeClass">
+                            <i class="@aiIcon"></i>
+                            @Model.OutputType
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collaboration Tools Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-people"></i>
+                        Collaboration Tools
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Built for team collaboration with conversation sharing, export features, and session management.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-share text-primary"></i>
+                            <span>Share conversations</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-clock text-info"></i>
+                            <span>Session tracking</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge ps-output-type-text">
+                            <i class="bi bi-people"></i>
+                            Collaboration
+                        </span>
+                        <div class="ps-spark-actions">
+                            <button class="btn ps-btn-spark ps-btn-spark-outline btn-sm" onclick="shareConversation()">
+                                <i class="bi bi-share me-1"></i>Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Section (matching Explorer pattern) -->
+        <div class="ps-search-container  animate__delay-4s mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="mb-3">
+                        <i class="bi bi-compass me-2"></i>
+                        Navigation & Advanced Controls
+                    </h3>
+                    <div class="ps-filter-pills">
+                        <a href="@Url.Action("Index", "Explorer")" class="ps-filter-pill">
+                            <i class="bi bi-house me-1"></i>Back to Explorer
+                        </a>
+                        <a href="@Url.Action("Index", "EnhancedChatCompletion", new { area = "PromptSpark" })" class="ps-filter-pill">
+                            <i class="bi bi-arrow-left-right me-1"></i>Switch AI Variant
+                        </a>
+                        <a href="@Url.Action("Index")" class="ps-filter-pill">
+                            <i class="bi bi-arrow-left me-1"></i>Standard Chat
+                        </a>
+                        <button class="ps-filter-pill" onclick="toggleDarkMode()">
+                            <i class="bi bi-moon me-1"></i>Dark Mode
+                        </button>
+                        <button class="ps-filter-pill" onclick="toggleFullscreen()">
+                            <i class="bi bi-arrows-fullscreen me-1"></i>Fullscreen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Settings Modal -->
+<div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-gear-wide-connected me-2"></i>Enhanced Chat Settings
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="mb-3"><i class="bi bi-palette me-2"></i>Appearance</h6>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="darkMode">
+                            <label class="form-check-label" for="darkMode">Dark mode</label>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fontSize" class="form-label">Font size</label>
+                            <input type="range" class="form-range" id="fontSize" min="12" max="20" value="14">
+                            <div class="d-flex justify-content-between">
+                                <small>Small</small>
+                                <small>Large</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="mb-3"><i class="bi bi-bell me-2"></i>Notifications</h6>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="soundEffects" checked>
+                            <label class="form-check-label" for="soundEffects">Sound effects</label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="typingIndicatorSetting" checked>
+                            <label class="form-check-label" for="typingIndicatorSetting">Show typing indicator</label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="timestamps" checked>
+                            <label class="form-check-label" for="timestamps">Show timestamps</label>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="mb-3"><i class="bi bi-robot me-2"></i>AI Behavior</h6>
+                        <div class="mb-3">
+                            <label for="responseLength" class="form-label">Preferred response length</label>
+                            <select class="form-select" id="responseLength">
+                                <option value="short">Short and concise</option>
+                                <option value="medium" selected>Balanced</option>
+                                <option value="long">Detailed explanations</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="conversationStyle" class="form-label">Conversation style</label>
+                            <select class="form-select" id="conversationStyle">
+                                <option value="professional" selected>Professional</option>
+                                <option value="casual">Casual</option>
+                                <option value="technical">Technical</option>
+                                <option value="creative">Creative</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveSettings">
+                    <i class="bi bi-floppy me-2"></i>Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Enhanced Chat Interface extends the base ModernChatInterface
+        class EnhancedChatInterface extends ModernChatInterface {
+            constructor() {
+                super();
+                this.sessionStartTime = Date.now();
+                this.wordCounter = 0;
+                this.setupEnhancedFeatures();
+                this.updateCharLimit(4000);
+            }
+
+            setupEnhancedFeatures() {
+                // Enhanced settings modal
+                document.getElementById('settingsBtn').addEventListener('click', () => {
+                    new bootstrap.Modal(document.getElementById('settingsModal')).show();
+                });
+
+                // Save settings
+                document.getElementById('saveSettings').addEventListener('click', () => {
+                    this.saveUserSettings();
+                });
+
+                // Session timer
+                this.startSessionTimer();
+                
+                // Word count tracking
+                this.messageInput.addEventListener('input', () => {
+                    this.updateWordCount();
+                });
+
+                // Enhanced clear chat
+                document.getElementById('clearChatBtn').addEventListener('click', () => {
+                    this.clearChatEnhanced();
+                });
+            }
+
+            updateCharLimit(limit) {
+                this.messageInput.setAttribute('maxlength', limit);
+                this.charCount.textContent = `0/${limit}`;
+            }
+
+            startSessionTimer() {
+                setInterval(() => {
+                    const elapsed = Date.now() - this.sessionStartTime;
+                    const minutes = Math.floor(elapsed / 60000);
+                    const seconds = Math.floor((elapsed % 60000) / 1000);
+                    document.getElementById('sessionTime').textContent = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }, 1000);
+            }
+
+            updateWordCount() {
+                const text = this.messageInput.value;
+                const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+                // Update the word count display if needed
+            }
+
+            addMessageToChat(user, message, isUser, isError = false, isStreaming = false) {
+                super.addMessageToChat(user, message, isUser, isError, isStreaming);
+                
+                // Update word count for AI messages
+                if (!isUser && !isError) {
+                    const words = message.trim() ? message.trim().split(/\s+/).length : 0;
+                    this.wordCounter += words;
+                    document.getElementById('wordCount').textContent = this.wordCounter;
+                }
+            }
+
+            clearChatEnhanced() {
+                if (confirm('Are you sure you want to clear the enhanced chat history? This will also reset all statistics.')) {
+                    super.clearChat();
+                    
+                    // Reset enhanced counters
+                    this.wordCounter = 0;
+                    this.sessionStartTime = Date.now();
+                    document.getElementById('wordCount').textContent = '0';
+                    document.getElementById('sessionTime').textContent = '00:00';
+                }
+            }
+
+            saveUserSettings() {
+                const settings = {
+                    darkMode: document.getElementById('darkMode').checked,
+                    fontSize: document.getElementById('fontSize').value,
+                    soundEffects: document.getElementById('soundEffects').checked,
+                    typingIndicator: document.getElementById('typingIndicatorSetting').checked,
+                    timestamps: document.getElementById('timestamps').checked,
+                    responseLength: document.getElementById('responseLength').value,
+                    conversationStyle: document.getElementById('conversationStyle').value
+                };
+
+                localStorage.setItem('enhancedChatSettings', JSON.stringify(settings));
+                this.applySettings(settings);
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('settingsModal'));
+                modal.hide();
+
+                // Show success message
+                this.showToast('Settings saved successfully!', 'success');
+            }
+
+            applySettings(settings) {
+                // Apply dark mode
+                if (settings.darkMode) {
+                    document.body.classList.add('dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                }
+
+                // Apply font size
+                document.documentElement.style.setProperty('--chat-font-size', settings.fontSize + 'px');
+                
+                // Apply other settings as needed
+            }
+
+            loadUserSettings() {
+                const saved = localStorage.getItem('enhancedChatSettings');
+                if (saved) {
+                    const settings = JSON.parse(saved);
+                    this.applySettings(settings);
+                    
+                    // Update UI elements
+                    document.getElementById('darkMode').checked = settings.darkMode || false;
+                    document.getElementById('fontSize').value = settings.fontSize || 14;
+                    document.getElementById('soundEffects').checked = settings.soundEffects ?? true;
+                    document.getElementById('typingIndicatorSetting').checked = settings.typingIndicator ?? true;
+                    document.getElementById('timestamps').checked = settings.timestamps ?? true;
+                    document.getElementById('responseLength').value = settings.responseLength || 'medium';
+                    document.getElementById('conversationStyle').value = settings.conversationStyle || 'professional';
+                }
+            }
+
+            showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast show align-items-center text-white bg-${type} border-0`;
+                toast.innerHTML = `
+                    <div class="d-flex">
+                        <div class="toast-body">${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                `;
+                
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 3000);
+            }
+        }
+
+        // Enhanced global functions
+        function shareConversation() {
+            const messages = chatInterface.getConversationHistory();
+            const shareData = {
+                title: 'PromptSpark Enhanced Chat Conversation',
+                text: `Conversation with @Model.Name: ${messages.length} messages exchanged`,
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData);
+            } else {
+                // Fallback: copy to clipboard
+                const url = window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    chatInterface.showToast('Conversation link copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            document.getElementById('darkMode').checked = isDark;
+            localStorage.setItem('enhancedChatSettings', 
+                JSON.stringify({...JSON.parse(localStorage.getItem('enhancedChatSettings') || '{}'), darkMode: isDark}));
+        }
+
+        function toggleFullscreen() {
+            const chatContainer = document.querySelector('.ps-chat-messages-area');
+            if (!document.fullscreenElement) {
+                chatContainer.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Initialize enhanced chat interface
+        let chatInterface;
+        document.addEventListener('DOMContentLoaded', () => {
+            chatInterface = new EnhancedChatInterface();
+            chatInterface.loadUserSettings();
+            
+            // Initialize tooltips
+            const tooltips = document.querySelectorAll('[title]');
+            tooltips.forEach(element => {
+                new bootstrap.Tooltip(element);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,40 @@
+@model UserPromptDto
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <span class="ps-workspace-kicker">Prompt</span>
+            <h1 class="ps-workspace-title">@Model.UserPrompt.Truncate(40)</h1>
+            <p>@Model.DefinitionType</p>
+        </div>
+        <div class="ps-workspace-actions">
+            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model?.UserPromptId">Edit</a>
+            <a class="btn btn-danger" asp-action="Refresh" asp-route-id="@Model?.UserPromptId">Refresh</a>
+            <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel">
+            <partial name="_UserPromptDetail" model="Model" />
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl, { html: true })
+            });
+            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+                return new bootstrap.Popover(popoverTriggerEl);
+            });
+        });
+    </script>
+}

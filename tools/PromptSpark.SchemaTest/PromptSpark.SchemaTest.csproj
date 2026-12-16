@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="5.1.0" />
+    <PackageReference Include="Microsoft.Build" Version="18.13.1" />
+    <PackageReference Include="Microsoft.Build.Tasks.Core" Version="18.13.1" />
+    <PackageReference Include="Newtonsoft.Json.Schema" Version="4.0.2" />
+    <PackageReference Include="NuGet.Packaging" Version="8.0.1" />
+    <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
+    <PackageReference Include="OpenTelemetry.Api" Version="1.22.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <PackageReference Include="WebSpark.HttpClientUtility" Version="5.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PromptSpark.Domain\PromptSpark.Domain.csproj" />
+    <ProjectReference Include="..\..\src\TriviaSpark.JShow\TriviaSpark.JShow.csproj" />
+  </ItemGroup>
+
+</Project>

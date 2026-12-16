@@ -1,0 +1,118 @@
+@model IEnumerable<DefinitionResponseDto>
+@{
+    ViewData["Title"] = "Responses Overview";
+
+    // Extract unique GPTName values for the dropdown
+    var gptNames = Model.Select(m => m.GPTName).Distinct().OrderBy(name => name).ToList();
+}
+
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <span class="ps-workspace-kicker">Responses</span>
+            <h1 class="ps-workspace-title">Responses Overview</h1>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel">
+        <!-- Filter Form -->
+            <form class="row g-3 mb-4" id="filterForm">
+                <div class="col-md-4">
+                    <label for="filterGPTName" class="form-label"><i class="bi bi-search"></i> Filter by GPT Name</label>
+                    <select class="form-select" id="filterGPTName">
+                        <option value="">All GPT Names</option>
+                        @foreach (var name in gptNames)
+                        {
+                            <option value="@name">@name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2 align-self-end">
+                    <button type="button" class="btn btn-primary" id="filterButton"><i class="bi bi-funnel"></i> Apply Filter</button>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+            <table id="displayTable" class="table table-hover table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">
+                            <i class="bi bi-card-list"></i> @Html.DisplayNameFor(model => model.TimeMS)
+                        </th>
+                        <th scope="col">
+                            <i class="bi bi-cpu"></i> @Html.DisplayNameFor(model => model.GPTName)
+                        </th>
+                        <th scope="col">
+                            <i class="bi bi-chat-dots"></i> @Html.DisplayNameFor(model => model.UserPrompt)
+                        </th>
+                        <th scope="col">
+                            <i class="bi bi-clock-history"></i> Updated
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.ResponseId" class="link-primary text-decoration-none">
+                                    <i class="bi bi-info-circle"></i> @item.TimeMS ms
+                                </a>
+                            </td>
+                            <td class="gpt-name">
+                                <a asp-area="PromptSpark" asp-controller="Definitions" asp-action="Details" asp-route-id="@item.DefinitionId" class="link-primary text-decoration-none">
+                                    <i class="bi bi-info-circle"></i> @item.GPTName
+                                </a>
+                            </td>
+                            <td>
+                                <a asp-area="PromptSpark" asp-controller="UserPrompts" asp-action="Details" asp-route-id="@item.UserPromptId" class="link-primary text-decoration-none">
+                                    <!-- Limit UserPrompt to first 60 characters -->
+                                    @if (item.UserPrompt != null && item.UserPrompt.Length > 60)
+                                    {
+                                        @item.UserPrompt.Substring(0, 60)
+                                        @Html.Raw("...")
+                                    }
+                                    else
+                                    {
+                                        @item.UserPrompt
+                                    }
+                                </a>
+
+                            </td>
+                            <td>
+                                <span class="text-muted">@Html.DisplayFor(modelItem => item.Updated)</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            var table = $('#displayTable').DataTable({
+                paging: false,
+                scrollY: '40vh',
+                scrollCollapse: true,
+                stateSave: false,
+                colReorder: true
+            });
+
+            // Filter function for dropdown
+            $('#filterButton').click(function() {
+                var filterValue = $('#filterGPTName').val();
+                table.column(0).search(filterValue).draw(); // Filter by GPTName (first column)
+            });
+
+            // Optional: Trigger filter on dropdown change
+            $('#filterGPTName').change(function() {
+                var filterValue = $(this).val();
+                table.column(0).search(filterValue).draw(); // Filter by GPTName (first column)
+            });
+        });
+    </script>
+}

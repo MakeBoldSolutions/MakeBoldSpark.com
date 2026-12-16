@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Refresh Unavailable";
+    var requestedId = Context.Request.RouteValues["id"]?.ToString();
+}
+
+<div class="ps-workspace">
+    <header class="ps-workspace-header">
+        <div>
+            <span class="ps-workspace-kicker">Spark Variant</span>
+            <h1 class="ps-workspace-title">Refresh Unavailable</h1>
+        </div>
+        <div class="ps-workspace-actions">
+            <a class="btn btn-secondary" asp-action="Index">Back to List</a>
+        </div>
+    </header>
+    <div class="ps-workspace-body">
+        <section class="ps-workspace-panel" role="alert">
+            <h2 class="h4 mb-3">The variant responses could not be refreshed.</h2>
+            <p>Something went wrong while refreshing the responses for this Spark Variant. Nothing was changed on this page; return to the variant and try again later.</p>
+            <div class="d-flex flex-wrap gap-2">
+                @if (int.TryParse(requestedId, out var definitionId) && definitionId > 0)
+                {
+                    <a class="btn btn-primary" asp-action="Details" asp-route-id="@definitionId">Back to Variant</a>
+                }
+                <a class="btn btn-secondary" asp-action="Index">All Spark Variants</a>
+            </div>
+        </section>
+    </div>
+</div>

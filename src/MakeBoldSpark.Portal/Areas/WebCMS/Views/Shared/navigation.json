@@ -1,0 +1,12 @@
+{
+  "menuItems": [
+    {
+      "text": "Menu",
+      "url": "/WebCMS/Menu/Index"
+    },
+    {
+      "text": "Website",
+      "url": "/WebCMS/Website/Index"
+    }
+  ]
+}

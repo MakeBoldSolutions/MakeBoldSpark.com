@@ -2,6 +2,11 @@ using MakeBoldSpark.Api.Infrastructure.Data.Seed;
 using Microsoft.EntityFrameworkCore;
 using MakeBoldSpark.Core.Data;
 using MakeBoldSpark.Recipe.Data;
+using PromptSpark.Domain.Data;
+using TriviaSpark.Domain.Entities;
+using TriviaSpark.JShow.Data;
+using WebSpark.Portal.Areas.RecipeSpark.Data;
+using WebSpark.UserIdentity.Data;
 
 namespace MakeBoldSpark.Api.Infrastructure.Data;
 
@@ -109,6 +114,12 @@ public static class DatabaseSetup
             {
                 logger.LogError(ex, "MakeBoldSpark database initialization failed — startup continues in degraded mode");
             }
+
+            await InitializeImportedStoreAsync<WebSparkUserContext>(app, "identity", logger, cancellationToken);
+            await InitializeImportedStoreAsync<GPTDbContext>(app, "prompts", logger, cancellationToken);
+            await InitializeImportedStoreAsync<TriviaSparkDbContext>(app, "trivia", logger, cancellationToken);
+            await InitializeImportedStoreAsync<JShowDbContext>(app, "jshow", logger, cancellationToken);
+            await InitializeImportedStoreAsync<RecipeChatContext>(app, "recipe-chat", logger, cancellationToken);
         }
 
         if (config.GetValue<bool>("Database:SeedOnStartup") && makeBoldSparkDbReady)
@@ -125,6 +136,27 @@ public static class DatabaseSetup
             {
                 logger.LogError(ex, "Seed data load failed — startup continues in degraded mode");
             }
+        }
+    }
+
+    private static async Task InitializeImportedStoreAsync<T>(WebApplication app, string name, ILogger logger, CancellationToken cancellationToken)
+        where T : DbContext
+    {
+        try
+        {
+            using var scope = app.Services.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<T>();
+            var connectionString = context.Database.GetConnectionString() ?? "";
+            if (!IsInMemory(connectionString)
+                && Path.GetDirectoryName(ExtractDataSource(connectionString)) is { Length: > 0 } directory)
+                Directory.CreateDirectory(directory);
+
+            var store = await WebSparkDataPreparation.PrepareStoreAsync(name, context, cancellationToken);
+            logger.LogInformation("{Store} database ready ({State}, {Tables} tables)", name, store.Existing ? "existing" : "created", store.Tables);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "{Store} database initialization failed — startup continues in degraded mode", name);
         }
     }
 
@@ -180,7 +212,7 @@ public static class DatabaseSetup
         logger.LogInformation("Database: {Count} pending migration(s) pre-marked as applied (tables already existed)", pending.Count);
     }
 
-    private static async Task RepairRecipeConcurrencySchemaAsync(RecipeDbContext db, ILogger logger, CancellationToken cancellationToken)
+    internal static async Task RepairRecipeConcurrencySchemaAsync(RecipeDbContext db, ILogger logger, CancellationToken cancellationToken)
     {
         var conn = db.Database.GetDbConnection();
         var shouldClose = conn.State == System.Data.ConnectionState.Closed;

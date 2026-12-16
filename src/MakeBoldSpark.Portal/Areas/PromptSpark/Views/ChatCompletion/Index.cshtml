@@ -1,0 +1,707 @@
+@model DefinitionDto
+@{
+    var encodedName = System.Text.Encodings.Web.HtmlEncoder.Default.Encode(Model.Name);
+    var encodedDescription = System.Text.Encodings.Web.HtmlEncoder.Default.Encode(Model.Description);
+    ViewData["Title"] = $"Interactive Chat with AI - {encodedName}";
+    ViewData["Description"] = $"Experience an interactive chat interface with {encodedName} powered by AI. Discover how PromptSpark enhances communication with advanced SignalR integration and seamless user interactions.";
+    ViewData["Keywords"] = $"PromptSpark, AI Chat, SignalR, Interactive Chat, Chat Completions, .Net 9, Bootstrap 5, AI Communication, {encodedName}";
+    
+    // Determine the appropriate icon for the AI variant (matching Explorer)
+    var aiIcon = Model.OutputType switch 
+    {
+        OutputType.Markdown => "bi bi-markdown",
+        OutputType.JSON => "bi bi-code-slash",
+        OutputType.HTML => "bi bi-filetype-html",
+        OutputType.Text => "bi bi-file-earmark-text",
+        _ => "bi bi-gear"
+    };
+    
+    var outputTypeClass = $"ps-output-type-{Model.OutputType.ToString().ToLower()}";
+}
+
+@section Styles {
+    <link href="/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="promptspark-explorer ps-workspace ps-preview">
+    <!-- Header Section (exactly matching Explorer) -->
+    <div class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width ps-workspace-title">
+            <div class="row">
+                <div class="col-12">
+                    <span class="ps-workspace-kicker">PromptSpark</span>
+                    <h1 class="display-4 mb-3 ">
+                        <i class="@aiIcon me-3"></i>@Model.Name Chat
+                    </h1>
+                    <p class="lead ">
+                        @encodedDescription
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ps-page-width ps-workspace-body">
+        <!-- Error/Success Messages -->
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show " role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show " role="alert">
+                <i class="bi bi-check-circle me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Chat Interface Card (using Explorer's search container styling) -->
+        <div class="ps-search-container ">
+            <div class="row">
+                <div class="col-12">
+                    <!-- Chat Interface -->
+                    <div class="ps-chat-interface">
+                        <!-- Connection Status and AI Info -->
+                        <div class="ps-connection-status mb-4">
+                            <div class="ps-filter-pill active" id="connectionStatus">
+                                <i class="bi bi-circle-fill me-2"></i>Connected
+                            </div>
+                            <span class="ps-output-type-badge @outputTypeClass">
+                                <i class="@aiIcon"></i>
+                                @Model.OutputType Format
+                            </span>
+                            <span class="ps-output-type-badge ps-output-type-other">
+                                <i class="bi bi-thermometer-half"></i>
+                                Temp: @Model.Temperature
+                            </span>
+                            <span class="ps-output-type-badge ps-output-type-other">
+                                <i class="bi bi-cpu"></i>
+                                @Model.Model
+                            </span>
+                        </div>
+
+                        <!-- Chat Messages Container -->
+                        <div class="ps-chat-messages-area" id="messagesContainer">
+                            <!-- Welcome message (using Explorer card style) -->
+                            <div class="ps-welcome-message">
+                                <div class="ps-spark-card-header">
+                                    <h3 class="ps-spark-card-title">
+                                        <i class="@aiIcon"></i>
+                                        Hello! I'm @Model.Name
+                                    </h3>
+                                </div>
+                                <div class="ps-spark-card-body">
+                                    <p class="ps-spark-card-description">@Model.Description</p>
+                                    <div class="ps-quick-starters">
+                                        <button class="ps-filter-pill" data-message="Tell me about yourself">
+                                            <i class="bi bi-person me-1"></i>About you
+                                        </button>
+                                        <button class="ps-filter-pill" data-message="What can you help me with?">
+                                            <i class="bi bi-question-circle me-1"></i>How can you help?
+                                        </button>
+                                        <button class="ps-filter-pill" data-message="What are your capabilities?">
+                                            <i class="bi bi-gear-wide-connected me-1"></i>Your capabilities
+                                        </button>
+                                        <button class="ps-filter-pill" data-message="Show me what you can do">
+                                            <i class="bi bi-rocket-takeoff me-1"></i>Show me examples
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Typing Indicator -->
+                        <div class="ps-typing-indicator ps-filter-pill" id="typingIndicator" style="display: none;">
+                            <div class="ps-typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span>@Model.Name is thinking...</span>
+                        </div>
+                        
+                        <!-- Chat Input (matching Explorer's search input) -->
+                        <div class="ps-chat-input-section">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-chat"></i>
+                                </span>
+                                <textarea id="messageInput" 
+                                         class="form-control ps-search-input" 
+                                         placeholder="Type your message here..."
+                                         rows="1"
+                                         maxlength="2000"
+                                         aria-label="Chat message input"></textarea>
+                                <button class="btn ps-btn-spark ps-btn-spark-primary" id="sendButton" title="Send message (Enter)" type="button">
+                                    <i class="bi bi-send me-2"></i>Send
+                                </button>
+                            </div>
+                            <div class="ps-input-hints">
+                                <div>
+                                    <small>Press <kbd>Enter</kbd> to send, <kbd>Shift+Enter</kbd> for new line</small>
+                                </div>
+                                <div>
+                                    <span class="ps-char-count">0/2000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Overview (matching Explorer) -->
+        <div class="ps-stats-overview  animate__delay-2s">
+            <div class="ps-stats-grid">
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number" id="messageCount">0</div>
+                    <div class="ps-stat-label">Messages Sent</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number">@Model.Model</div>
+                    <div class="ps-stat-label">AI Model</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number">@Model.Temperature</div>
+                    <div class="ps-stat-label">Temperature</div>
+                </div>
+                <div class="ps-stat-item">
+                    <div class="ps-stat-number" id="responseTime">0ms</div>
+                    <div class="ps-stat-label">Avg Response</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid (matching Explorer's spark grid) -->
+        <div class="ps-spark-grid  animate__delay-3s">
+            <!-- Real-Time Responses Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-lightning-charge"></i>
+                        Real-Time Responses
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Experience instant AI responses with advanced SignalR technology for seamless communication.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-clock text-primary"></i>
+                            <span>Low latency</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-wifi text-success"></i>
+                            <span>WebSocket powered</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge ps-output-type-other">
+                            <i class="bi bi-lightning-charge"></i>
+                            Real-Time
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intelligent Conversations Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-cpu"></i>
+                        Intelligent Conversations
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Engage with AI that understands context and provides meaningful, relevant responses.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-chat-dots text-primary"></i>
+                            <span>Context aware</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-lightbulb text-warning"></i>
+                            <span>Smart responses</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge @outputTypeClass">
+                            <i class="@aiIcon"></i>
+                            @Model.OutputType
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance & Analytics Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-graph-up"></i>
+                        Performance Analytics
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Monitor conversation metrics, response times, and AI performance with comprehensive analytics.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-stopwatch text-success"></i>
+                            <span>Response timing</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-bar-chart text-info"></i>
+                            <span>Usage analytics</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge ps-output-type-text">
+                            <i class="bi bi-graph-up"></i>
+                            Analytics
+                        </span>
+                        <div class="ps-spark-actions">
+                            <button class="btn ps-btn-spark ps-btn-spark-outline btn-sm" onclick="exportChat()">
+                                <i class="bi bi-download me-1"></i>Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Section (matching Explorer pattern) -->
+        <div class="ps-search-container  animate__delay-4s mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="mb-3">
+                        <i class="bi bi-compass me-2"></i>
+                        Navigation & Controls
+                    </h3>
+                    <div class="ps-filter-pills">
+                        <a href="@Url.Action("Index", "Explorer")" class="ps-filter-pill">
+                            <i class="bi bi-house me-1"></i>Back to Explorer
+                        </a>
+                        <a href="@Url.Action("Index", "ChatCompletion", new { area = "PromptSpark" })" class="ps-filter-pill">
+                            <i class="bi bi-arrow-left-right me-1"></i>Switch AI Variant
+                        </a>
+                        <button class="ps-filter-pill" onclick="clearChat()">
+                            <i class="bi bi-trash me-1"></i>Clear Chat
+                        </button>
+                        <button class="ps-filter-pill" onclick="exportChat()">
+                            <i class="bi bi-download me-1"></i>Export Chat
+                        </button>
+                        <button class="ps-filter-pill" onclick="toggleFullscreen()">
+                            <i class="bi bi-arrows-fullscreen me-1"></i>Fullscreen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        class ModernChatInterface {
+            constructor() {
+                this.connection = null;
+                this.messageInput = document.getElementById('messageInput');
+                this.messagesContainer = document.getElementById('messagesContainer');
+                this.sendButton = document.getElementById('sendButton');
+                this.typingIndicator = document.getElementById('typingIndicator');
+                this.connectionStatus = document.getElementById('connectionStatus');
+                this.charCount = document.querySelector('.ps-char-count');
+                this.messageCount = document.getElementById('messageCount');
+                this.responseTimeElement = document.getElementById('responseTime');
+                
+                this.isConnected = false;
+                this.isTyping = false;
+                this.messageCounter = 0;
+                this.responseTimes = [];
+                
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                await this.initializeSignalR();
+                this.setupQuickStarters();
+            }
+
+            setupEventListeners() {
+                // Send button
+                this.sendButton.addEventListener('click', () => this.sendMessage());
+                
+                // Enter key handling
+                this.messageInput.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+                
+                // Character count and styling
+                this.messageInput.addEventListener('input', () => {
+                    const length = this.messageInput.value.length;
+                    this.charCount.textContent = `${length}/2000`;
+                    
+                    // Remove existing classes
+                    this.charCount.classList.remove('text-warning', 'text-danger');
+                    
+                    if (length > 1800) {
+                        this.charCount.classList.add('text-warning');
+                    } else if (length > 1900) {
+                        this.charCount.classList.remove('text-warning');
+                        this.charCount.classList.add('text-danger');
+                    }
+                    
+                    // Auto-resize textarea
+                    this.autoResizeTextarea();
+                });
+                
+                // Disable send when empty
+                this.messageInput.addEventListener('input', () => {
+                    const hasText = this.messageInput.value.trim().length > 0;
+                    this.sendButton.disabled = !hasText || !this.isConnected;
+                });
+            }
+
+            autoResizeTextarea() {
+                this.messageInput.style.height = 'auto';
+                const newHeight = Math.min(this.messageInput.scrollHeight, 150);
+                this.messageInput.style.height = newHeight + 'px';
+            }
+
+            async initializeSignalR() {
+                // SignalR is now available from the compiled webspark.min.js
+                this.connection = new signalR.HubConnectionBuilder()
+                    .withUrl("/chatHub")
+                    .withAutomaticReconnect([0, 2000, 10000, 30000])
+                    .build();
+
+                this.connection.on("ReceiveMessage", (user, message, conversationId, messageId, isStreaming) => {
+                    this.handleReceiveMessage(user, message, isStreaming);
+                });
+
+                try {
+                    await this.connection.start();
+                    this.updateConnectionStatus(true);
+                    console.log("Connected to SignalR hub");
+                } catch (err) {
+                    console.error("Connection failed: ", err);
+                    this.updateConnectionStatus(false);
+                }
+
+                // Handle reconnection events
+                this.connection.onreconnecting = () => {
+                    this.updateConnectionStatus(false, 'Reconnecting...');
+                };
+
+                this.connection.onreconnected = () => {
+                    this.updateConnectionStatus(true);
+                    this.addSystemMessage('Reconnected to chat server');
+                };
+
+                this.connection.onclose = () => {
+                    this.updateConnectionStatus(false);
+                };
+            }
+
+            updateConnectionStatus(connected, customMessage = null) {
+                this.isConnected = connected;
+                this.sendButton.disabled = !connected || this.messageInput.value.trim().length === 0;
+                
+                const statusText = customMessage || (connected ? 'Connected' : 'Disconnected');
+                const statusIcon = connected ? 'bi bi-circle-fill text-success' : 'bi bi-circle-fill text-danger';
+                
+                this.connectionStatus.className = `ps-filter-pill ${connected ? 'active' : ''}`;
+                this.connectionStatus.innerHTML = `
+                    <i class="${statusIcon} me-2"></i>
+                    ${statusText}
+                `;
+            }
+
+            setupQuickStarters() {
+                document.querySelectorAll('.ps-quick-starters .ps-filter-pill').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const message = button.getAttribute('data-message');
+                        this.messageInput.value = message;
+                        this.autoResizeTextarea();
+                        this.sendMessage();
+                    });
+                });
+            }
+
+            sendMessage() {
+                const message = this.messageInput.value.trim();
+                if (!message || !this.isConnected || this.isTyping) return;
+
+                const startTime = Date.now();
+
+                // Add user message to chat
+                this.addMessageToChat('You', message, true);
+                
+                // Clear input
+                this.messageInput.value = '';
+                this.autoResizeTextarea();
+                this.charCount.textContent = '0/2000';
+                this.charCount.classList.remove('text-warning', 'text-danger');
+                this.sendButton.disabled = true;
+
+                // Update message count
+                this.messageCounter++;
+                this.messageCount.textContent = this.messageCounter;
+
+                // Show typing indicator
+                this.showTyping(true);
+
+                // Send via SignalR
+                this.connection.invoke("SendMessage", "User", message, null, "@Model.Name")
+                    .then(() => {
+                        const responseTime = Date.now() - startTime;
+                        this.responseTimes.push(responseTime);
+                        this.updateAverageResponseTime();
+                        console.log('Message sent successfully');
+                    })
+                    .catch(err => {
+                        console.error('Error sending message:', err);
+                        this.showTyping(false);
+                        this.addSystemMessage('Sorry, there was an error sending your message. Please try again.', true);
+                    });
+            }
+
+            handleReceiveMessage(user, message, isStreaming = false) {
+                this.showTyping(false);
+                this.addMessageToChat(user, message, false, false, isStreaming);
+            }
+
+            addMessageToChat(user, message, isUser, isError = false, isStreaming = false) {
+                // Hide welcome message on first user message
+                if (isUser) {
+                    const welcomeMessage = this.messagesContainer.querySelector('.ps-welcome-message');
+                    if (welcomeMessage) {
+                        welcomeMessage.style.display = 'none';
+                    }
+                }
+
+                const messageCard = document.createElement('div');
+                messageCard.className = `ps-chat-message-card ${isUser ? 'ps-user-message' : 'ps-assistant-message'} `;
+                
+                const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const userIcon = isUser ? 'bi bi-person' : 'bi bi-robot';
+                
+                messageCard.innerHTML = `
+                    <div class="ps-spark-card-header">
+                        <h3 class="ps-spark-card-title">
+                            <div class="ps-message-user">
+                                <i class="${userIcon}"></i>
+                                <span>${user}</span>
+                            </div>
+                            <div class="ps-message-time">${timestamp}</div>
+                        </h3>
+                    </div>
+                    <div class="ps-spark-card-body">
+                        <div class="ps-message-content">${this.formatMessage(message)}</div>
+                        <div class="ps-spark-actions">
+                            <button class="btn ps-btn-spark ps-btn-spark-outline btn-sm" onclick="copyMessage(this)" title="Copy message">
+                                <i class="bi bi-copy me-1"></i>Copy
+                            </button>
+                            ${!isUser ? `
+                                <button class="btn ps-btn-spark ps-btn-spark-outline btn-sm" onclick="regenerateResponse(this)" title="Regenerate response">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>Regenerate
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+
+                this.messagesContainer.appendChild(messageCard);
+                this.scrollToBottom();
+            }
+
+            addSystemMessage(message, isError = false) {
+                const messageCard = document.createElement('div');
+                messageCard.className = `ps-chat-message-card ps-system-message `;
+                
+                const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                messageCard.innerHTML = `
+                    <div class="ps-spark-card-header">
+                        <h3 class="ps-spark-card-title">
+                            <div class="ps-message-user">
+                                <i class="bi bi-${isError ? 'exclamation-triangle text-warning' : 'info-circle text-info'}"></i>
+                                <span>System</span>
+                            </div>
+                            <div class="ps-message-time">${timestamp}</div>
+                        </h3>
+                    </div>
+                    <div class="ps-spark-card-body">
+                        <div class="ps-message-content">${message}</div>
+                    </div>
+                `;
+
+                this.messagesContainer.appendChild(messageCard);
+                this.scrollToBottom();
+            }
+
+            formatMessage(message) {
+                // Enhanced markdown-like formatting - marked is now available globally
+                if (typeof marked !== 'undefined') {
+                    try {
+                        // Configure marked with safe options
+                        marked.setOptions({
+                            breaks: true,
+                            gfm: true,
+                            sanitize: false // We'll use DOMPurify
+                        });
+                        
+                        const html = marked.parse(message);
+                        // Sanitize with DOMPurify if available
+                        return typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(html) : html;
+                    } catch (error) {
+                        console.warn('Markdown parsing failed, falling back to simple formatting:', error);
+                    }
+                }
+                
+                // Fallback formatting
+                return message
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    .replace(/```([\\s\\S]*?)```/g, '<pre><code>$1</code></pre>')
+                    .replace(/\\n/g, '<br>');
+            }
+
+            showTyping(show) {
+                this.isTyping = show;
+                this.typingIndicator.style.display = show ? 'flex' : 'none';
+                if (show) {
+                    this.scrollToBottom();
+                }
+            }
+
+            scrollToBottom() {
+                setTimeout(() => {
+                    this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+                }, 100);
+            }
+
+            updateAverageResponseTime() {
+                if (this.responseTimes.length > 0) {
+                    const avg = this.responseTimes.reduce((a, b) => a + b, 0) / this.responseTimes.length;
+                    this.responseTimeElement.textContent = Math.round(avg) + 'ms';
+                }
+            }
+
+            getConversationHistory() {
+                const messages = [];
+                this.messagesContainer.querySelectorAll('.ps-chat-message-card .ps-message-content').forEach(msg => {
+                    const content = msg.textContent.trim();
+                    if (content) {
+                        messages.push(content);
+                    }
+                });
+                return messages;
+            }
+        }
+
+        // Global functions
+        function copyMessage(button) {
+            const messageContent = button.closest('.ps-chat-message-card').querySelector('.ps-message-content').textContent;
+            navigator.clipboard.writeText(messageContent).then(() => {
+                const icon = button.querySelector('i');
+                const originalClass = icon.className;
+                icon.className = 'bi bi-check-lg me-1';
+                button.innerHTML = '<i class="bi bi-check-lg me-1"></i>Copied!';
+                setTimeout(() => {
+                    icon.className = originalClass;
+                    button.innerHTML = '<i class="bi bi-copy me-1"></i>Copy';
+                }, 2000);
+            });
+        }
+
+        function regenerateResponse(button) {
+            // Implementation for regenerating AI response
+            const messageCard = button.closest('.ps-chat-message-card');
+            const messageContent = messageCard.querySelector('.ps-message-content');
+            messageContent.innerHTML = '<em>Regenerating response...</em>';
+            
+            // You could implement actual regeneration logic here
+            setTimeout(() => {
+                messageContent.innerHTML = 'This feature is coming soon! For now, you can ask the same question again.';
+            }, 1000);
+        }
+
+        function clearChat() {
+            if (confirm('Are you sure you want to clear the chat history?')) {
+                const messagesContainer = document.getElementById('messagesContainer');
+                messagesContainer.querySelectorAll('.ps-chat-message-card').forEach(msg => msg.remove());
+                messagesContainer.querySelector('.ps-welcome-message').style.display = 'block';
+                
+                // Reset counters
+                chatInterface.messageCounter = 0;
+                chatInterface.responseTimes = [];
+                document.getElementById('messageCount').textContent = '0';
+                document.getElementById('responseTime').textContent = '0ms';
+            }
+        }
+
+        function exportChat() {
+            const messages = chatInterface.getConversationHistory();
+            const chatData = {
+                timestamp: new Date().toISOString(),
+                aiVariant: '@Model.Name',
+                aiModel: '@Model.Model',
+                temperature: '@Model.Temperature',
+                outputType: '@Model.OutputType',
+                messageCount: chatInterface.messageCounter,
+                averageResponseTime: chatInterface.responseTimes.length > 0 
+                    ? Math.round(chatInterface.responseTimes.reduce((a, b) => a + b, 0) / chatInterface.responseTimes.length)
+                    : 0,
+                messages: messages
+            };
+            
+            const dataStr = JSON.stringify(chatData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `chat-export-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function toggleFullscreen() {
+            const chatContainer = document.querySelector('.ps-chat-messages-area');
+            if (!document.fullscreenElement) {
+                chatContainer.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Initialize chat interface when DOM is loaded
+        let chatInterface;
+        document.addEventListener('DOMContentLoaded', () => {
+            chatInterface = new ModernChatInterface();
+            
+            // Initialize tooltips (matching Explorer pattern)
+            const tooltips = document.querySelectorAll('[title]');
+            tooltips.forEach(element => {
+                new bootstrap.Tooltip(element);
+            });
+        });
+    </script>
+}

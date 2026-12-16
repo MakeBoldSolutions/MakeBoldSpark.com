@@ -1,0 +1,18 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace PromptSpark.Domain.Data;
+
+/// <summary>
+/// Represents a response from the user in a PromptSpark chat.
+/// </summary>
+public class GPTUserPrompt
+{
+    [Key]
+    public int Id { get; set; }
+    public string UserPrompt { get; set; } = string.Empty;
+    public string DefinitionType { get; set; } = "Wichita";
+    public string UserExpectedResponse { get; set; } = string.Empty;
+    public DateTime Created { get; set; } = DateTime.Now;
+    public DateTime Updated { get; set; } = DateTime.Now;
+    public List<GPTDefinitionResponse> GPTResponses { get; set; } = [];
+}

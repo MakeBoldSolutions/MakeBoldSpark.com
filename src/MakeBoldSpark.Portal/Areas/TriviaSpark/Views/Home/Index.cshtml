@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "TriviaSpark | WebSpark";
+    ViewData["Description"] = "Explore JShow trivia games and Trivia Match in TriviaSpark, part of the WebSpark collection.";
+    ViewData["Keywords"] = "TriviaSpark, trivia games, JShow, Trivia Match, quizzes, WebSpark";
+}
+
+<section class="container spark-landing spark-trivia">
+    <div class="spark-landing-hero">
+        <div class="spark-hero-copy">
+            <p class="spark-kicker">03 / PLAY &amp; KNOWLEDGE · TRIVIASPARK</p>
+            <h1>Curiosity looks good on you.</h1>
+            <p class="lead">Pick a game, gather some friends, and see what you know. TriviaSpark brings a little challenge to your next break.</p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="/TriviaSpark/JShowMain" class="btn btn-primary btn-lg"><i class="bi bi-play-circle me-2" aria-hidden="true"></i>Explore JShow</a>
+                <a href="/TriviaSpark/TriviaMatch" class="btn btn-outline-secondary btn-lg">Explore Trivia Match <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+            </div>
+        </div>
+        <div class="spark-hero-note" aria-hidden="true">
+            <span class="spark-note-number">ONE QUESTION AT A TIME</span>
+            <span class="spark-trivia-mark">?</span>
+            <p>Take a guess.<br />Learn something new.</p>
+        </div>
+    </div>
+
+    <div class="spark-choices">
+        <p class="spark-kicker">PICK YOUR STARTING POINT</p>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <a class="spark-choice" href="/TriviaSpark/JShowMain">
+                    <span class="spark-choice-number">01 / TRIVIA SHOWS</span>
+                    <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                    <h2>JShow</h2>
+                    <p>Browse the available shows and put your knowledge to the test.</p>
+                    <span class="spark-choice-link">Explore JShow <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a class="spark-choice" href="/TriviaSpark/TriviaMatch">
+                    <span class="spark-choice-number">02 / MATCH UP</span>
+                    <i class="bi bi-puzzle" aria-hidden="true"></i>
+                    <h2>Trivia Match</h2>
+                    <p>Try a different way to play and find your next challenge.</p>
+                    <span class="spark-choice-link">Explore Trivia Match <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,9 @@
+@model string
+@{ ViewData["Title"] = "Confirm model execution"; }
+<h1>Refresh model responses</h1>
+<p>This operation calls the configured model through ApiSpark and updates saved responses.</p>
+<form method="post" action="@Context.Request.Path">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model" />
+    <button type="submit" class="btn btn-primary">Refresh responses</button>
+</form>

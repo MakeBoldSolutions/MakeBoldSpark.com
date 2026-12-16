@@ -1,0 +1,377 @@
+@model MakeBoldSpark.Core.Models.CategoryItem
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Categories</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Create</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-tag text-primary me-2"></i>
+                        Create New Category
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Add a new category to organize your blog posts
+                    </p>
+                </div>
+                <div>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-tag text-primary me-2"></i>
+                        Category Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="createCategoryForm">
+                        @Html.AntiForgeryToken()
+                        
+                        <!-- Category Name -->
+                        <div class="mb-3">
+                            <label for="categoryName" class="form-label fw-bold">Category Name *</label>
+                            <input type="text" class="form-control" id="categoryName" name="tagName" placeholder="Enter category name" maxlength="100" required>
+                            <div class="form-text">The name of the category as it will appear to readers</div>
+                            <div class="invalid-feedback">Please enter a category name.</div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label for="categoryDescription" class="form-label fw-bold">Description</label>
+                            <textarea class="form-control" id="categoryDescription" name="description" rows="4" placeholder="Enter a brief description of this category..." maxlength="500"></textarea>
+                            <div class="form-text">Optional description to help readers understand what this category contains</div>
+                            <div class="d-flex justify-content-between">
+                                <div></div>
+                                <small class="text-muted"><span id="desc-count">0</span>/500</small>
+                            </div>
+                        </div>
+
+                        <!-- Category Preview -->
+                        <div class="mb-3" id="category-preview" style="display: none;">
+                            <label class="form-label fw-bold">Category Preview</label>
+                            <div class="border rounded p-3 bg-light">
+                                <h6 class="mb-1">
+                                    <i class="bi bi-tag text-primary me-2"></i>
+                                    <span id="preview-name">Category Name</span>
+                                </h6>
+                                <p class="mb-0 text-muted small" id="preview-description">Category description will appear here...</p>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Create Category
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-lightning text-warning me-2"></i>
+                        Quick Actions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-secondary" onclick="clearForm()">
+                            <i class="bi bi-arrow-clockwise me-2"></i>
+                            Reset Form
+                        </button>
+                        
+                        <a asp-controller="Post" asp-action="Create" class="btn btn-outline-success">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Create Post with Category
+                        </a>
+                        
+                        <a asp-action="Index" class="btn btn-outline-info">
+                            <i class="bi bi-list me-2"></i>
+                            View All Categories
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Guidelines -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-check2-square text-success me-2"></i>
+                        Category Guidelines
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-3">
+                            <div class="d-flex">
+                                <i class="bi bi-check-circle text-success me-2 mt-1"></i>
+                                <div>
+                                    <strong>Be Descriptive:</strong> Use clear, descriptive names that readers will understand
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex">
+                                <i class="bi bi-check-circle text-success me-2 mt-1"></i>
+                                <div>
+                                    <strong>Keep it Simple:</strong> Avoid overly complex or technical category names
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex">
+                                <i class="bi bi-check-circle text-success me-2 mt-1"></i>
+                                <div>
+                                    <strong>Think Broad:</strong> Create categories that can contain multiple related posts
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mb-0">
+                            <div class="d-flex">
+                                <i class="bi bi-check-circle text-success me-2 mt-1"></i>
+                                <div>
+                                    <strong>Add Descriptions:</strong> Help readers understand what to expect in each category
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Category Examples -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-lightbulb text-warning me-2"></i>
+                        Example Categories
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong class="text-primary">Technology</strong>
+                        <p class="small text-muted mb-0">Posts about software development, programming, and tech news</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong class="text-primary">Tutorials</strong>
+                        <p class="small text-muted mb-0">Step-by-step guides and how-to articles</p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong class="text-primary">Industry News</strong>
+                        <p class="small text-muted mb-0">Latest updates and trends in your field</p>
+                    </div>
+                    
+                    <div class="mb-0">
+                        <strong class="text-primary">Personal Insights</strong>
+                        <p class="small text-muted mb-0">Opinion pieces and personal experiences</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help & Tips -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-question-circle text-info me-2"></i>
+                        Tips for Success
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Plan Ahead:</strong> Think about how you'll organize your content before creating many categories
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Start Simple:</strong> Begin with a few broad categories and add more as needed
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Review Regularly:</strong> Periodically review and organize your categories
+                        </li>
+                        <li class="mb-0">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Consider SEO:</strong> Use keywords that people might search for
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Description character counter
+            $('#categoryDescription').on('input', function() {
+                var length = $(this).val().length;
+                $('#desc-count').text(length);
+                
+                if (length > 500) {
+                    $('#desc-count').addClass('text-danger');
+                } else if (length > 450) {
+                    $('#desc-count').addClass('text-warning').removeClass('text-danger');
+                } else {
+                    $('#desc-count').removeClass('text-warning text-danger');
+                }
+            });
+            
+            // Real-time preview updates
+            $('#categoryName, #categoryDescription').on('input', function() {
+                updatePreview();
+            });
+            
+            function updatePreview() {
+                var name = $('#categoryName').val();
+                var description = $('#categoryDescription').val();
+                
+                if (name.trim()) {
+                    $('#preview-name').text(name);
+                    $('#preview-description').text(description || 'No description provided');
+                    $('#category-preview').show();
+                } else {
+                    $('#category-preview').hide();
+                }
+            }
+            
+            // Form submission
+            $('#createCategoryForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var categoryName = $('#categoryName').val().trim();
+                
+                if (!categoryName) {
+                    $('#categoryName').addClass('is-invalid');
+                    return;
+                } else {
+                    $('#categoryName').removeClass('is-invalid').addClass('is-valid');
+                }
+                
+                // Show loading state
+                var submitBtn = $(this).find('button[type="submit"]');
+                var originalText = submitBtn.html();
+                submitBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Creating...');
+                
+                $.ajax({
+                    url: '@Url.Action("CreateFromTag")',
+                    method: 'POST',
+                    data: JSON.stringify(categoryName),
+                    contentType: 'application/json',
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    }
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        showAlert('success', response.message || 'Category created successfully!');
+                        setTimeout(function() {
+                            window.location.href = '@Url.Action("Index")';
+                        }, 1500);
+                    } else {
+                        showAlert('danger', response.message || 'Failed to create category.');
+                        submitBtn.prop('disabled', false).html(originalText);
+                    }
+                })
+                .fail(function(xhr, status, error) {
+                    console.error('Error:', error);
+                    showAlert('danger', 'An error occurred while creating the category.');
+                    submitBtn.prop('disabled', false).html(originalText);
+                });
+            });
+            
+            // Form validation
+            $('#categoryName').on('blur', function() {
+                var value = $(this).val().trim();
+                if (!value) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid').addClass('is-valid');
+                    checkCategoryExists(value);
+                }
+            });
+            
+            function checkCategoryExists(categoryName) {
+                // This would typically check if category already exists
+                // For now, just a placeholder
+                console.log('Checking if category exists: ' + categoryName);
+            }
+            
+            window.clearForm = function() {
+                $('#createCategoryForm')[0].reset();
+                $('#category-preview').hide();
+                $('#categoryName, #categoryDescription').removeClass('is-valid is-invalid');
+                $('#desc-count').text('0').removeClass('text-warning text-danger');
+            };
+            
+            function showAlert(type, message) {
+                var alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+                $('.container-fluid .row').first().prepend('<div class="col-12">' + alertHtml + '</div>');
+                
+                // Auto-dismiss after 5 seconds
+                setTimeout(function() {
+                    $(`.alert-${type}`).fadeOut();
+                }, 5000);
+            }
+            
+            // Auto-dismiss existing success messages
+            setTimeout(function() {
+                $('.alert-success').fadeOut();
+            }, 5000);
+        });
+    </script>
+}
+

@@ -1,0 +1,31 @@
+@{
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout is string layout)
+    {
+        Layout = layout;
+    }
+    else
+    {
+        Layout = "/Areas/Identity/Pages/_IdentityLayout.cshtml";
+    }
+}
+
+<div class="site-page-header">
+    <span class="site-eyebrow">Account</span>
+    <h1>Manage your account</h1>
+    <p class="lead">Change your account settings</p>
+</div>
+
+<div>
+    <div class="row">
+        <div class="col-md-3">
+            <partial name="_ManageNav" />
+        </div>
+        <div class="col-md-9">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

@@ -1,0 +1,94 @@
+{
+  "title": "WebSpark Portal",
+  "name": "web-spark-portal",
+  "version": "8.0.1",
+  "scripts": {
+    "build": "npm run clean && npm run build:scss && npm run build:promptspark && npm run build:scripts && npm run build:assets ",
+    "build:assets": "node scripts/build-assets.js",
+    "build:scripts": "node scripts/build-scripts.js",
+    "build:scss": "node scripts/build-scss.js",
+    "build:promptspark": "node src/promptspark/npm_build.js",
+    "clean": "node scripts/clean.js",
+    "start": "npm run build && node scripts/start.js",
+    "start:debug": "npm run build && node scripts/start-debug.js",
+    "PromptSpark": "npm run build:promptspark"
+  },
+  "description": "The admin portal for all things WebSpark.",
+  "keywords": [
+    "css",
+    "sass",
+    "html",
+    "responsive",
+    "theme",
+    "template",
+    "ui"
+  ],
+  "homepage": "https://markhazleton.com/",
+  "bugs": {
+    "email": "mark@markhazleton.com"
+  },
+  "license": "SEE_LICENSE",
+  "author": "Mark Hazleton",
+  "contributors": [
+    "David Miller (https://davidmiller.io/)",
+    "Mark Hazleton (https://markhazleton.com/)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/markhazleton/webspark.git"
+  },
+  "dependencies": {
+    "@microsoft/signalr": "^9.0.6",
+    "@popperjs/core": "^2.11.8",
+    "animate.css": "^4.1.1",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "bootswatch": "^5.3.8",
+    "datatables.net": "^2.3.8",
+    "datatables.net-bs5": "^2.3.8",
+    "datatables.net-buttons-bs5": "^3.2.6",
+    "datatables.net-colreorder-bs5": "^2.1.2",
+    "datatables.net-datetime": "^1.6.3",
+    "datatables.net-responsive-bs5": "^3.0.8",
+    "datatables.net-scroller-bs5": "^2.4.3",
+    "datatables.net-staterestore-bs5": "^1.4.3",
+    "dompurify": "^3.5.0",
+    "jquery": "^3.7.1",
+    "jszip": "^3.10.1",
+    "marked": "^14.1.4",
+    "pdfmake": "^0.2.23",
+    "prismjs": "^1.30.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "terser": "^5.51.3"
+  },
+  "overrides": {
+    "shell-quote": "1.8.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-proposal-nullish-coalescing-operator": "^7.18.6",
+    "@babel/plugin-proposal-optional-chaining": "^7.21.0",
+    "@babel/preset-react": "^7.24.0",
+    "@fullhuman/postcss-purgecss": "^8.0.0",
+    "autoprefixer": "10.5.0",
+    "bootswatch": "^5.3.8",
+    "browser-sync": "3.0.4",
+    "chokidar": "4.0.3",
+    "clean-css": "^5.3.3",
+    "clean-css-cli": "^5.6.3",
+    "concurrently": "9.2.1",
+    "cssnano": "^7.1.7",
+    "dotenv": "17.4.2",
+    "esbuild": "^0.25.12",
+    "ncp": "^2.0.0",
+    "p-limit": "7.3.0",
+    "postcss": "^8.5.29",
+    "prettier": "3.8.3",
+    "sass": "^1.99.0",
+    "shelljs": "0.10.0",
+    "uglify-js": "^3.19.3",
+    "upath": "2.0.1",
+    "workerpool": "9.3.4"
+  }
+}

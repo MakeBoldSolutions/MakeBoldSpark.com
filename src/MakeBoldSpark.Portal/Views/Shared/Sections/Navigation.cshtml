@@ -1,0 +1,193 @@
+@using System.IO
+@using System.Text.Json
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Environment
+@{
+    var areaName = ViewContext.RouteData.Values["area"]?.ToString() ?? "";
+    var currentPath =
+    $"/{ViewContext.RouteData.Values["area"]}/{ViewContext.RouteData.Values["controller"]}/{ViewContext.RouteData.Values["action"]}";
+    var currentArea = $"/{ViewContext.RouteData.Values["area"]}";
+
+    // Fully qualified System.IO.Path.Combine to avoid ambiguity
+    var jsonFile = !string.IsNullOrEmpty(areaName)
+    ? System.IO.Path.Combine(Environment.ContentRootPath, "Areas", areaName, "Views", "Shared", "navigation.json")
+    : System.IO.Path.Combine(Environment.ContentRootPath, "Views", "Shared", "navigation.json");
+
+    JsonDocument? menuItems = JsonDocument.Parse(WebSpark.Portal.ModuleNavigation.Read(areaName));
+    if (File.Exists(jsonFile))
+    {
+        try
+        {
+            string json = File.ReadAllText(jsonFile);
+            menuItems = JsonDocument.Parse(json);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading JSON: {ex.Message}");
+        }
+    }
+}
+
+<!-- Top Navigation (When NOT in an Area) -->
+@if (string.IsNullOrEmpty(areaName))
+{
+    <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm site-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/" aria-label="WebSpark home">
+                <img class="brand-parent-mark" src="/portal/img/make-bold-solutions-logo.svg" alt="Make Bold Solutions" />
+                <span class="brand-wordmark"><strong>Web</strong>Spark</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav"
+                aria-controls="mobileNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link @(currentPath.StartsWith("/PromptSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                            href="/PromptSpark">
+                            <i class="bi bi-lightbulb"></i>PromptSpark
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(currentPath.StartsWith("/AsyncSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                            href="/AsyncSpark">
+                            <i class="bi bi-arrow-repeat"></i>AsyncSpark
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(currentPath.StartsWith("/TriviaSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                            href="/TriviaSpark">
+                            <i class="bi bi-question-circle"></i>TriviaSpark
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(currentPath.StartsWith("/DocSparkViewer", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                            href="/DocSparkViewer">
+                            <i class="bi bi-file-earmark-code"></i>DocSpark
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+}
+
+<!-- Area Navigation (When Inside an Area) -->
+@if (!string.IsNullOrEmpty(areaName) && menuItems != null)
+{
+    <nav class="navbar navbar-expand-lg sticky-top site-navbar site-area-navbar">
+        <div class="container">
+            <a class="navbar-brand me-2 d-flex align-items-center gap-2" href="/" aria-label="WebSpark home">
+                <img class="brand-parent-mark" src="/portal/img/make-bold-solutions-logo.svg" alt="Make Bold Solutions" />
+                <span class="d-none d-sm-inline">WebSpark</span>
+            </a>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="@currentArea">
+                <span class="area-brand-divider"></span><span>@areaName</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#areaNavCanvas"
+                aria-controls="areaNavCanvas" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="areaNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    @foreach (var item in menuItems.RootElement.GetProperty("menuItems").EnumerateArray())
+                    {
+                        string role = item.TryGetProperty("role", out var roleElement) ? roleElement.GetString() ?? "anonymous"
+                        : "anonymous";
+                        string url = item.TryGetProperty("url", out var urlElement) ? urlElement.GetString() ?? string.Empty :
+                        string.Empty;
+                        string text = item.TryGetProperty("text", out var textElement) ? textElement.GetString() ?? string.Empty
+                        : string.Empty;
+                        var isActive = !string.IsNullOrEmpty(url) && currentPath.StartsWith(url,
+                        StringComparison.OrdinalIgnoreCase);
+                        if ((role == "admin" && User?.Identity != null && User.Identity.IsAuthenticated) || role == "anonymous")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-1 @(isActive ? "active" : "")"
+                                    href="@url">
+                                    <i class="bi bi-dot"></i>@text
+                                </a>
+                            </li>
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+}
+
+<!-- Mobile Offcanvas Navigation -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="mobileNavLabel">Navigation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link @(currentPath.StartsWith("/PromptSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                    href="/PromptSpark">
+                    <i class="bi bi-lightbulb"></i>PromptSpark
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(currentPath.StartsWith("/AsyncSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                    href="/AsyncSpark">
+                    <i class="bi bi-arrow-repeat"></i>AsyncSpark
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(currentPath.StartsWith("/GitHubSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                    href="/GitHubSpark">
+                    <i class="bi bi-github"></i>GitHubSpark
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(currentPath.StartsWith("/TriviaSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                    href="/TriviaSpark">
+                    <i class="bi bi-question-circle"></i>TriviaSpark
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(currentPath.StartsWith("/DocSparkViewer", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
+                    href="/DocSparkViewer">
+                    <i class="bi bi-file-earmark-code"></i>DocSpark
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Area Navigation Offcanvas (For Mobile) -->
+@if (!string.IsNullOrEmpty(areaName) && menuItems != null)
+{
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="areaNavCanvas" aria-labelledby="areaNavCanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="areaNavCanvasLabel">@areaName Navigation</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                @foreach (var item in menuItems.RootElement.GetProperty("menuItems").EnumerateArray())
+                {
+                    string role = item.TryGetProperty("role", out var roleElement) ? roleElement.GetString() ?? "anonymous" :
+                    "anonymous";
+                    string url = item.TryGetProperty("url", out var urlElement) ? urlElement.GetString() ?? string.Empty :
+                    string.Empty;
+                    string text = item.TryGetProperty("text", out var textElement) ? textElement.GetString() ?? string.Empty :
+                    string.Empty;
+                    var isActive = !string.IsNullOrEmpty(url) && currentPath.StartsWith(url,
+                    StringComparison.OrdinalIgnoreCase);
+                    if ((role == "admin" && User?.Identity != null && User.Identity.IsAuthenticated) || role == "anonymous")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-1 @(isActive ? "active" : "")" href="@url">
+                                <i class="bi bi-dot"></i>@text
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+}

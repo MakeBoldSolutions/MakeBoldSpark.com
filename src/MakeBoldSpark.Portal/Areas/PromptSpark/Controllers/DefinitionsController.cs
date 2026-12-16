@@ -1,0 +1,154 @@
+using PromptSpark.Domain.Models;
+using PromptSpark.Domain.Service;
+using PromptSpark.Domain.Models.OpenAI;
+
+namespace WebSpark.Portal.Areas.PromptSpark.Controllers;
+
+[Authorize]
+public class DefinitionsController(IGPTDefinitionService definitionService, IModelProfileResolver modelResolver) : PromptSparkBaseController
+{
+    [HttpGet, ActionName("Refresh")]
+    public IActionResult ConfirmRefresh(int id) => View("ConfirmRefresh", id.ToString());
+
+    /// <summary>
+    /// Refresh a prompt.
+    /// </summary>
+    /// <param name="userPromptDto">The GPT userPromptDto.</param>
+    /// <returns>The details view for the created prompt.</returns>
+    [HttpPost]
+    public async Task<ActionResult> Refresh(int id)
+    {
+        try
+        {
+            DefinitionDto response = await definitionService.RefreshDefinitionResponses(id, HttpContext.RequestAborted);
+            return RedirectToAction("Details", new { id });
+        }
+        catch
+        {
+            return View();
+        }
+    }
+
+
+    public async Task<IActionResult> Index()
+    {
+        try
+        {
+            var list = await definitionService.GetDefinitionsAsync();
+            ViewData["ModelChecks"] = list.ToDictionary(x => x.DefinitionId,
+                x => DefinitionModelCheck.Evaluate(x, modelResolver));
+            return View(list);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return View(new List<DefinitionDto>());
+        }
+    }
+
+    public async Task<IActionResult> Details(int id)
+    {
+        var definition = await definitionService.GetDefinitionDtoAsync(id);
+        return View(definition);
+    }
+
+    public IActionResult Create()
+    {
+        return View(new DefinitionDto());
+    }
+
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(DefinitionDto gPTDefinition)
+    {
+        ValidateModelSettings(gPTDefinition);
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                var newDefinition = await definitionService.CreateAsync(gPTDefinition);
+                return RedirectToAction(nameof(Index));
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return View(gPTDefinition);
+
+            }
+        }
+        return View(gPTDefinition);
+    }
+
+    [Authorize]
+    public async Task<IActionResult> Edit(int id)
+    {
+        return View(await definitionService.GetDefinitionDtoAsync(id));
+    }
+
+    [Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, DefinitionDto gPTDefinition)
+    {
+        ValidateModelSettings(gPTDefinition);
+
+        if (id == 0)
+        {
+            gPTDefinition.Created = DateTime.Now;
+        }
+        gPTDefinition.Updated = DateTime.Now;
+
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                await definitionService.UpdateDefinitionAsync(gPTDefinition);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!await definitionService.GPTDefinitionExists(gPTDefinition.DefinitionId))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        return View(gPTDefinition);
+    }
+
+    private void ValidateModelSettings(DefinitionDto definition)
+    {
+        definition.Model ??= string.Empty;
+        definition.Temperature ??= string.Empty;
+        if (string.IsNullOrWhiteSpace(definition.ReasoningEffort)) definition.ReasoningEffort = null;
+        try { modelResolver.Resolve(DefinitionModelCheck.ProfileFor(definition), definition); }
+        catch (ArgumentException ex) { ModelState.AddModelError(ex.ParamName ?? string.Empty, ex.Message); }
+    }
+
+    [Authorize]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var gPTDefinition = await definitionService.GetDefinitionDtoAsync(id);
+        return View(gPTDefinition);
+    }
+
+    // POST: Definitions/Delete/5
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    [Authorize]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var gPTDefinition = await definitionService.GetDefinitionDtoAsync(id);
+        if (gPTDefinition.DefinitionId > 0)
+        {
+            await definitionService.DeleteDefinitionAsync(gPTDefinition.DefinitionId);
+        }
+        return RedirectToAction(nameof(Index));
+    }
+}

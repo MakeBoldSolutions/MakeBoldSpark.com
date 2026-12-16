@@ -1,0 +1,521 @@
+@model IEnumerable<DefinitionDto>
+
+@{
+    ViewData["Title"] = "PromptSpark ChatCompletion - Pick AI Variant";
+    ViewData["Description"] = "Discover and choose from a range of AI variants designed to optimize chat interactions, boost productivity, and explore creative solutions.";
+    ViewData["Keywords"] = "AI Variants, Chat Completion, AI Interaction, Optimize AI, Productivity, Creative AI Solutions, AI Experience, Chat with AI, AI Models";
+
+    var definitionTypes = Model.Select(d => d.DefinitionType).Distinct().OrderBy(x => x);
+}
+
+@section Styles {
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="promptspark-explorer ps-workspace ps-preview">
+    <!-- Header Section (matching Explorer) -->
+    <div class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width ps-workspace-title">
+            <div class="row">
+                <div class="col-12">
+                    <span class="ps-workspace-kicker">PromptSpark</span>
+                    <h1 class="display-4 mb-3 ">
+                        <i class="bi bi-chat-dots me-3"></i>ChatCompletion AI Selection
+                    </h1>
+                    <p class="lead ">
+                        Choose your AI variant to start an interactive conversation powered by advanced language models
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ps-page-width ps-workspace-body">
+        <!-- Error/Success Messages -->
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show " role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show " role="alert">
+                <i class="bi bi-check-circle me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Search and Filter Section (matching Explorer) -->
+        <div class="ps-search-container ">
+            <div class="row">
+                <div class="col-12">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" 
+                               class="form-control ps-search-input border-0" 
+                               id="variantSearch" 
+                               placeholder="Search AI variants by name, description, or type..."
+                               aria-label="Search AI variants">
+                        <button class="btn ps-btn-spark ps-btn-spark-outline" type="button" id="clearSearch">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="ps-filter-pills">
+                        <button class="ps-filter-pill active" data-filter="all">
+                            <i class="bi bi-grid-3x3 me-1"></i>All Variants
+                        </button>
+                        @foreach (var definitionType in definitionTypes)
+                        {
+                            <button class="ps-filter-pill" data-filter="@definitionType">
+                                <i class="bi bi-tag me-1"></i>@definitionType
+                            </button>
+                        }
+                        <button class="ps-filter-pill" data-filter="recent">
+                            <i class="bi bi-clock me-1"></i>Recently Created
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <!-- No Definitions Available -->
+            <div class="alert alert-info ">
+                <h4><i class="bi bi-info-circle me-2"></i>No AI Variants Available</h4>
+                <p class="mb-0">
+                    It looks like there are no AI chat variants configured yet. 
+                    <a href="@Url.Action("Index", "Explorer")" class="alert-link">Visit the Explorer</a> to learn more about setting up PromptSpark variants.
+                </p>
+            </div>
+        }
+        else
+        {
+            <!-- Statistics Overview (matching Explorer) -->
+            <div class="ps-stats-overview  animate__delay-2s">
+                <div class="ps-stats-grid">
+                    <div class="ps-stat-item">
+                        <div class="ps-stat-number" id="totalVariants">@Model.Count()</div>
+                        <div class="ps-stat-label">Total Variants</div>
+                    </div>
+                    <div class="ps-stat-item">
+                        <div class="ps-stat-number" id="definitionTypeCount">@definitionTypes.Count()</div>
+                        <div class="ps-stat-label">Definition Types</div>
+                    </div>
+                    <div class="ps-stat-item">
+                        <div class="ps-stat-number" id="avgTemperature">
+                            @{
+                                var avgTemp = Model.Where(m => double.TryParse(m.Temperature, out _))
+                                                  .Average(m => double.Parse(m.Temperature));
+                            }
+                            @avgTemp.ToString("F1")
+                        </div>
+                        <div class="ps-stat-label">Avg Temperature</div>
+                    </div>
+                    <div class="ps-stat-item">
+                        <div class="ps-stat-number" id="visibleVariants">@Model.Count()</div>
+                        <div class="ps-stat-label">Visible Results</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Variants Grid (matching Explorer's spark grid) -->
+            <div class="ps-spark-grid" id="variantGrid">
+                @foreach (var definition in Model)
+                {
+                    var sparkIcon = definition.OutputType switch 
+                    {
+                        OutputType.Markdown => "bi bi-markdown",
+                        OutputType.JSON => "bi bi-code-slash",
+                        OutputType.HTML => "bi bi-filetype-html",
+                        OutputType.Text => "bi bi-file-earmark-text",
+                        _ => "bi bi-gear"
+                    };
+                    var outputTypeClass = $"ps-output-type-{definition.OutputType.ToString().ToLower()}";
+
+                    <div class="ps-spark-card " 
+                         data-definitiontype="@definition.DefinitionType"
+                         data-name="@definition.Name.ToLower()"
+                         data-description="@definition.Description.ToLower()"
+                         data-created="@definition.Created.ToString("yyyy-MM-dd")"
+                         data-temperature="@definition.Temperature">
+                        
+                        <div class="ps-spark-card-header">
+                            <h3 class="ps-spark-card-title">
+                                <i class="@sparkIcon"></i>
+                                @definition.Name
+                            </h3>
+                        </div>
+
+                        <div class="ps-spark-card-body">
+                            <p class="ps-spark-card-description">@definition.Description</p>
+                            
+                            <div class="ps-spark-stats">
+                                <div class="ps-spark-stat">
+                                    <i class="bi bi-thermometer-half text-primary"></i>
+                                    <span>Temp: @definition.Temperature</span>
+                                </div>
+                                <div class="ps-spark-stat">
+                                    <i class="bi bi-calendar text-muted"></i>
+                                    <span title="@definition.Created.ToString("yyyy-MM-dd HH:mm")">
+                                        @definition.Created.ToString("MMM dd")
+                                    </span>
+                                </div>
+                                <div class="ps-spark-stat">
+                                    <i class="bi bi-gear-wide-connected text-info"></i>
+                                    <span>@definition.Model</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="ps-output-type-badge @outputTypeClass">
+                                    <i class="@sparkIcon"></i>
+                                    @definition.OutputType
+                                </span>
+                                
+                                <div class="ps-spark-actions">
+                                    <a href="/PromptSpark/chatcompletion/@definition.DefinitionId/@definition.Slug" 
+                                       class="btn ps-btn-spark ps-btn-spark-primary btn-sm">
+                                        <i class="bi bi-chat-dots me-1"></i>Start Chat
+                                    </a>
+                                    <a href="@Url.Action("Details", "Explorer", new { id = definition.DefinitionType })" 
+                                       class="btn ps-btn-spark ps-btn-spark-outline btn-sm"
+                                       title="View in Explorer">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Empty State (matching Explorer) -->
+            <div id="emptyState" class="ps-empty-state d-none">
+                <div class="ps-empty-state-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+                <h3>No AI variants found</h3>
+                <p>Try adjusting your search criteria or filters to find what you're looking for.</p>
+                <button class="btn ps-btn-spark ps-btn-spark-primary" id="resetFilters">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Reset Filters
+                </button>
+            </div>
+        }
+
+        <!-- Navigation Section (matching Explorer pattern) -->
+        <div class="ps-search-container  animate__delay-4s mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="mb-3">
+                        <i class="bi bi-compass me-2"></i>
+                        Navigation
+                    </h3>
+                    <div class="ps-filter-pills">
+                        <a href="@Url.Action("Index", "Explorer")" class="ps-filter-pill">
+                            <i class="bi bi-house me-1"></i>Back to Explorer
+                        </a>
+                        <a href="@Url.Action("Index", "Home")" class="ps-filter-pill">
+                            <i class="bi bi-rocket-takeoff me-1"></i>PromptSpark Home
+                        </a>
+                        <a href="@Url.Action("LearnMore", "Home")" class="ps-filter-pill">
+                            <i class="bi bi-mortarboard me-1"></i>Learn More
+                        </a>
+                        <a href="@Url.Action("Index", "Workflow")" class="ps-filter-pill">
+                            <i class="bi bi-chat-dots me-1"></i>Workflow Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Information (using Explorer's card style) -->
+        <div class="ps-spark-grid  animate__delay-3s">
+            <!-- ChatCompletion Features Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-lightning-charge"></i>
+                        Real-Time Chat
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Experience instant AI responses with SignalR-powered real-time communication for seamless conversations.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-wifi text-success"></i>
+                            <span>WebSocket powered</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-clock text-primary"></i>
+                            <span>Low latency</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge ps-output-type-other">
+                            <i class="bi bi-lightning-charge"></i>
+                            Real-Time
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Variants Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-cpu"></i>
+                        Multiple AI Models
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Choose from various AI models and configurations optimized for different conversation styles and use cases.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-gear-wide-connected text-info"></i>
+                            <span>@Model.Select(m => m.Model).Distinct().Count() models</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-sliders text-warning"></i>
+                            <span>Configurable</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge ps-output-type-json">
+                            <i class="bi bi-cpu"></i>
+                            AI Powered
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Card -->
+            <div class="ps-spark-card">
+                <div class="ps-spark-card-header">
+                    <h3 class="ps-spark-card-title">
+                        <i class="bi bi-graph-up"></i>
+                        Performance Tracking
+                    </h3>
+                </div>
+                <div class="ps-spark-card-body">
+                    <p class="ps-spark-card-description">
+                        Monitor conversation metrics, response times, and AI performance with comprehensive analytics.
+                    </p>
+                    <div class="ps-spark-stats">
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-stopwatch text-success"></i>
+                            <span>Response timing</span>
+                        </div>
+                        <div class="ps-spark-stat">
+                            <i class="bi bi-bar-chart text-primary"></i>
+                            <span>Analytics</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="ps-output-type-badge ps-output-type-text">
+                            <i class="bi bi-graph-up"></i>
+                            Analytics
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        class VariantSelector {
+            constructor() {
+                this.searchInput = document.getElementById('variantSearch');
+                this.variantGrid = document.getElementById('variantGrid');
+                this.emptyState = document.getElementById('emptyState');
+                this.filterPills = document.querySelectorAll('.ps-filter-pill');
+                this.variantCards = document.querySelectorAll('.ps-spark-card');
+                this.visibleCounter = document.getElementById('visibleVariants');
+                
+                this.currentFilter = 'all';
+                this.currentSearch = '';
+                
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.updateVisibleCount();
+            }
+
+            bindEvents() {
+                // Search functionality
+                this.searchInput.addEventListener('input', this.debounce((e) => {
+                    this.currentSearch = e.target.value.toLowerCase();
+                    this.filterAndSearch();
+                }, 300));
+
+                // Clear search
+                document.getElementById('clearSearch').addEventListener('click', () => {
+                    this.searchInput.value = '';
+                    this.currentSearch = '';
+                    this.filterAndSearch();
+                    this.searchInput.focus();
+                });
+
+                // Filter pills
+                this.filterPills.forEach(pill => {
+                    pill.addEventListener('click', (e) => {
+                        // Skip if it's a navigation link
+                        if (pill.getAttribute('href')) return;
+                        
+                        e.preventDefault();
+                        this.setActiveFilter(pill);
+                        this.currentFilter = pill.dataset.filter;
+                        this.filterAndSearch();
+                    });
+                });
+
+                // Reset filters
+                document.getElementById('resetFilters')?.addEventListener('click', () => {
+                    this.resetFilters();
+                });
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey && e.key === 'k') {
+                        e.preventDefault();
+                        this.searchInput.focus();
+                    }
+                });
+            }
+
+            setActiveFilter(activePill) {
+                // Only set active on filter pills, not navigation pills
+                this.filterPills.forEach(pill => {
+                    if (!pill.getAttribute('href')) {
+                        pill.classList.remove('active');
+                    }
+                });
+                activePill.classList.add('active');
+            }
+
+            filterAndSearch() {
+                let visibleCount = 0;
+                const recentThreshold = new Date();
+                recentThreshold.setDate(recentThreshold.getDate() - 30);
+
+                this.variantCards.forEach(card => {
+                    const definitionType = card.dataset.definitiontype;
+                    const name = card.dataset.name;
+                    const description = card.dataset.description;
+                    const created = new Date(card.dataset.created);
+                    
+                    // Apply filter
+                    let matchesFilter = true;
+                    if (this.currentFilter !== 'all') {
+                        if (this.currentFilter === 'recent') {
+                          matchesFilter = created >= recentThreshold;
+                        } else {
+                          matchesFilter = definitionType === this.currentFilter;
+                        }
+                    }
+
+                    // Apply search
+                    let matchesSearch = true;
+                    if (this.currentSearch) {
+                        matchesSearch = name.includes(this.currentSearch) || 
+                                      description.includes(this.currentSearch) ||
+                                      definitionType.toLowerCase().includes(this.currentSearch);
+                    }
+
+                    const shouldShow = matchesFilter && matchesSearch;
+                    
+                    if (shouldShow) {
+                        card.style.display = 'block';
+                        card.classList.add('animate__fadeInUp');
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                        card.classList.remove('animate__fadeInUp');
+                    }
+                });
+
+                this.updateVisibleCount(visibleCount);
+                this.toggleEmptyState(visibleCount === 0);
+            }
+
+            updateVisibleCount(count = null) {
+                if (count === null) {
+                    count = Array.from(this.variantCards).filter(card => 
+                        card.style.display !== 'none'
+                    ).length;
+                }
+                this.visibleCounter.textContent = count;
+            }
+
+            toggleEmptyState(show) {
+                if (show) {
+                    this.variantGrid.classList.add('d-none');
+                    this.emptyState.classList.remove('d-none');
+                } else {
+                    this.variantGrid.classList.remove('d-none');
+                    this.emptyState.classList.add('d-none');
+                }
+            }
+
+            resetFilters() {
+                this.searchInput.value = '';
+                this.currentSearch = '';
+                this.currentFilter = 'all';
+                this.setActiveFilter(document.querySelector('.ps-filter-pill[data-filter="all"]'));
+                this.filterAndSearch();
+            }
+
+            debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new VariantSelector();
+
+            // Add loading states for card interactions
+            document.querySelectorAll('.ps-spark-card a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('/PromptSpark/chatcompletion/')) {
+                        const card = this.closest('.ps-spark-card');
+                        card.style.opacity = '0.6';
+                        card.style.pointerEvents = 'none';
+                    }
+                });
+            });
+
+            // Initialize tooltips
+            const tooltips = document.querySelectorAll('[title]');
+            tooltips.forEach(element => {
+                new bootstrap.Tooltip(element);
+            });
+        });
+    </script>
+}

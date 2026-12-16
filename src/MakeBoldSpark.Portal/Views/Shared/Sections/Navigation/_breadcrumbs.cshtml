@@ -1,0 +1,62 @@
+@using WebSpark.Portal.Services.Seo
+@inject INavigationMetadataService NavMeta
+@{
+    var path = ViewContext.HttpContext.Request.Path.Value ?? "/";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    
+    // Skip breadcrumbs on home page
+    var isHomePage = string.IsNullOrEmpty(area) && controller == "Home" && action == "Index";
+    if (isHomePage || path == "/")
+    {
+        return;
+    }
+    
+    // Build breadcrumb items
+    var breadcrumbs = new List<(string Name, string Url)>
+    {
+        ("Home", "/")
+    };
+    
+    if (!string.IsNullOrEmpty(path) && path != "/")
+    {
+        var segments = path.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+        var currentPath = "";
+        
+        for (int i = 0; i < segments.Length; i++)
+        {
+            currentPath += "/" + segments[i];
+            var metadata = NavMeta.TryMatch(currentPath);
+            var name = metadata.title ?? segments[i];
+            
+            // Don't make the last item a link (current page)
+            var url = (i == segments.Length - 1) ? string.Empty : currentPath;
+            breadcrumbs.Add((name, url));
+        }
+    }
+}
+
+@if (breadcrumbs.Count > 1)
+{
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            @for (int i = 0; i < breadcrumbs.Count; i++)
+            {
+                var (name, url) = breadcrumbs[i];
+                var isLast = i == breadcrumbs.Count - 1;
+                
+                <li class="breadcrumb-item@(isLast ? " active" : "")" @(isLast ? Html.Raw("aria-current=\"page\"") : null)>
+                    @if (!isLast && !string.IsNullOrEmpty(url))
+                    {
+                        <a href="@url">@name</a>
+                    }
+                    else
+                    {
+                        @name
+                    }
+                </li>
+            }
+        </ol>
+    </nav>
+}

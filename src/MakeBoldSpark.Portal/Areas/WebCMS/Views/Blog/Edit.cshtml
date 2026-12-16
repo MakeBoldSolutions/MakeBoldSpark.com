@@ -1,0 +1,210 @@
+@model MakeBoldSpark.Core.Models.BlogItem
+@{
+    ViewData["Title"] = "Edit Blog Settings";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Blog</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Edit Settings</li>
+                </ol>
+            </nav>
+            
+            <h1 class="site-cms-title">
+                <i class="bi bi-pencil-square text-primary me-2"></i>
+                Edit Blog Settings
+            </h1>
+            <p class="lead">Configure your blog's appearance, behavior, and content settings</p>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Blog Settings Form -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-gear text-primary me-2"></i>
+                        Blog Configuration
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="mb-4">
+                            <label asp-for="Title" class="form-label fw-bold">Blog Title</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter your blog title">
+                            <div class="form-text">The main title of your blog that appears in headers and navigation</div>
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-bold">Blog Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter a brief description of your blog"></textarea>
+                            <div class="form-text">A short description that explains what your blog is about</div>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Theme" class="form-label fw-bold">Theme</label>
+                                <select asp-for="Theme" class="form-select">
+                                    <option value="standard">Standard</option>
+                                    <option value="mom">Mechanics of Motherhood</option>
+                                    <option value="tech">Tech Blog</option>
+                                    <option value="minimal">Minimal</option>
+                                </select>
+                                <div class="form-text">Choose the visual theme for your blog</div>
+                                <span asp-validation-for="Theme" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ItemsPerPage" class="form-label fw-bold">Posts Per Page</label>
+                                <input asp-for="ItemsPerPage" class="form-control" type="number" min="1" max="50" value="@(Model.ItemsPerPage == 0 ? 10 : Model.ItemsPerPage)">
+                                <div class="form-text">Number of posts to display per page</div>
+                                <span asp-validation-for="ItemsPerPage" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input asp-for="IncludeFeatured" class="form-check-input" type="checkbox">
+                                <label asp-for="IncludeFeatured" class="form-check-label fw-bold">
+                                    Include Featured Posts
+                                </label>
+                                <div class="form-text">Allow posts to be marked as featured for special display</div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Cover" class="form-label fw-bold">Cover Image URL</label>
+                                <input asp-for="Cover" class="form-control" placeholder="https://example.com/cover.jpg">
+                                <div class="form-text">URL of the main cover image for your blog</div>
+                                <span asp-validation-for="Cover" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Logo" class="form-label fw-bold">Logo URL</label>
+                                <input asp-for="Logo" class="form-control" placeholder="https://example.com/logo.png">
+                                <div class="form-text">URL of your blog's logo image</div>
+                                <span asp-validation-for="Logo" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="HeaderScript" class="form-label fw-bold">Header Script</label>
+                            <textarea asp-for="HeaderScript" class="form-control" rows="4" placeholder="<!-- Custom HTML/JavaScript for the header -->"></textarea>
+                            <div class="form-text">Custom HTML or JavaScript to include in the header (analytics, etc.)</div>
+                            <span asp-validation-for="HeaderScript" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="FooterScript" class="form-label fw-bold">Footer Script</label>
+                            <textarea asp-for="FooterScript" class="form-control" rows="4" placeholder="<!-- Custom HTML/JavaScript for the footer -->"></textarea>
+                            <div class="form-text">Custom HTML or JavaScript to include in the footer</div>
+                            <span asp-validation-for="FooterScript" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-1"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-info-circle text-info me-2"></i>
+                        Preview
+                    </h6>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.Cover))
+                    {
+                        <img src="@Model.Cover" alt="Blog Cover" class="img-fluid rounded mb-3" />
+                    }
+                    else
+                    {
+                        <div class="bg-light rounded d-flex align-items-center justify-content-center mb-3" style="height: 150px;">
+                            <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                        </div>
+                    }
+                    
+                    <h5>@(string.IsNullOrEmpty(Model.Title) ? "Blog Title" : Model.Title)</h5>
+                    <p class="text-muted">@(string.IsNullOrEmpty(Model.Description) ? "Blog description will appear here..." : Model.Description)</p>
+                    
+                    <div class="small">
+                        <strong>Theme:</strong> @(string.IsNullOrEmpty(Model.Theme) ? "standard" : Model.Theme)<br>
+                        <strong>Posts per page:</strong> @(Model.ItemsPerPage == 0 ? 10 : Model.ItemsPerPage)<br>
+                        <strong>Featured posts:</strong> @(Model.IncludeFeatured ? "Enabled" : "Disabled")
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-lightbulb text-warning me-2"></i>
+                        Quick Tips
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>Choose a descriptive title that reflects your blog's content</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>Keep your description under 160 characters for better SEO</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>Use high-quality images for cover and logo (at least 800px wide)</small>
+                        </li>
+                        <li class="mb-0">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            <small>Test custom scripts thoroughly before adding to header/footer</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

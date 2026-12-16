@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile and render the production Razor files in place; never maintain view copies. -->
+    <Content Include="../../../src/MakeBoldSpark.Portal/Areas/PromptSpark/Views/**/*.cshtml"
+             Link="Areas/PromptSpark/Views/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="../../../src/MakeBoldSpark.Portal/Views/Shared/_AntiforgeryAjax.cshtml" Link="Views/Shared/_AntiforgeryAjax.cshtml" />
+    <Compile Include="../../../src/MakeBoldSpark.Portal/ModuleNavigation.cs" Link="LinkedModels/ModuleNavigation.cs" />
+    <!-- Use the authentic DTO source files available in this partial export. -->
+    <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionDto.cs" Link="LinkedModels/DefinitionDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/AiWorkload.cs" Link="LinkedModels/AiWorkload.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/OpenAI/DefinitionModelCheck.cs" Link="LinkedModels/DefinitionModelCheck.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/OpenAI/OpenAIModelOptions.cs" Link="LinkedModels/OpenAIModelOptions.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/OpenAI/ResolvedModelSettings.cs" Link="LinkedModels/ResolvedModelSettings.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Service/IModelProfileResolver.cs" Link="LinkedModels/IModelProfileResolver.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionResponseDto.cs" Link="LinkedModels/DefinitionResponseDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/DefinitionTypeDto.cs" Link="LinkedModels/DefinitionTypeDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Models/UserPromptDto.cs" Link="LinkedModels/UserPromptDto.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/PromptSparkChat/Workflow.cs" Link="LinkedModels/Workflow.cs" />
+    <Compile Include="../../../src/PromptSpark.Domain/Service/IResponseService.cs" Link="LinkedModels/IResponseService.cs" />
+    <Compile Include="../../../src/MakeBoldSpark.Core/Models/ApplicationStatus.cs" Link="LinkedModels/ApplicationStatus.cs" />
+    <Compile Include="../../../src/MakeBoldSpark.Core/Models/ViewModels/ErrorViewModel.cs" Link="LinkedModels/ErrorViewModel.cs" />
+  </ItemGroup>
+</Project>

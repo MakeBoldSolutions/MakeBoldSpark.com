@@ -1,0 +1,345 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * PromptSpark Create Form Styles                             * *
+// * * Form styling for creating new prompts with validation      * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Create Header Section                                      * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-create-header {
+    background: var(--ps-primary-gradient);
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    border-radius: 0 0 var(--ps-border-radius-lg) var(--ps-border-radius-lg);
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Form Container and Structure                               * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-form-container {
+    background: white;
+    border-radius: var(--ps-border-radius);
+    box-shadow: var(--ps-shadow-md);
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+    margin-bottom: 2rem; // Add spacing from footer
+}
+
+.ps-form-header {
+    background: linear-gradient(135deg, #f1ece5 0%, #e3dcd1 100%);
+    padding: 2rem;
+    text-align: center;
+}
+
+.ps-form-body {
+    padding: 2rem;
+}
+
+.ps-form-group {
+    margin-bottom: 2rem;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Form Elements Styling                                      * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-form-label {
+    font-weight: 600;
+    color: #3a3a36;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ps-form-control, 
+.ps-form-select {
+    border: 2px solid #e3dcd1;
+    border-radius: var(--ps-border-radius-sm);
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    transition: var(--ps-transition);
+
+    &:focus {
+        border-color: #982407;
+        box-shadow: 0 0 0 0.2rem rgba(152, 36, 7, 0.25);
+    }
+
+    &.is-invalid {
+        border-color: #b3261e;
+    }
+
+    &.is-valid {
+        border-color: #28a745;
+    }
+}
+
+// Textarea specific styles with max-height on mobile
+textarea.ps-form-control,
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+    
+    @media (max-width: 768px) {
+   // Limit textarea height on mobile to prevent excessive growth
+        max-height: 300px;
+     overflow-y: auto;
+        
+        // Ensure smooth scrolling within textarea
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    
+    @media (max-width: 480px) {
+        // Even more restrictive on small phones
+        max-height: 250px;
+  }
+}
+
+// Apply to ALL textareas in PromptSpark area
+.promptspark-explorer textarea,
+.ps-node-editor-form textarea {
+    resize: vertical;
+    min-height: 100px;
+    
+    @media (max-width: 768px) {
+        max-height: 300px;
+        overflow-y: auto;
+     -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    
+    @media (max-width: 480px) {
+        max-height: 250px;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Character Count and Validation                             * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-character-count {
+    font-size: 0.875rem;
+    color: #716e69;
+    text-align: right;
+    margin-top: 0.5rem;
+
+    &.ps-warning {
+     color: #fd7e14;
+    }
+
+    &.ps-danger {
+  color: #b3261e;
+    }
+}
+
+.ps-validation-summary {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 1rem;
+    border-radius: var(--ps-border-radius-sm);
+    margin-bottom: 1.5rem;
+
+    h6 {
+ margin-bottom: 0.5rem;
+    }
+
+    ul {
+     margin-bottom: 0;
+      padding-left: 1.25rem;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Spark Type Preview                                         * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-spark-type-preview {
+    background: #f1ece5;
+    border-radius: var(--ps-border-radius-sm);
+    padding: 1rem;
+    margin-top: 1rem;
+    border: 2px dashed #d8d0c4;
+
+    &.ps-selected {
+        border-color: #982407;
+     background: rgba(152, 36, 7, 0.05);
+    }
+
+    h6 {
+   color: #982407;
+     margin-bottom: 0.5rem;
+    }
+
+    p {
+        margin-bottom: 0;
+     color: #716e69;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Submit Button Styling                                      * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-btn-submit {
+    background: var(--ps-primary-gradient);
+    border: none;
+    border-radius: var(--ps-border-radius-sm);
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    color: white;
+    transition: var(--ps-transition);
+    
+    @media (min-width: 769px) {
+        width: 100%;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+   box-shadow: 0 8px 20px rgba(152, 36, 7, 0.4);
+      color: white;
+    }
+
+    &:disabled {
+opacity: 0.6;
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Help Section Styling                                       * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-form-help {
+    background: #f1ece5;
+    border-radius: var(--ps-border-radius-sm);
+    padding: 1rem;
+    border-left: 4px solid #982407;
+    margin-bottom: 1rem;
+
+    h6 {
+        color: #982407;
+     margin-bottom: 0.5rem;
+    }
+
+    ul {
+        margin-bottom: 0;
+        padding-left: 1.25rem;
+    }
+
+ li {
+        color: #716e69;
+        margin-bottom: 0.25rem;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Responsive Design for Forms                                * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+@media (max-width: 768px) {
+    .ps-create-header {
+        padding: 1.5rem 0;
+    }
+
+    .ps-form-container {
+        margin: 0 1rem;
+        margin-bottom: 12rem; // Increased from 8rem to account for dynamic content
+    }
+
+    .ps-form-header, 
+    .ps-form-body {
+     padding: 1.5rem;
+    }
+
+    .ps-form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    // Ensure button area has extra padding on mobile
+    .d-flex.gap-3.justify-content-end {
+padding-bottom: 2rem;
+    }
+    
+    // Make buttons stack vertically on mobile
+    .d-flex.gap-3.justify-content-end {
+   flex-direction: column;
+        gap: 1rem !important;
+   
+        .btn {
+            width: 100%;
+     }
+    }
+}
+
+@media (max-width: 480px) {
+    .ps-form-header, 
+.ps-form-body {
+    padding: 1rem;
+    }
+
+    .ps-btn-submit {
+        padding: 1rem 1.5rem;
+    }
+ 
+    .ps-form-container {
+      margin-bottom: 15rem; // Increased from 10rem for very long content
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Mobile-Specific Footer Fix     * *
+// * * Ensure content is scrollable and footer doesn't overlap    * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.promptspark-explorer {
+    @media (max-width: 768px) {
+     padding-bottom: 8rem; // Add extra padding to entire page wrapper on mobile
+        min-height: calc(100vh - 200px); // Ensure proper height calculation
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Global Form Container Mobile Fixes  * *
+// * * Apply to all forms in PromptSpark area   * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// Apply to all form containers in PromptSpark
+.ps-node-editor-form,
+form[asp-action="Edit"],
+form[asp-action="Create"] {
+    @media (max-width: 768px) {
+        margin-bottom: 12rem; // Significant bottom margin to prevent footer overlap
+      
+        // Ensure form buttons are accessible
+    .ps-form-actions,
+        .d-flex.gap-3,
+        .btn-group {
+  padding-bottom: 2rem;
+        }
+  }
+    
+    @media (max-width: 480px) {
+        margin-bottom: 15rem; // Even more spacing on very small screens
+    }
+}
+
+// Stack buttons vertically on mobile for better UX
+@media (max-width: 768px) {
+    .ps-form-actions,
+    .d-flex.gap-3.justify-content-end,
+    .ps-button-group {
+  flex-direction: column !important;
+ gap: 1rem !important;
+
+        .btn {
+            width: 100%;
+        }
+    }
+}

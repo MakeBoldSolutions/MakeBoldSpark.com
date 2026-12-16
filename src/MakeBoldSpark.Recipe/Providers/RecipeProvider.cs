@@ -55,12 +55,12 @@ public class RecipeProvider(RecipeDbContext dbContext) : IRecipeService, IDispos
         };
     }
 
-    private RecipeEntity Create(RecipeModel? recipe)
+    private RecipeEntity Create(RecipeModel? recipe, RecipeCategory? resolvedCategory = null, bool categoryLoaded = false)
     {
         if (recipe == null) return new RecipeEntity();
         if (recipe.DomainID == 0) recipe.DomainID = RecipeConstants.INT_MOM_DomainId;
 
-        var category = dbContext.RecipeCategory.FirstOrDefault(w => w.Id == recipe.RecipeCategoryID);
+        var category = categoryLoaded ? resolvedCategory : dbContext.RecipeCategory.FirstOrDefault(w => w.Id == recipe.RecipeCategoryID);
 
         return new RecipeEntity()
         {
@@ -325,6 +325,222 @@ public class RecipeProvider(RecipeDbContext dbContext) : IRecipeService, IDispos
             }
         }
         return GetRecipeCategoryList();
+    }
+
+    private async Task<RecipeEntity> CreateEntityAsync(RecipeModel recipe, CancellationToken ct)
+    {
+        var category = await dbContext.RecipeCategory.FirstOrDefaultAsync(item => item.Id == recipe.RecipeCategoryID, ct);
+        return Create(recipe, category, categoryLoaded: true);
+    }
+
+    public async Task<bool> DeleteAsync(int Id, CancellationToken cancellationToken = default)
+    {
+        var item = await dbContext.Recipe.FirstOrDefaultAsync(w => w.Id == Id, cancellationToken);
+        if (item != null)
+        {
+            dbContext.Recipe.Remove(item);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        return false;
+    }
+
+    public async Task<bool> DeleteAsync(RecipeCategoryModel saveItem, CancellationToken cancellationToken = default)
+    {
+        var item = await dbContext.RecipeCategory.FirstOrDefaultAsync(w => w.Id == saveItem.Id, cancellationToken);
+        if (item != null)
+        {
+            dbContext.RecipeCategory.Remove(item);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        return false;
+    }
+
+    public async Task<IEnumerable<RecipeModel>> GetAsync(CancellationToken cancellationToken = default)
+    {
+        var list = await dbContext.Recipe
+            .AsNoTracking()
+            .Include(r => r.RecipeCategory)
+            .Include(i => i.RecipeImage)
+            .ToListAsync(cancellationToken);
+        return Create(list);
+    }
+
+    public async Task<RecipeModel> GetAsync(int Id, CancellationToken cancellationToken = default)
+    {
+        var recipe = Create(await dbContext.Recipe
+            .AsNoTracking()
+            .Where(w => w.Id == Id)
+            .Include(r => r.RecipeCategory)
+            .FirstOrDefaultAsync(cancellationToken));
+        recipe.RecipeCategories = await dbContext.RecipeCategory
+            .AsNoTracking()
+            .Select(s => new RecipeOptionModel { Value = s.Id.ToString(), Text = s.Name })
+            .ToListAsync(cancellationToken);
+        return recipe;
+    }
+
+    public async Task<RecipeCategoryModel> GetRecipeCategoryByIdAsync(int Id, CancellationToken cancellationToken = default)
+    {
+        return Create(await dbContext.RecipeCategory
+            .AsNoTracking()
+            .Include(i => i.Recipe)
+            .FirstOrDefaultAsync(w => w.Id == Id, cancellationToken), loadRecipes: true);
+    }
+
+    public async Task<List<RecipeCategoryModel>> GetRecipeCategoryListAsync(CancellationToken cancellationToken = default)
+    {
+        return Create(await dbContext.RecipeCategory.AsNoTracking().ToListAsync(cancellationToken));
+    }
+
+    public async Task<List<RecipeImageModel>> GetRecipeImagesAsync(CancellationToken cancellationToken = default)
+    {
+        return Create(await dbContext.RecipeImage.AsNoTracking().Include(i => i.Recipe).ToListAsync(cancellationToken));
+    }
+
+    public async Task<RecipeModel> SaveAsync(RecipeModel? saveItem, CancellationToken cancellationToken = default)
+    {
+        if (saveItem == null) return new RecipeModel();
+        cancellationToken.ThrowIfCancellationRequested();
+        var trackedBefore = dbContext.ChangeTracker.Entries().ToDictionary(x => x.Entity,
+            x => (Values: x.CurrentValues.Clone(), x.State));
+        try
+        {
+        if (saveItem.Id == 0)
+        {
+            var entity = await CreateEntityAsync(saveItem, cancellationToken);
+            dbContext.Recipe.Add(entity);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            saveItem.Id = entity.Id;
+        }
+        else
+        {
+            var entity = await dbContext.Recipe
+                .Where(w => w.Id == saveItem.Id)
+                .Include(i => i.RecipeCategory)
+                .FirstOrDefaultAsync(cancellationToken);
+            if (entity != null)
+            {
+                if (!trackedBefore.ContainsKey(entity))
+                    trackedBefore[entity] = (dbContext.Entry(entity).CurrentValues.Clone(), EntityState.Unchanged);
+                if (entity.RecipeCategory == null || entity.RecipeCategory.Id != saveItem.RecipeCategoryID)
+                {
+                    entity.RecipeCategory = (await dbContext.RecipeCategory
+                        .FirstOrDefaultAsync(w => w.Id == saveItem.RecipeCategoryID, cancellationToken)
+                        ?? entity.RecipeCategory)!;
+                }
+                if (saveItem.Version > 0) dbContext.Entry(entity).Property(x => x.Version).OriginalValue = saveItem.Version;
+                cancellationToken.ThrowIfCancellationRequested();
+                entity.Name = saveItem.Name;
+                entity.AuthorName = saveItem.AuthorNM;
+                entity.Description = saveItem.Description;
+                entity.Ingredients = saveItem.Ingredients;
+                entity.Instructions = saveItem.Instructions;
+                entity.Servings = saveItem.Servings;
+                entity.IsApproved = saveItem.IsApproved;
+                await dbContext.SaveChangesAsync(cancellationToken);
+            }
+        }
+        return await GetAsync(saveItem.Id, cancellationToken);
+        }
+        catch
+        {
+            foreach (var entry in dbContext.ChangeTracker.Entries().ToList())
+            {
+                if (trackedBefore.TryGetValue(entry.Entity, out var original))
+                {
+                    entry.CurrentValues.SetValues(original.Values);
+                    entry.State = original.State;
+                }
+                else entry.State = EntityState.Detached;
+            }
+            throw;
+        }
+    }
+
+    public async Task<IEnumerable<RecipeModel>> SaveAsync(List<RecipeModel>? saveRecipes, CancellationToken cancellationToken = default)
+    {
+        if (saveRecipes == null) return [];
+        var current = await GetAsync(cancellationToken);
+        var categories = await GetRecipeCategoryListAsync(cancellationToken);
+        foreach (var item in saveRecipes)
+        {
+            if (item == null || string.IsNullOrWhiteSpace(item.RecipeCategoryNM)) continue;
+            item.Id = current.FirstOrDefault(w => w.Name == item.Name)?.Id ?? 0;
+            item.RecipeCategoryID = categories.FirstOrDefault(w => w.Name == item.RecipeCategoryNM)?.Id ?? 0;
+            if (item.Id == 0)
+            {
+                var entity = await CreateEntityAsync(item, cancellationToken);
+                entity.UpdatedDate = DateTime.UtcNow;
+                dbContext.Recipe.Add(entity);
+                await dbContext.SaveChangesAsync(cancellationToken);
+                item.Id = entity.Id;
+            }
+            else
+            {
+                var entity = await dbContext.Recipe.FirstOrDefaultAsync(w => w.Id == item.Id, cancellationToken);
+                if (entity != null) await dbContext.SaveChangesAsync(cancellationToken);
+            }
+        }
+        return await GetAsync(cancellationToken);
+    }
+
+    public async Task<RecipeCategoryModel> SaveAsync(RecipeCategoryModel saveItem, CancellationToken cancellationToken = default)
+    {
+        if (saveItem == null) return new RecipeCategoryModel();
+        if (saveItem.Id == 0)
+        {
+            var entity = Create(saveItem);
+            dbContext.RecipeCategory.Add(entity);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            saveItem.Id = entity.Id;
+        }
+        else
+        {
+            var entity = await dbContext.RecipeCategory.FirstOrDefaultAsync(w => w.Id == saveItem.Id, cancellationToken);
+            if (entity != null)
+            {
+                if (saveItem.Version > 0) dbContext.Entry(entity).Property(x => x.Version).OriginalValue = saveItem.Version;
+                entity.Name = saveItem.Name;
+                entity.Comment = saveItem.Description;
+                entity.DisplayOrder = saveItem.DisplayOrder;
+                entity.IsActive = saveItem.IsActive;
+                await dbContext.SaveChangesAsync(cancellationToken);
+            }
+        }
+        return await GetRecipeCategoryByIdAsync(saveItem.Id, cancellationToken);
+    }
+
+    public async Task<List<RecipeCategoryModel>> SaveAsync(List<RecipeCategoryModel>? saveCategories, CancellationToken cancellationToken = default)
+    {
+        if (saveCategories == null) return [];
+        var current = await GetRecipeCategoryListAsync(cancellationToken);
+        foreach (var item in saveCategories)
+        {
+            if (item == null || string.IsNullOrWhiteSpace(item.Name)) continue;
+            item.Id = current.FirstOrDefault(w => w.Name == item.Name)?.Id ?? 0;
+            if (item.Id == 0)
+            {
+                var entity = Create(item);
+                entity.UpdatedDate = DateTime.UtcNow;
+                dbContext.RecipeCategory.Add(entity);
+                await dbContext.SaveChangesAsync(cancellationToken);
+                item.Id = entity.Id;
+            }
+            else
+            {
+                var entity = await dbContext.RecipeCategory.FirstOrDefaultAsync(w => w.Id == item.Id, cancellationToken);
+                if (entity != null)
+                {
+                    entity.Name = item.Name;
+                    entity.Comment = item.Description;
+                    entity.UpdatedDate = DateTime.UtcNow;
+                    await dbContext.SaveChangesAsync(cancellationToken);
+                }
+            }
+        }
+        return await GetRecipeCategoryListAsync(cancellationToken);
     }
 
     protected virtual void Dispose(bool disposing)

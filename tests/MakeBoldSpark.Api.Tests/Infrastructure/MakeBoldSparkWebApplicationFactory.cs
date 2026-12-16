@@ -53,6 +53,10 @@ public class MakeBoldSparkWebApplicationFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
+        var testRoot = Path.Combine(Path.GetTempPath(), "apispark-host-" + Guid.NewGuid().ToString("N"));
+        builder.UseSetting("MakeBoldSpark:LogFilePath", Path.Combine(testRoot, "logs", "test-.txt"));
+        builder.UseSetting("WebSpark:DataRoot", Path.Combine(testRoot, "data"));
+        builder.UseSetting("Jwt:SigningKey", "synthetic-test-signing-key-with-at-least-32-characters");
 
         // DatabaseSetup detects Mode=Memory and uses EnsureCreated() instead of MigrateAsync()
         // for Recipe and MakeBoldSpark contexts, bypassing the legacy migration history bugs.
@@ -60,6 +64,7 @@ public class MakeBoldSparkWebApplicationFactory : WebApplicationFactory<Program>
         {
             config.AddInMemoryCollection(new Dictionary<string, string?>
             {
+                ["Jwt:SigningKey"] = "synthetic-test-signing-key-with-at-least-32-characters",
                 ["ConnectionStrings:DefaultConnection"]  = $"Data Source={_dbName};Mode=Memory;Cache=Shared;",
                 ["ConnectionStrings:RecipeConnection"]   = $"Data Source={_recipeDbName};Mode=Memory;Cache=Shared;",
                 ["ConnectionStrings:MakeBoldSparkConnection"] = $"Data Source={_makeBoldSparkDbName};Mode=Memory;Cache=Shared;",

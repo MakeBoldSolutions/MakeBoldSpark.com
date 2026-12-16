@@ -1,5 +1,7 @@
 # MakeBoldSpark
 
+**WebSpark consolidation:** production administration and every LLM call now belong to this backend. [Ownership, configuration, data preparation and rollback](docs/WEBSPARK-CONSOLIDATION.md). Local changes await production acceptance.
+
 **Live Site**: [makeboldspark.com](https://makeboldspark.com)
 
 MakeBoldSpark is a modular ASP.NET Core backend API platform that consolidates personal and portfolio APIs into a single Azure-hosted backend. It is the API home for Make Bold Solutions and Mark Hazleton projects, keeping public websites static-first while centralizing all API services.

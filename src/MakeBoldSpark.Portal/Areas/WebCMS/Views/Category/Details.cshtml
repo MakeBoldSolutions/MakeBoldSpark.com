@@ -1,0 +1,493 @@
+@model MakeBoldSpark.Core.Models.CategoryItem
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Categories</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@Model.Category</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-tag text-primary me-2"></i>
+                        Category Details
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Information and posts for category: <strong>@Model.Category</strong>
+                    </p>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#editModal">
+                        <i class="bi bi-pencil me-1"></i> Edit
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Category Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-circle text-primary me-2"></i>
+                        Category Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small">Category Name</label>
+                            <p class="fs-4 mb-0 text-primary">
+                                <i class="bi bi-tag me-2"></i>
+                                @Model.Category
+                            </p>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small">Total Posts</label>
+                            <p class="fs-4 mb-0">
+                                <span class="badge bg-info fs-5">@Model.PostCount</span>
+                                <small class="text-muted ms-2">posts in this category</small>
+                            </p>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small">Created Date</label>
+                            <p class="mb-0">@Model.DateCreated.ToString("MMMM dd, yyyy 'at' h:mm tt")</p>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small">Category ID</label>
+                            <p class="mb-0">
+                                <code>#@Model.Id</code>
+                            </p>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-muted small">Description</label>
+                            @if (!string.IsNullOrEmpty(Model.Description))
+                            {
+                                <div class="bg-light p-3 rounded">
+                                    <p class="mb-0">@Model.Description</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="bg-light p-3 rounded">
+                                    <p class="mb-0 text-muted fst-italic">No description provided</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Posts -->
+            <div class="card mb-4" id="category-posts">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0">
+                        <i class="bi bi-file-earmark-text text-success me-2"></i>
+                        Posts in this Category (@Model.PostCount)
+                    </h6>
+                    <a asp-controller="Post" asp-action="Index" asp-route-categoryId="@Model.Id" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-eye me-1"></i> View All
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.PostCount > 0)
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>Status</th>
+                                        <th>Published</th>
+                                        <th>Views</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="posts-table-body">
+                                    <!-- Posts will be loaded via AJAX -->
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <p class="text-muted mt-2">Loading posts...</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-file-earmark-text text-muted" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3">No posts in this category</h5>
+                            <p class="text-muted">This category hasn't been assigned to any posts yet.</p>
+                            <a asp-controller="Post" asp-action="Create" asp-route-categoryId="@Model.Id" class="btn btn-primary">
+                                <i class="bi bi-plus-circle me-1"></i> Create First Post
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-lightning text-warning me-2"></i>
+                        Quick Actions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal">
+                            <i class="bi bi-pencil me-2"></i>
+                            Edit Category
+                        </button>
+                        
+                        <a asp-controller="Post" asp-action="Create" asp-route-categoryId="@Model.Id" class="btn btn-outline-success">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Create New Post
+                        </a>
+                        
+                        <a asp-controller="Post" asp-action="Index" asp-route-categoryId="@Model.Id" class="btn btn-outline-info">
+                            <i class="bi bi-list me-2"></i>
+                            View All Posts
+                        </a>
+                        
+                        <hr />
+                        
+                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                            <i class="bi bi-trash me-2"></i>
+                            Delete Category
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Statistics -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-bar-chart text-info me-2"></i>
+                        Category Statistics
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="fs-3 fw-bold text-primary">@Model.PostCount</div>
+                            <div class="small text-muted">Total Posts</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="fs-3 fw-bold text-success" id="published-count">-</div>
+                            <div class="small text-muted">Published</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 pt-3 border-top">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">Created:</span>
+                            <span class="fw-medium">@Model.DateCreated.ToString("MMM dd, yyyy")</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-1">
+                            <span class="text-muted small">Status:</span>
+                            <span class="fw-medium">
+                                @if (Model.PostCount > 0)
+                                {
+                                    <span class="text-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Empty</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help & Tips -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-question-circle text-info me-2"></i>
+                        Category Management
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Organization:</strong> Categories help organize your blog content
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>SEO Benefits:</strong> Well-organized categories improve search rankings
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>User Experience:</strong> Readers can easily find related content
+                        </li>
+                        <li class="mb-0">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Deletion:</strong> Only empty categories can be safely deleted
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Category Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">
+                    <i class="bi bi-pencil me-2"></i>
+                    Edit Category
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editForm">
+                <div class="modal-body">
+                    <input type="hidden" id="editCategoryId" value="@Model.Id">
+                    
+                    <div class="mb-3">
+                        <label for="editCategoryName" class="form-label fw-bold">Category Name *</label>
+                        <input type="text" class="form-control" id="editCategoryName" value="@Model.Category" maxlength="100" required>
+                        <div class="form-text">The name of the category as it appears to readers</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="editCategoryDescription" class="form-label fw-bold">Description</label>
+                        <textarea class="form-control" id="editCategoryDescription" rows="3" maxlength="500">@Model.Description</textarea>
+                        <div class="form-text">Optional description to help readers understand the category</div>
+                        <div class="d-flex justify-content-end">
+                            <small class="text-muted"><span id="desc-count">@(Model.Description?.Length ?? 0)</span>/500</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger" id="deleteModalLabel">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                @if (Model.PostCount > 0)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Cannot Delete:</strong> This category has <strong>@Model.PostCount posts</strong> associated with it.
+                    </div>
+                    
+                    <p>To delete this category, you must first:</p>
+                    <ul>
+                        <li>Remove this category from all associated posts</li>
+                        <li>Or delete the posts that use this category</li>
+                    </ul>
+                    
+                    <p class="mb-0">
+                        <a asp-controller="Post" asp-action="Index" asp-route-categoryId="@Model.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-list me-1"></i> View Posts in this Category
+                        </a>
+                    </p>
+                }
+                else
+                {
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Warning:</strong> You are about to delete the category <strong>@Model.Category</strong>.
+                    </div>
+                    
+                    <p>This action will:</p>
+                    <ul>
+                        <li>Permanently remove the category</li>
+                        <li>Cannot be undone</li>
+                    </ul>
+                    
+                    <p class="mb-0"><strong>Are you sure you want to proceed?</strong></p>
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                @if (Model.PostCount == 0)
+                {
+                    <button type="button" class="btn btn-danger" onclick="deleteCategory()">
+                        <i class="bi bi-trash me-1"></i> Delete Category
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">
+                        <i class="bi bi-arrow-left me-1"></i> Keep Category
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Load posts for this category
+            if (@Model.PostCount > 0) {
+                loadCategoryPosts();
+            }
+            
+            // Description character counter
+            $('#editCategoryDescription').on('input', function() {
+                var length = $(this).val().length;
+                $('#desc-count').text(length);
+                
+                if (length > 500) {
+                    $('#desc-count').addClass('text-danger');
+                } else if (length > 450) {
+                    $('#desc-count').addClass('text-warning').removeClass('text-danger');
+                } else {
+                    $('#desc-count').removeClass('text-warning text-danger');
+                }
+            });
+            
+            // Edit form submission
+            $('#editForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var categoryData = {
+                    Id: $('#editCategoryId').val(),
+                    Category: $('#editCategoryName').val(),
+                    Description: $('#editCategoryDescription').val()
+                };
+                
+                $.post('@Url.Action("Edit")', {
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
+                    category: categoryData
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        showAlert('success', response.message);
+                        $('#editModal').modal('hide');
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        showAlert('danger', response.message);
+                    }
+                })
+                .fail(function() {
+                    showAlert('danger', 'An error occurred while updating the category.');
+                });
+            });
+            
+            // Auto-dismiss success messages
+            setTimeout(function() {
+                $('.alert-success').fadeOut();
+            }, 5000);
+        });
+        
+        function loadCategoryPosts() {
+            // This would typically load posts via AJAX
+            // For now, we'll show a placeholder
+            setTimeout(function() {
+                $('#posts-table-body').html(`
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Post loading functionality would be implemented here
+                        </td>
+                    </tr>
+                `);
+            }, 1000);
+        }
+        
+        function deleteCategory() {
+            $.post('@Url.Action("Delete")/' + @Model.Id, {
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            })
+            .done(function(response) {
+                if (response.success) {
+                    showAlert('success', response.message);
+                    setTimeout(() => {
+                        window.location.href = '@Url.Action("Index")';
+                    }, 1500);
+                } else {
+                    showAlert('danger', response.message);
+                }
+            })
+            .fail(function() {
+                showAlert('danger', 'An error occurred while deleting the category.');
+            });
+            
+            $('#deleteModal').modal('hide');
+        }
+        
+        function showAlert(type, message) {
+            var alertHtml = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            $('.container-fluid').prepend(alertHtml);
+        }
+    </script>
+}
+

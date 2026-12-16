@@ -1,0 +1,392 @@
+@model MakeBoldSpark.Core.Models.BlogItem
+@{
+    ViewData["Title"] = "Blog Details";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">WebCMS</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Blog</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Details</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="site-cms-title">
+                        <i class="bi bi-journal-text text-primary me-2"></i>
+                        Blog Configuration
+                    </h1>
+                    <p class="text-muted mb-0">
+                        View and manage your blog settings
+                    </p>
+                </div>
+                <div>
+                    <a asp-action="Edit" class="btn btn-outline-primary me-2">
+                        <i class="bi bi-pencil me-1"></i> Edit Settings
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Blog Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-circle text-primary me-2"></i>
+                        Blog Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-muted small">Blog Title</label>
+                                <p class="mb-0 fs-5">@Model.Title</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-muted small">Theme</label>
+                                <p class="mb-0">
+                                    <span class="badge bg-info text-capitalize">@Model.Theme</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-muted small">Description</label>
+                                @if (!string.IsNullOrEmpty(Model.Description))
+                                {
+                                    <p class="mb-0 lead">@Model.Description</p>
+                                }
+                                else
+                                {
+                                    <p class="mb-0 text-muted fst-italic">No description provided</p>
+                                }
+                            </div>
+                        </div>
+                        
+                        @if (!string.IsNullOrEmpty(Model.Logo))
+                        {
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-muted small">Logo</label>
+                                    <div class="border rounded p-3 bg-light d-flex align-items-center">
+                                        <img optimize src="@Model.Logo" alt="Blog Logo for @Model.Title" width="200" height="60" css-class="me-3" lazy="false" responsive="false" use-webp="false">
+                                        <div>
+                                            <p class="mb-1"><code>@Model.Logo</code></p>
+                                            <small class="text-muted">Logo displayed in blog header</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (!string.IsNullOrEmpty(Model.Cover))
+                        {
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-muted small">Cover Image</label>
+                                    <div class="border rounded p-3 bg-light">
+                                        <img optimize src="@Model.Cover" alt="Cover image for @Model.Title blog" width="800" height="400" css-class="img-fluid rounded mb-2" responsive="true" use-webp="true">
+                                        <p class="mb-1"><code>@Model.Cover</code></p>
+                                        <small class="text-muted">Cover image used in blog headers and social sharing</small>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (!string.IsNullOrEmpty(Model.Culture))
+                        {
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-muted small">Culture</label>
+                                    <p class="mb-0">
+                                        <span class="badge bg-info text-capitalize">@Model.Culture</span>
+                                    </p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Settings -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-sliders text-secondary me-2"></i>
+                        Configuration Details
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-muted small">Items per Page</label>
+                                <p class="mb-0">
+                                    <span class="badge bg-secondary fs-6">@Model.ItemsPerPage</span>
+                                    <small class="text-muted ms-2">items displayed per page</small>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-muted small">Include Featured</label>
+                                <p class="mb-0">
+                                    @if (Model.IncludeFeatured)
+                                    {
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-star-fill me-1"></i> Enabled
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            <i class="bi bi-star me-1"></i> Disabled
+                                        </span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-lightning text-warning me-2"></i>
+                        Quick Actions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-action="Edit" class="btn btn-outline-primary">
+                            <i class="bi bi-pencil me-2"></i>
+                            Edit Blog Settings
+                        </a>
+                        
+                        <a asp-controller="Post" asp-action="Create" class="btn btn-outline-success">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Create New Post
+                        </a>
+                        
+                        <a asp-controller="Post" asp-action="Index" class="btn btn-outline-info">
+                            <i class="bi bi-list me-2"></i>
+                            Manage Posts
+                        </a>
+                        
+                        <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-tags me-2"></i>
+                            Manage Categories
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Statistics -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-bar-chart text-info me-2"></i>
+                        Blog Statistics
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <div class="border-end">
+                                <div class="fs-4 fw-bold text-primary">
+                                    @if (ViewData["PostCount"] != null)
+                                    {
+                                        @ViewData["PostCount"]
+                                    }
+                                    else
+                                    {
+                                        <span>0</span>
+                                    }
+                                </div>
+                                <div class="small text-muted">Total Posts</div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="fs-4 fw-bold text-success">@Model.ItemsPerPage</div>
+                            <div class="small text-muted">Per Page</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-3 border-top">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">Theme:</span>
+                            <span class="fw-medium">@Model.Theme</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="text-muted small">Featured Posts:</span>
+                            <span class="fw-medium">
+                                @if (Model.IncludeFeatured)
+                                {
+                                    <span class="text-success">Enabled</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Disabled</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-search text-success me-2"></i>
+                        SEO Information
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="small">
+                        <div class="mb-2">
+                            <span class="text-muted">Title Length:</span>
+                            <span class="ms-2">@Model.Title.Length characters</span>
+                            @if (Model.Title.Length > 60)
+                            {
+                                <span class="badge bg-warning text-dark ms-1">Long</span>
+                            }
+                            else if (Model.Title.Length < 30)
+                            {
+                                <span class="badge bg-info ms-1">Short</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success ms-1">Good</span>
+                            }
+                        </div>
+                        
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            <div class="mb-2">
+                                <span class="text-muted">Description Length:</span>
+                                <span class="ms-2">@Model.Description.Length characters</span>
+                                @if (Model.Description.Length > 160)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">Long</span>
+                                }
+                                else if (Model.Description.Length < 120)
+                                {
+                                    <span class="badge bg-info ms-1">Short</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success ms-1">Good</span>
+                                }
+                            </div>
+                        }
+                        
+                        <div class="mb-2">
+                            <span class="text-muted">Has Logo:</span>
+                            <span class="ms-2">
+                                @if (!string.IsNullOrEmpty(Model.Logo))
+                                {
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span class="text-success">Yes</span>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-x-circle-fill text-danger"></i>
+                                    <span class="text-danger">No</span>
+                                }
+                            </span>
+                        </div>
+                        
+                        <div class="mb-2">
+                            <span class="text-muted">Has Cover Image:</span>
+                            <span class="ms-2">
+                                @if (!string.IsNullOrEmpty(Model.Cover))
+                                {
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span class="text-success">Yes</span>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-x-circle-fill text-danger"></i>
+                                    <span class="text-danger">No</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help & Tips -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-question-circle text-info me-2"></i>
+                        Tips & Help
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Blog Title:</strong> Keep it concise and descriptive
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Description:</strong> Write a compelling summary for SEO
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Logo:</strong> Use high-quality images for better branding
+                        </li>
+                        <li class="mb-0">
+                            <i class="bi bi-lightbulb text-warning me-2"></i>
+                            <strong>Posts per Page:</strong> 5-10 posts work best for most blogs
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss success messages after 5 seconds
+        setTimeout(function() {
+            $('.alert-success').fadeOut();
+        }, 5000);
+    </script>
+}

@@ -1,0 +1,99 @@
+@model string
+
+@{
+    ViewData["Title"] = $"Workflow Explorer - {Model}";
+}
+
+<div class="ps-workspace ps-preview ps-workflow-bar-wide">
+    <partial name="~/Areas/PromptSpark/Views/Workflow/_WorkflowTabs.cshtml" model="@((Model, "Flowchart"))" />
+</div>
+<main class="wf-page"
+      id="workflow-explorer"
+      data-workflow-url="@Url.Action("GetWorkflowData", "Workflow", new { area = "PromptSpark", fileName = Model })"
+      data-file-name="@Model">
+    <div class="wf-topline">
+        <button type="button" class="wf-refresh" id="wf-refresh" aria-label="Refresh workflow data">
+            Refresh data
+        </button>
+    </div>
+
+    <header class="wf-heading">
+        <div class="wf-heading-copy">
+            <span class="wf-kicker" id="wf-filename"></span>
+            <h1 id="wf-workflow-name">Loading conversation map…</h1>
+            <p>Follow the connections. Select any step in the map or index to inspect its question and where each answer leads.</p>
+        </div>
+        <div class="wf-heading-aside">
+            <strong id="wf-question-count">—</strong>
+            <span>Questions in this path</span>
+        </div>
+    </header>
+
+    <div class="wf-meta" id="wf-metadata" aria-label="Workflow metadata" hidden>
+        <span>Workflow ID <b id="wf-workflow-id"></b></span>
+        <span>Start node <b id="wf-start-node"></b></span>
+        <span>Answer connections <b id="wf-answer-count"></b></span>
+        <span>Source file <b id="wf-source-file"></b></span>
+    </div>
+
+    <div class="wf-state" id="wf-state" role="status" aria-live="polite">
+        Loading workflow data…
+    </div>
+    <button type="button" class="wf-retry" id="wf-retry" hidden>Retry loading workflow</button>
+
+    <section class="wf-workspace" id="wf-workspace" aria-label="Workflow conversation map" hidden>
+        <div class="wf-map-area">
+            <div class="wf-panel-header">
+                <div>
+                    <h2>Conversation map</h2>
+                    <span>Scroll to travel through the path · select a step to inspect</span>
+                </div>
+                <div class="wf-map-controls" role="group" aria-label="Map zoom controls">
+                    <button type="button" id="wf-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+                    <button type="button" id="wf-fit" class="wf-fit" aria-label="Fit map to width" title="Fit map to width">Fit</button>
+                    <button type="button" id="wf-reset-zoom" class="wf-reset-zoom" aria-label="Reset zoom to 100%" title="Reset zoom to 100%">Reset</button>
+                    <button type="button" id="wf-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+                </div>
+            </div>
+            <div class="wf-viewport" id="wf-viewport" tabindex="0" aria-label="Scrollable left-to-right workflow graph">
+                <div class="wf-graph-space" id="wf-graph-space">
+                    <div class="wf-canvas" id="wf-canvas"></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="wf-sidebar" aria-label="Workflow step index">
+            <div class="wf-side-section">
+                <span class="wf-side-kicker" id="wf-index-count"></span>
+                <h2>Find a question.</h2>
+                <p>Choose a step here or directly on the map.</p>
+            </div>
+            <label class="wf-search">
+                <span class="wf-search-icon" aria-hidden="true">⌕</span>
+                <span class="wf-visually-hidden">Find a step</span>
+                <input type="search" id="wf-search-steps" placeholder="Find a step…" autocomplete="off">
+            </label>
+            <div class="wf-node-list" id="wf-node-list"></div>
+        </aside>
+    </section>
+
+    <section class="wf-inspector" id="wf-inspector" aria-live="polite" aria-label="Selected step details" hidden>
+        <div class="wf-inspector-intro">
+            <span class="wf-kicker" id="wf-selected-label"></span>
+            <h2 id="wf-selected-question"></h2>
+            <p>The responses at this step determine the next question. Select a response to follow its connection on the map.</p>
+        </div>
+        <div class="wf-inspector-answers">
+            <div class="wf-answer-head" id="wf-answer-heading"></div>
+            <div id="wf-answer-list"></div>
+        </div>
+    </section>
+</main>
+
+@section Styles {
+    <link rel="stylesheet" href="~/portal/css/workflow-explorer.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/portal/js/workflow-explorer.js" asp-append-version="true" defer></script>
+}

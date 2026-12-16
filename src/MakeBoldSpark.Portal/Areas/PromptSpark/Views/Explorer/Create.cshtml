@@ -1,0 +1,317 @@
+@model UserPromptDto
+@using PromptSpark.Domain.Models
+
+@{
+    ViewData["Title"] = "Create New Prompt";
+    ViewData["Description"] = "Create a new prompt to test against AI spark variants and compare responses.";
+    
+    var availableTypes = ViewBag.AvailableTypes as List<string> ?? new List<string>();
+    var selectedType = !string.IsNullOrEmpty(Model.DefinitionType) ? Model.DefinitionType : "Wichita";
+}
+
+@section Styles {
+    <link href="~/portal/dist/css/PromptSpark.min.css" rel="stylesheet" />
+}
+
+<div class="promptspark-explorer ps-workspace ps-preview">
+    <div class="ps-workspace-header ps-page-hero">
+        <div class="ps-page-width ps-workspace-title">
+            <div class="row">
+                <div class="col-12">
+                    <span class="ps-workspace-kicker">PromptSpark</span>
+                    <h1 class="mb-3">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Create New Prompt
+                    </h1>
+                    <p class="lead mb-0">
+                        Design a prompt to test against AI spark variants and compare responses
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ps-page-width ps-workspace-body">
+        <div class="ps-form-container">
+            <div class="ps-form-header">
+                <div class="row">
+                    <div class="col-md-8 mx-auto text-center">
+                        <h3 class="mb-2">Prompt Designer</h3>
+                        <p class="text-muted mb-0">
+                            Create engaging prompts that will be processed by different AI variants
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ps-form-body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="ps-validation-summary">
+                        <h6><i class="bi bi-exclamation-triangle me-2"></i>Please correct the following errors:</h6>
+                        <ul>
+                            @foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@modelError.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <form asp-action="Create" method="post" id="promptForm" novalidate>
+                    @Html.AntiForgeryToken()
+                    
+                    <!-- Spark Type Selection -->
+                    <div class="ps-form-group">
+                        <label asp-for="DefinitionType" class="ps-form-label">
+                            <i class="bi bi-tag"></i>
+                            Spark Type
+                        </label>
+                        <select asp-for="DefinitionType" class="form-select ps-form-select" id="sparkType" required>
+                            <option value="">-- Select a Spark Type --</option>
+                            @foreach (var type in availableTypes.OrderBy(t => t))
+                            {
+                                <option value="@type" selected="@(type == selectedType)">@type</option>
+                            }
+                        </select>
+                        <span asp-validation-for="DefinitionType" class="invalid-feedback"></span>
+                        
+                        <div id="sparkPreview" class="ps-spark-type-preview" style="display: none;">
+                            <h6 class="mb-2">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Spark Information
+                            </h6>
+                            <p id="sparkDescription" class="mb-0 text-muted"></p>
+                        </div>
+                    </div>
+
+                    <!-- User Prompt -->
+                    <div class="ps-form-group">
+                        <label asp-for="UserPrompt" class="ps-form-label">
+                            <i class="bi bi-chat-dots"></i>
+                            Your Prompt
+                        </label>
+                        <textarea asp-for="UserPrompt" 
+                                  class="form-control ps-form-control" 
+                                  id="userPrompt"
+                                  rows="6" 
+                                  placeholder="Enter your prompt here. Be specific and clear about what you want the AI to generate..."
+                                  required
+                                  maxlength="2000"></textarea>
+                        <div class="ps-character-count">
+                            <span id="charCount">0</span> / 2000 characters
+                        </div>
+                        <span asp-validation-for="UserPrompt" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- Expected Response (Optional) -->
+                    <div class="ps-form-group">
+                        <label asp-for="UserExpectedResponse" class="ps-form-label">
+                            <i class="bi bi-bullseye"></i>
+                            Expected Response <span class="text-muted">(Optional)</span>
+                        </label>
+                        <textarea asp-for="UserExpectedResponse" 
+                                  class="form-control ps-form-control" 
+                                  id="expectedResponse"
+                                  rows="4" 
+                                  placeholder="Describe what kind of response you expect (optional). This helps in evaluating the AI responses..."
+                                  maxlength="1000"></textarea>
+                        <div class="ps-character-count">
+                            <span id="expectedCharCount">0</span> / 1000 characters
+                        </div>
+                        <span asp-validation-for="UserExpectedResponse" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- Help Section -->
+                    <div class="ps-form-help">
+                        <h6><i class="bi bi-lightbulb me-1"></i>Prompt Writing Tips</h6>
+                        <ul>
+                            <li>Be specific and clear in your instructions</li>
+                            <li>Include context and examples when helpful</li>
+                            <li>Specify the desired format or style of response</li>
+                            <li>Consider edge cases and potential ambiguities</li>
+                            <li>Test with different spark variants to compare approaches</li>
+                        </ul>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-flex gap-3 justify-content-end ps-button-group">
+                        <a href="@(ViewContext.RouteData.Values["id"] != null ? 
+                            Url.Action("Details", new { id = ViewContext.RouteData.Values["id"] }) : 
+                            Url.Action("Index"))" 
+                           class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-x-lg me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn ps-btn-submit btn-lg" id="submitBtn">
+                            <i class="bi bi-rocket-takeoff me-2"></i>
+                            Create & Test Prompt
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Character counting
+            function updateCharacterCount(textareaId, countId, maxLength) {
+                const textarea = document.getElementById(textareaId);
+                const countElement = document.getElementById(countId);
+                
+                function updateCount() {
+                    const length = textarea.value.length;
+                    countElement.textContent = length;
+                    
+                    // Update styling based on length
+                    const parentElement = countElement.parentElement;
+                    parentElement.classList.remove('ps-warning', 'ps-danger');
+                
+                    if (length > maxLength * 0.9) {
+                        parentElement.classList.add('ps-danger');
+                    } else if (length > maxLength * 0.75) {
+                        parentElement.classList.add('ps-warning');
+                    }
+                }
+                
+                textarea.addEventListener('input', updateCount);
+                updateCount(); // Initial count
+            }
+
+            // Initialize character counters
+            updateCharacterCount('userPrompt', 'charCount', 2000);
+            updateCharacterCount('expectedResponse', 'expectedCharCount', 1000);
+
+            // Spark type selection handling
+            const sparkType = document.getElementById('sparkType');
+            const sparkPreview = document.getElementById('sparkPreview');
+            const sparkDescription = document.getElementById('sparkDescription');
+            
+            // Mock spark descriptions (in real app, these would come from server)
+            const sparkDescriptions = {
+                'Wichita': 'Local expert system providing information about Wichita, Kansas with multiple personality variants.',
+                'Recipe': 'Culinary assistant for creating and modifying recipes with dietary considerations.',
+                'DevOps': 'Technical assistant for DevOps practices, CI/CD, and infrastructure management.',
+                'Marketing': 'Creative marketing assistant for campaigns, content creation, and strategy.',
+                'Legal': 'Legal document assistant for contracts, compliance, and legal research.'
+            };
+
+            sparkType.addEventListener('change', function() {
+                const selectedType = this.value;
+                
+                if (selectedType && sparkDescriptions[selectedType]) {
+                    sparkDescription.textContent = sparkDescriptions[selectedType];
+                    sparkPreview.style.display = 'block';
+                    sparkPreview.classList.add('ps-selected');
+                } else {
+                    sparkPreview.style.display = 'none';
+                    sparkPreview.classList.remove('ps-selected');
+                }
+            });
+
+            // Trigger initial preview if type is pre-selected
+            if (sparkType.value) {
+                sparkType.dispatchEvent(new Event('change'));
+            }
+
+            // Form validation and submission
+            const form = document.getElementById('promptForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            form.addEventListener('submit', function(e) {
+                // Add loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Creating Prompt...';
+                
+                // Form will submit normally, but we show loading state
+                setTimeout(() => {
+                    if (!form.checkValidity()) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="bi bi-rocket-takeoff me-2"></i>Create & Test Prompt';
+                    }
+                }, 100);
+            });
+
+            // Real-time validation
+            const userPromptField = document.getElementById('userPrompt');
+            const sparkTypeField = document.getElementById('sparkType');
+
+            function validateForm() {
+                const isValid = userPromptField.value.trim().length > 0 && 
+                              sparkTypeField.value.length > 0;
+                
+                submitBtn.disabled = !isValid;
+            }
+
+            userPromptField.addEventListener('input', validateForm);
+            sparkTypeField.addEventListener('change', validateForm);
+            
+            // Initial validation
+            validateForm();
+
+            // Auto-resize textareas
+      function autoResize(textarea) {
+// Check if on mobile
+        const isMobile = window.innerWidth <= 768;
+    
+                if (isMobile) {
+  // On mobile, let CSS max-height handle overflow
+  // Don't auto-expand beyond max-height
+         const maxHeight = parseInt(getComputedStyle(textarea).maxHeight);
+  textarea.style.height = 'auto';
+     const newHeight = Math.min(textarea.scrollHeight, maxHeight);
+        textarea.style.height = newHeight + 'px';
+     } else {
+        // On desktop, allow full auto-resize
+textarea.style.height = 'auto';
+           textarea.style.height = textarea.scrollHeight + 'px';
+         }
+    }
+
+  document.querySelectorAll('textarea').forEach(textarea => {
+                textarea.addEventListener('input', () => autoResize(textarea));
+         autoResize(textarea); // Initial resize
+       });
+     
+          // Re-calculate on window resize (orientation change)
+  let resizeTimeout;
+window.addEventListener('resize', function() {
+          clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
+           document.querySelectorAll('textarea').forEach(textarea => {
+          autoResize(textarea);
+      });
+     }, 250);
+        });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Ctrl/Cmd + Enter to submit
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    if (!submitBtn.disabled) {
+                        form.submit();
+                    }
+                }
+                
+                // Escape to cancel
+                if (e.key === 'Escape') {
+                    const cancelBtn = document.querySelector('a.btn-outline-secondary');
+                    if (cancelBtn) {
+                        window.location.href = cancelBtn.href;
+                    }
+                }
+            });
+        });
+    </script>
+}
+
+@section Meta {
+    <meta name="description" content="Create new AI prompts to test against different spark variants and compare responses. Design effective prompts with our intuitive prompt designer.">
+    <meta name="keywords" content="AI Prompt Creation, PromptSpark, Machine Learning, GPT, Prompt Engineering, AI Testing">
+}

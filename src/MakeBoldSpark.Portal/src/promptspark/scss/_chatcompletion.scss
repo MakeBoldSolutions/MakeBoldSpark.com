@@ -1,0 +1,659 @@
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * PromptSpark Chat Completion Interface Styles               * *
+// * * Modern purple theme replacing any orange legacy            * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Chat Interface Container                                    * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-chat-interface {
+    background: var(--ps-gradient-bg);
+    border-radius: var(--ps-radius-2xl);
+    padding: var(--ps-space-6);
+    box-shadow: var(--ps-shadow-base);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M20 20.5V18H18v2.5h-2.5V22H18v2.5h2V22h2.5v-1.5H20z'/%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    > * {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Connection Status and Controls                              * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-connection-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ps-space-3);
+    align-items: center;
+    padding: var(--ps-space-4);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--ps-radius-xl);
+    backdrop-filter: blur(10px);
+    margin-bottom: var(--ps-space-6);
+    border: 1px solid rgba(var(--ps-primary-rgb), 0.2);
+
+    .ps-filter-pill {
+        &.active {
+            background: var(--ps-gradient-primary);
+            color: white;
+            border-color: var(--ps-primary);
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Chat Messages Area                                          * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-chat-messages-area {
+    min-height: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--ps-space-4);
+    background: linear-gradient(180deg, var(--ps-gray-50) 0%, white 100%);
+    border-radius: var(--ps-radius-xl);
+    border: 2px solid rgba(var(--ps-primary-rgb), 0.1);
+    margin-bottom: var(--ps-space-4);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ps-primary) rgba(0, 0, 0, 0.1);
+
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: var(--ps-radius-full);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--ps-gradient-primary);
+        border-radius: var(--ps-radius-full);
+
+        &:hover {
+            background: var(--ps-primary-hover);
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Welcome Message                                             * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-welcome-message {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--ps-radius-xl);
+    border: 1px solid rgba(var(--ps-primary-rgb), 0.2);
+    margin-bottom: var(--ps-space-4);
+    overflow: hidden;
+    box-shadow: var(--ps-shadow-sm);
+
+    .ps-spark-card-header {
+        background: var(--ps-gradient-primary);
+        color: white;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M10 10.5V9H9v1.5H7.5V12H9v1.5h1V12h1.5v-1.5H10z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .ps-spark-card-title {
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    .ps-spark-card-body {
+        padding: var(--ps-space-6);
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Quick Starters                                              * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-quick-starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ps-space-2);
+    margin-top: var(--ps-space-4);
+
+    .ps-filter-pill {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: rgba(var(--ps-primary-rgb), 0.1);
+        border-color: rgba(var(--ps-primary-rgb), 0.3);
+
+        &:hover {
+            background: var(--ps-gradient-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--ps-shadow-base);
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Chat Message Cards                                          * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-chat-message-card {
+    margin-bottom: var(--ps-space-4);
+    border-radius: var(--ps-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--ps-shadow-sm);
+    border: 1px solid var(--ps-gray-200);
+    background: white;
+    transition: var(--ps-transition-base);
+
+    &:hover {
+        box-shadow: var(--ps-shadow-base);
+        transform: translateY(-1px);
+    }
+
+    &.ps-user-message {
+        margin-left: var(--ps-space-8);
+        
+        .ps-spark-card-header {
+            background: var(--ps-gradient-accent);
+            color: white;
+        }
+    }
+
+    &.ps-assistant-message {
+        margin-right: var(--ps-space-8);
+        
+        .ps-spark-card-header {
+            background: var(--ps-gradient-primary);
+            color: white;
+        }
+    }
+
+    &.ps-system-message {
+        background: var(--ps-gray-50);
+        border-color: var(--ps-gray-300);
+        
+        .ps-spark-card-header {
+            background: var(--ps-gray-600);
+            color: white;
+        }
+    }
+
+    .ps-spark-card-header {
+        padding: var(--ps-space-3) var(--ps-space-4);
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M10 10.5V9H9v1.5H7.5V12H9v1.5h1V12h1.5v-1.5H10z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .ps-spark-card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0;
+            font-size: var(--ps-text-sm);
+            font-weight: var(--ps-font-semibold);
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    .ps-spark-card-body {
+        padding: var(--ps-space-4);
+    }
+
+    .ps-message-user {
+        display: flex;
+        align-items: center;
+        gap: var(--ps-space-2);
+
+        i {
+            width: var(--ps-space-5);
+            text-align: center;
+        }
+    }
+
+    .ps-message-time {
+        font-size: var(--ps-text-xs);
+        opacity: 0.8;
+    }
+
+    .ps-message-content {
+        line-height: var(--ps-leading-relaxed);
+        margin-bottom: var(--ps-space-3);
+
+        p {
+            margin-bottom: var(--ps-space-2);
+            
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        code {
+            background: var(--ps-gradient-soft);
+            padding: var(--ps-space-1) var(--ps-space-2);
+            border-radius: var(--ps-radius-sm);
+            font-size: var(--ps-text-sm);
+            border: 1px solid rgba(var(--ps-primary-rgb), 0.2);
+        }
+
+        pre {
+            background: var(--ps-gray-900);
+            color: var(--ps-gray-100);
+            padding: var(--ps-space-3);
+            border-radius: var(--ps-radius-base);
+            overflow-x: auto;
+            margin: var(--ps-space-2) 0;
+
+            code {
+                background: none;
+                border: none;
+                padding: 0;
+                color: inherit;
+            }
+        }
+
+        blockquote {
+            border-left: 4px solid var(--ps-primary);
+            padding-left: var(--ps-space-3);
+            margin: var(--ps-space-2) 0;
+            font-style: italic;
+            background: rgba(var(--ps-primary-rgb), 0.05);
+            border-radius: 0 var(--ps-radius-base) var(--ps-radius-base) 0;
+        }
+    }
+
+    .ps-spark-actions {
+        display: flex;
+        gap: var(--ps-space-2);
+        opacity: 0;
+        transition: var(--ps-transition-base);
+    }
+
+    &:hover .ps-spark-actions {
+        opacity: 1;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Typing Indicator                                            * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--ps-space-3);
+    padding: var(--ps-space-3) var(--ps-space-4);
+    margin-bottom: var(--ps-space-4);
+    background: rgba(var(--ps-primary-rgb), 0.1);
+    border: 1px solid rgba(var(--ps-primary-rgb), 0.3);
+    animation: ps-pulse 1.5s ease-in-out infinite alternate;
+
+    span {
+        font-style: italic;
+        color: var(--ps-primary);
+        font-weight: var(--ps-font-medium);
+    }
+}
+
+.ps-typing-dots {
+    display: flex;
+    gap: var(--ps-space-1);
+
+    span {
+        width: 6px;
+        height: 6px;
+        background: var(--ps-primary);
+        border-radius: var(--ps-radius-full);
+        animation: ps-typing-dot 1.4s ease-in-out infinite both;
+
+        &:nth-child(1) { animation-delay: -0.32s; }
+        &:nth-child(2) { animation-delay: -0.16s; }
+        &:nth-child(3) { animation-delay: 0s; }
+    }
+}
+
+@keyframes ps-typing-dot {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Chat Input Section                                          * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-chat-input-section {
+    .input-group {
+        border-radius: var(--ps-radius-xl);
+        overflow: hidden;
+        box-shadow: var(--ps-shadow-base);
+        border: 2px solid transparent;
+        transition: var(--ps-transition-base);
+
+        &:focus-within {
+            border-color: var(--ps-primary);
+            box-shadow: 0 0 0 4px rgba(var(--ps-primary-rgb), 0.1), var(--ps-shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .input-group-text {
+            background: var(--ps-gradient-primary);
+            color: white;
+            border: none;
+            padding: var(--ps-space-3) var(--ps-space-4);
+        }
+
+        .ps-search-input {
+            border: none;
+            resize: none;
+            min-height: 44px;
+            padding: var(--ps-space-3) var(--ps-space-4);
+            font-size: var(--ps-text-base);
+            line-height: var(--ps-leading-normal);
+
+            &:focus {
+                box-shadow: none;
+                border-color: transparent;
+            }
+
+            &::placeholder {
+                color: var(--ps-gray-400);
+                font-style: italic;
+            }
+        }
+
+        .btn {
+            border: none;
+            padding: var(--ps-space-3) var(--ps-space-4);
+
+            &:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+        }
+    }
+}
+
+.ps-input-hints {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--ps-space-2);
+    padding: 0 var(--ps-space-3);
+    font-size: var(--ps-text-sm);
+    color: var(--ps-gray-500);
+
+    kbd {
+        background: var(--ps-gray-100);
+        color: var(--ps-gray-700);
+        border: 1px solid var(--ps-gray-300);
+        border-radius: var(--ps-radius-sm);
+        padding: var(--ps-space-1) var(--ps-space-2);
+        font-size: var(--ps-text-xs);
+        font-family: var(--ps-font-mono);
+    }
+}
+
+.ps-char-count {
+    font-family: var(--ps-font-mono);
+    font-size: var(--ps-text-xs);
+
+    &.text-warning {
+        color: var(--ps-warning) !important;
+    }
+
+    &.text-danger {
+        color: var(--ps-danger) !important;
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Enhanced Features Section                                   * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-enhanced-features {
+    .ps-filter-pills {
+        .ps-filter-pill {
+            background: rgba(var(--ps-primary-rgb), 0.1);
+            border-color: rgba(var(--ps-primary-rgb), 0.3);
+            color: var(--ps-primary);
+            transition: all 0.3s ease;
+
+            &:hover, &.active {
+                background: var(--ps-gradient-primary);
+                color: white;
+                border-color: var(--ps-primary);
+                transform: translateY(-2px);
+                box-shadow: var(--ps-shadow-base);
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                transform: none;
+                
+                &:hover {
+                    background: rgba(var(--ps-primary-rgb), 0.1);
+                    color: var(--ps-primary);
+                    transform: none;
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Responsive Design                                           * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+@media (max-width: 768px) {
+    .ps-chat-interface {
+        padding: var(--ps-space-4);
+    }
+
+    .ps-connection-status {
+        gap: var(--ps-space-2);
+        padding: var(--ps-space-3);
+        margin-bottom: var(--ps-space-4);
+    }
+
+    .ps-chat-messages-area {
+        min-height: 300px;
+        max-height: 400px;
+        padding: var(--ps-space-3);
+    }
+
+    .ps-chat-message-card {
+        &.ps-user-message {
+            margin-left: var(--ps-space-4);
+        }
+
+        &.ps-assistant-message {
+            margin-right: var(--ps-space-4);
+        }
+
+        .ps-spark-card-header {
+            padding: var(--ps-space-2) var(--ps-space-3);
+        }
+
+        .ps-spark-card-body {
+            padding: var(--ps-space-3);
+        }
+    }
+
+    .ps-quick-starters {
+        gap: var(--ps-space-1);
+        
+        .ps-filter-pill {
+            font-size: var(--ps-text-sm);
+            padding: var(--ps-space-2) var(--ps-space-3);
+        }
+    }
+
+    .ps-input-hints {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ps-space-1);
+    }
+}
+
+@media (max-width: 480px) {
+    .ps-chat-interface {
+        padding: var(--ps-space-3);
+        border-radius: var(--ps-radius-xl);
+    }
+
+    .ps-connection-status {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--ps-space-2);
+    }
+
+    .ps-chat-message-card {
+        margin-left: 0;
+        margin-right: 0;
+
+        .ps-message-content {
+            font-size: var(--ps-text-sm);
+        }
+    }
+
+    .ps-chat-input-section {
+        .input-group {
+            flex-direction: column;
+            
+            .input-group-text {
+                border-radius: var(--ps-radius-base) var(--ps-radius-base) 0 0;
+            }
+
+            .ps-search-input {
+                border-radius: 0;
+            }
+
+            .btn {
+                border-radius: 0 0 var(--ps-radius-base) var(--ps-radius-base);
+            }
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Dark Mode Support                                           * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+@media (prefers-color-scheme: dark) {
+    .ps-chat-interface {
+        background: linear-gradient(135deg, 
+            rgba(var(--ps-primary-rgb), 0.1) 0%, 
+            rgba(var(--ps-secondary-rgb), 0.1) 100%);
+    }
+
+    .ps-chat-messages-area {
+        background: linear-gradient(180deg, var(--ps-gray-800) 0%, var(--ps-gray-900) 100%);
+    }
+
+    .ps-chat-message-card {
+        background: var(--ps-gray-800);
+        border-color: var(--ps-gray-700);
+        color: var(--ps-gray-100);
+
+        .ps-message-content {
+            code {
+                background: var(--ps-gray-700);
+                color: var(--ps-gray-100);
+            }
+        }
+    }
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+// * * Animation Enhancements                                      * *
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+.ps-chat-message-card.animate__fadeInUp {
+    --animate-duration: 0.4s;
+}
+
+// Override any legacy orange styles with purple theme
+.orange, .text-orange, .bg-orange,
+.orange-primary, .orange-secondary,
+.text-orange-500, .bg-orange-500,
+.border-orange, .border-orange-500 {
+    color: var(--ps-primary) !important;
+    background-color: var(--ps-primary) !important;
+    border-color: var(--ps-primary) !important;
+}
+
+// Force purple gradient for any orange gradients
+.gradient-orange, .bg-gradient-orange {
+    background: var(--ps-gradient-primary) !important;
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+    .ps-chat-message-card,
+    .ps-typing-indicator,
+    .ps-quick-starters .ps-filter-pill {
+        animation: none;
+        transition: none;
+    }
+
+    .ps-typing-dots span {
+        animation: none;
+    }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+    .ps-chat-interface,
+    .ps-chat-message-card,
+    .ps-connection-status {
+        border: 2px solid var(--ps-primary);
+    }
+
+    .ps-filter-pill {
+        border-width: 2px;
+    }
+}
