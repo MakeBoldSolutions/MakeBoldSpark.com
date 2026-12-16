@@ -47,12 +47,12 @@ cd MakeBoldSpark
 dotnet run --project src/MakeBoldSpark.Api
 ```
 
-See [quickstart.md](.documentation/specs/001-makeboldspark-foundation/quickstart.md) for full local setup instructions.
+See [architecture.md](.knowledge/system/architecture.md) for hosting and configuration details.
 
 ## Architecture
 
-See [docs/decisions/](docs/decisions/) for Architecture Decision Records.
+See [.knowledge/system/decisions/](.knowledge/system/decisions/) for Architecture Decision Records.
 
 ## Constitution
 
-See [.documentation/memory/constitution.md](.documentation/memory/constitution.md) for non-negotiable project principles.
+See [the constitution](.knowledge/governance/constitution.md) for non-negotiable project principles.

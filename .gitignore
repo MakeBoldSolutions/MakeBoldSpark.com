@@ -456,15 +456,15 @@ data/*.db-wal
 publish/
 
 # Versioned documentation releases are source-controlled records, not build output.
-!.documentation/releases/
-!.documentation/releases/**
+!.knowledge/releases/
+!.knowledge/releases/**
 
 # MakeBoldSpark uses .slnx format (default for .NET 10 dotnet new sln)
 # Do NOT add *.slnx here — it is the canonical solution file
 
 
 # DevSpark — personal overrides (never commit)
-.documentation/*/commands/
+.devspark.work/*/commands/
 
 # Machine-local assistant permissions and preferences
 .claude/settings.local.json
