@@ -14,17 +14,17 @@ The example paths use `C:\websites\makeboldspark`, the data folder named in the 
 |---|---|---|
 | MakeBoldSpark.com (ApiSpark) | `makeboldspark.com` | Publish first, steps 1 to 6 |
 | demo (DemoSite) | `demo.makeboldspark.com` | Publish second, step 7. The live version does not have the demos moved from WebSpark |
-| ShareSmallBiz.com | `sharesmallbiz.com` | Merge `use-apispark`, then publish, step 8 |
+| ShareSmallBiz.com | `sharesmallbiz.com` | Already changed on `main`. Publish last, step 8 |
 | WebSpark | `web.makeboldspark.com` | Nothing to publish. Turn off last, step 9 |
 
-**Published automatically by a push to `main`.** Merging the branch is the deployment, so do not merge until step 6 passes.
+**Published automatically by a push to `main`.** The four sites that used WebSpark already point at ApiSpark (merged December 16, 2026).
 
 | Repo | Site | Host | For this move |
 |---|---|---|---|
-| BootstrapSpark | `bootstrap.makeboldspark.com` | Azure Static Web Apps | Merge `use-apispark`, step 8 |
-| TailwindSpark | `tailwind.makeboldspark.com` | GitHub Pages | Merge `use-apispark`, step 8 |
-| Texecon | `texecon.com` | GitHub Pages | Merge `use-apispark`, step 8 |
-| MechanicsOfMotherhood | `mechanicsofmotherhood.com` | GitHub Pages | Merge `use-apispark`, step 8 |
+| BootstrapSpark | `bootstrap.makeboldspark.com` | Azure Static Web Apps | Merged. Finish in step 8 |
+| TailwindSpark | `tailwind.makeboldspark.com` | GitHub Pages | Merged. Finish in step 8 |
+| Texecon | `texecon.com` | GitHub Pages | Merged. Finish in step 8 |
+| MechanicsOfMotherhood | `mechanicsofmotherhood.com` | GitHub Pages | Merged. Finish in step 8 |
 | SupportSpark | `support.makeboldspark.com` | GitHub Pages | No change needed. It does not use WebSpark |
 | github-stats-spark | `github-stats.makeboldspark.com` | GitHub Pages | No change needed. Publishes on dashboard changes and data updates |
 | NuGet | `nuget.makeboldspark.com` | GitHub Pages | No change needed. Packages are released separately, by version tag |
@@ -39,7 +39,8 @@ This covers the repos involved in the move. The VM also runs other sites, which 
 - [ ] You know where the live app folder and the live database are.
 - [ ] The VM has the .NET 11 runtime: `dotnet --list-runtimes` shows `Microsoft.AspNetCore.App 11.x`. DemoSite already runs on .NET 11 there, so it should. If not, install the .NET 11 Hosting Bundle and restart IIS, which briefly interrupts every site on the VM.
 - [ ] The IIS WebSocket Protocol feature is on. Chat falls back to a slower connection without it.
-- [ ] None of the `use-apispark` site branches have been merged yet.
+- [ ] Publish soon. Until step 6 passes, chat on BootstrapSpark and TailwindSpark does not work, and Texecon and Mechanics of Motherhood show their last saved content.
+- [ ] Do not publish a new ShareSmallBiz.com package until step 6 passes. Its chat now uses ApiSpark.
 
 ## 2. Back up
 
@@ -99,18 +100,20 @@ Needed for specific features:
 | Logs outside the app folder | `MakeBoldSpark__LogFilePath`, such as `C:\websites\makeboldspark\logs\apispark-.txt` |
 
 - [ ] Set a spending limit on the OpenAI account. The daily limits reset whenever the app restarts.
+- [ ] Set the app pool's Enable 32-Bit Applications to False. The package is for 64-bit Windows only.
 - [ ] Set the app pool's Load User Profile to True. Otherwise a restart can sign administrators out.
 
 ## 5. Publish
 
+In PowerShell 7, from the private DemoSite repo:
+
 ```powershell
-git switch main
-git pull
-dotnet publish src/MakeBoldSpark.Api -c Release -o C:\publish\apispark
-Compress-Archive C:\publish\apispark\* C:\publish\ApiSpark.zip
+./eng/publish-vm.ps1 -Site ApiSpark
 ```
 
-- [ ] `C:\publish\apispark` was empty before you published, and contains no `.db` files now.
+This builds the pushed `main` and saves `ApiSpark.zip` in a new dated folder under `C:\publish`. It stops if the package contains a database or is missing files. The same script builds DemoSite and ShareSmallBiz for steps 7 and 8.
+
+- [ ] The script shows `Ready` and CI `passed`, with the commit you expect.
 - [ ] Copy `ApiSpark.zip` to the VM by remote desktop and extract it to a new release folder beside the current one. `web.config` must be at the top of that folder.
 - [ ] Give the site's app pool account read access to the new folder.
 - [ ] Stop the site, point its physical path at the new folder, then start it. Leave the old release folder and the data folders alone.
@@ -143,20 +146,22 @@ The DemoSite repo has its own IIS deployment guide. Use it for the ZIP, release 
 1. In the published folder, run `dotnet MakeBoldSpark.Api.dll new-llm-service-key demosite`. It shows the key once.
 2. Add the two `Llm__ServiceKeys__0__*` values to ApiSpark.
 3. On DemoSite, set `ApiSpark__BaseUrl=https://makeboldspark.com`, `ApiSpark__LlmEnabled=true` and `ApiSpark__IntegrationToken=<the key>`.
-4. Publish the current DemoSite `main` to the VM and restart both sites.
+4. Build DemoSite with `./eng/publish-vm.ps1 -Site DemoSite`, publish it to the VM and restart both sites.
 5. Try a DemoSite chat, and open `https://makeboldspark.com/AsyncSpark`. It should redirect to a working DemoSite page.
 
 ## 8. Move the other sites
 
-Merge one `use-apispark` branch at a time and check that site before starting the next. The first four publish themselves when merged.
+The first four already use ApiSpark. BootstrapSpark and TailwindSpark need no new build. Texecon and Mechanics of Motherhood use saved content, so refresh it with the first two steps below.
 
+- [ ] Mechanics of Motherhood fetches content while building on GitHub, and Cloudflare blocks that today with a 403. In Cloudflare, stop challenging GET requests to `/api/webcms/` and `/api/recipespark/` on `makeboldspark.com`, then rerun the site's deploy workflow.
+- [ ] Texecon's fetch does not run on GitHub, so its builds always use the content saved in the repo. Run `npm run fetch:content` in the Texecon folder on Windows, review the changes, and merge them through a pull request.
 - [ ] Approve any of the 26 unapproved recipes that Mechanics of Motherhood should keep.
 - [ ] Compare the Mark Hazleton page on TexEcon, whose text differed between WebSpark and the local ApiSpark data.
 - [ ] TailwindSpark: chat and weather work.
 - [ ] BootstrapSpark: chat and weather work.
 - [ ] TexEcon: pages and menus are complete.
 - [ ] Mechanics of Motherhood: recipes and categories are complete.
-- [ ] ShareSmallBiz.com: chat works. Publish it to the VM yourself after merging. It still uses .NET 10.
+- [ ] ShareSmallBiz.com: chat works. Build it with `./eng/publish-vm.ps1 -Site ShareSmallBiz` and publish it to the VM yourself. It still uses .NET 10.
 
 ## 9. Before turning WebSpark off
 
