@@ -4,18 +4,18 @@
 
 ## Platform Architecture
 
-MakeBoldSpark is a consolidated backend API platform for small, low-volume personal and portfolio APIs, hosted on Azure App Service Linux B1 and consumed by Azure Static Web Apps clients.
+MakeBoldSpark is a consolidated backend API platform for small, low-volume personal and portfolio APIs, hosted in IIS on a Windows Azure VM and consumed by static clients on Azure Static Web Apps and GitHub Pages.
 
 ### Hosting Model
 
 | Component | Role |
 |---|---|
-| Azure App Service Linux B1 | Single backend API host (`api.markhazleton.com`) |
-| Azure Static Web Apps | Public websites and static clients |
-| SQLite `/home/data/makeboldspark.db` | Default persistent relational data store |
+| IIS on a Windows Azure VM | Single backend API host (`makeboldspark.com`) |
+| Azure Static Web Apps and GitHub Pages | Public websites and static clients |
+| SQLite in a permanent folder on the VM | Default persistent relational data store |
 | Cosmos DB | Selective document-oriented features only |
 | Blob Storage | Backups and exported artifacts |
-| GitHub | Source control, deployment automation, and optional publishing target |
+| GitHub | Source control, build and test checks, and static site publishing |
 
 ### Static-First Client Model
 
@@ -46,10 +46,11 @@ Endpoint → Service → Repository → DbContext
 ### Database Deployment Model
 
 ```text
-/home/site/wwwroot/   — deployed app code (updated by GitHub Actions)
-/home/data/           — persistent SQLite database files (never overwritten by deployment)
-/home/backups/        — local backup staging area
+<release folder>/   — deployed app code, a new folder for each release
+<data folder>/      — persistent SQLite database files, outside every release folder
 ```
+
+The API is published by hand: a publish ZIP is copied to the VM and the IIS site is switched to the new release folder. The data folder is set through server settings. See the [publish checklist](../../docs/PUBLISH-CHECKLIST.md).
 
 First-start behavior: check for database existence, apply migrations if configured, seed only when the target table is empty.
 
@@ -60,9 +61,9 @@ First-start behavior: check for database existence, apply migrations if configur
 - **API Documentation**: OpenAPI / Swagger (development environment only)
 - **Data (default)**: EF Core + SQLite
 - **Data (selective)**: Azure Cosmos DB
-- **Hosting**: Azure App Service Linux B1
-- **Static Clients**: Azure Static Web Apps
-- **CI/CD**: GitHub Actions (build/test on PR; deploy on merge to `main`)
+- **Hosting**: IIS on a Windows Azure VM
+- **Static Clients**: Azure Static Web Apps and GitHub Pages
+- **CI/CD**: GitHub Actions (build and test on PRs and pushes to `main`; the API is deployed by hand)
 - **Testing**: xUnit / NUnit / MSTest with test-first discipline
 - **Scripts**: PowerShell (primary), Bash (cross-platform fallback)
 - **Source Control**: Git / GitHub

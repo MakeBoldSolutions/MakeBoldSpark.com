@@ -11,19 +11,19 @@ source code.
 
 | Environment | URL |
 |---|---|
-| Production | `https://api.markhazleton.com` |
+| Production | `https://makeboldspark.com` |
 | Local dev | `http://localhost:5000` (or whatever port `launchSettings.json` assigns) |
-| API explorer | `https://api.markhazleton.com/api-test-spark/` (all environments) |
+| API explorer | `https://makeboldspark.com/api-test-spark/` (all environments) |
 
 ## CORS
 
 Public (`/api/public/*`) routes are callable cross-origin from any allowed origin.
-Allowed origins are configured in Azure App Service application settings (`AllowedOrigins__0`,
+Allowed origins are configured in the server settings on the Azure VM (`AllowedOrigins__0`,
 `AllowedOrigins__1`, …). In local dev, `http://localhost:5173` and `http://localhost:3000`
 are pre-allowed.
 
 If you are adding a new static site origin, request that `AllowedOrigins__N` be added to the
-Azure App Service settings — source code does not need to change.
+server settings — source code does not need to change.
 
 ## Authentication
 

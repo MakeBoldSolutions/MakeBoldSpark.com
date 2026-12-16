@@ -77,7 +77,7 @@ Manifests from before this change are rejected; create a new preview.
 
 ## Prepare data on copies
 
-Startup migration/seed defaults are false. Deployment must keep data outside the code/publish directory (`/home/data` on the existing Azure host). Publish excludes Data and log directories.
+Startup migration/seed defaults are false. Deployment must keep data outside the code/publish directory (a permanent folder on the Azure VM). Publish excludes Data and log directories.
 
 1. Stop writes to the source during a final snapshot. Take consistent SQLite backups, including all related stores; never copy a live `.db` without accounting for WAL. Keep an immutable rollback snapshot, hashes and row counts.
 2. Work in a new empty staging directory or an offline copy. Do not pass the production directory to the preparation command. Map files using the table below; do not combine stores or attach multiple writers.
