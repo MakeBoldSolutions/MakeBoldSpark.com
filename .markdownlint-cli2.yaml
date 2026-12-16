@@ -7,6 +7,5 @@ globs:
   - "README.md"
   - "CHANGELOG.md"
   - "content/**/*.md"
-  - ".knowledge/**/*.md"
   - "src/**/*.md"
   - "!**/node_modules/**"
