@@ -101,7 +101,7 @@ export interface RecipeOption {
 ## Client Setup
 
 ```typescript
-const API_BASE = import.meta.env.VITE_API_URL ?? 'https://api.markhazleton.com';
+const API_BASE = import.meta.env.VITE_API_URL ?? 'https://makeboldspark.com';
 
 async function apiFetch<T>(
   path: string,

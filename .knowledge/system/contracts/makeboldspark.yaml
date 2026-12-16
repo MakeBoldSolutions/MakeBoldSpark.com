@@ -7,7 +7,7 @@ info:
     Public routes are anonymous. Admin routes require the AdminOnly policy (JWT Bearer, Admin role).
 
 servers:
-  - url: https://api.markhazleton.com
+  - url: https://makeboldspark.com
     description: Production
 
 tags:

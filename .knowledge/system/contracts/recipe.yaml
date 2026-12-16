@@ -5,7 +5,7 @@ info:
   description: Public and publisher-gated endpoints for the MakeBoldSpark Recipe domain.
 
 servers:
-  - url: https://api.markhazleton.com
+  - url: https://makeboldspark.com
     description: Production
 
 tags:

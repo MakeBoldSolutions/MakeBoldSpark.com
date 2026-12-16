@@ -5,18 +5,18 @@ Editors manage memories at `/cms/family-memories`. Public readers receive only p
 ## Integration
 
 Final integration URL on the repository's documented production API host:
-`https://api.markhazleton.com/api/public/family-memories`
+`https://makeboldspark.com/api/public/family-memories`
 
 Deploy this API change before configuring the consumer. This document does not assert the feature is already deployed.
 
 ```dotenv
-VITE_FAMILY_MEMORIES_API_URL=https://api.markhazleton.com/api/public/family-memories
+VITE_FAMILY_MEMORIES_API_URL=https://makeboldspark.com/api/public/family-memories
 ```
 
 This is a **build-time** Vite setting. Changing it requires rebuilding and deploying the consuming frontend. No API key or browser-held secret is needed.
 
 ```sh
-curl -i 'https://api.markhazleton.com/api/public/family-memories' \
+curl -i 'https://makeboldspark.com/api/public/family-memories' \
   -H 'Accept: application/json' -H 'Origin: https://texecon.com'
 ```
 
@@ -55,7 +55,7 @@ Use an existing CMS administrator JWT (`Authorization: Bearer ...`) from the nor
 | DELETE | /api/admin/makeboldspark/family-memories/{id} | 204, no body |
 
 ```sh
-curl -i 'https://api.markhazleton.com/api/admin/makeboldspark/family-memories' \
+curl -i 'https://makeboldspark.com/api/admin/makeboldspark/family-memories' \
   -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' \
   --data '{"personName":"Fictional Contributor","personPronouns":"","relationshipToJared":"Fictional friend","body":"A fictional memory.\n\nAnother paragraph.","sortOrder":10,"isPublished":false}'
 ```

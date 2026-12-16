@@ -207,7 +207,7 @@ export interface MailSetting extends BaseEntity {
 ## Client Setup
 
 ```typescript
-const API_BASE = import.meta.env.VITE_API_URL ?? 'https://api.markhazleton.com';
+const API_BASE = import.meta.env.VITE_API_URL ?? 'https://makeboldspark.com';
 
 class ApiError extends Error {
   constructor(public status: number, public body: string) {
