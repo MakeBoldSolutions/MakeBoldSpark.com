@@ -43,7 +43,8 @@ Set secrets through the deployment's existing protected environment/user-secrets
 | `Llm__ServiceKeys__0__Name`, `__Hash`, `__ExpiresAt` | Callers allowed to use the LLM integration endpoints. Holds the key's SHA-256 hash, never the key; `ExpiresAt` is optional |
 | `Llm__DailyRequestLimit` | Per-process daily attempt budget, default 30 |
 | `Llm__DailyConversationLimit` | Part of that budget available to Conversation prompts, default 20; 0 turns them off |
-| `WebSpark__ChatOrigins__0`, `__1`, ... | Sites whose browser pages may use `/chatHub`; defaults to the BootstrapSpark and TailwindSpark addresses |
+| `WebSpark__ChatOrigins__0`, `__1`, ... | Sites whose browser pages may use `/chatHub`; defaults to the BootstrapSpark, TailwindSpark and ShareSmallBiz addresses. Browser clients must connect with `withCredentials: false` |
+| `OpenWeatherMapApiKey` | Needed by `/api/async-demo/weather/*`, which BootstrapSpark uses in place of WebSpark's weather route |
 | `WebSpark__DataRoot` | Persistent non-public directory for imported stores/workflows/telemetry |
 | `ConnectionStrings__WebSparkIdentity`, `__PromptSpark`, `__TriviaSpark`, `__JShow`, `__RecipeChat` | Imported SQLite store locations |
 | `ConnectionStrings__DefaultConnection`, `__MakeBoldSparkConnection`, `__RecipeConnection` | Existing destination content, CMS and recipe stores |

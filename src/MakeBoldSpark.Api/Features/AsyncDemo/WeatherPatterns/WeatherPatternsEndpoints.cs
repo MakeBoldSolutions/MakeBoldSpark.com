@@ -80,7 +80,8 @@ public static class WeatherPatternsEndpoints
         .Produces(408)
         .Produces(499)
         .Produces(500)
-        .AllowAnonymous();
+        .AllowAnonymous()
+        .RequireCors(WebSpark.Portal.WebSparkModules.PublicReadCorsPolicy); // BootstrapSpark's weather page calls this from the browser.
 
         group.MapGet("/with-retry", async (
             CancellationToken cancellationToken,

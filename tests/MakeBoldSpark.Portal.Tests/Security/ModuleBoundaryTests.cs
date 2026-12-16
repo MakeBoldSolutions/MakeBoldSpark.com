@@ -5,6 +5,7 @@ using MakeBoldSpark.Api.Features.Llm;
 using MakeBoldSpark.Core.Interfaces;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
@@ -76,6 +77,25 @@ public sealed class ModuleBoundaryTests
         using var redirect = await client.GetAsync("/DocSparkViewer?q=weather");
         redirect.StatusCode.Should().Be(HttpStatusCode.PermanentRedirect);
         redirect.Headers.Location!.AbsoluteUri.Should().Be("https://demo.makeboldspark.com/DocSparkViewer?q=weather");
+    }
+
+    /// <summary>These sites moved from WebSpark; uses the shipped settings so a missing address fails here.</summary>
+    [TestMethod]
+    [DataRow("https://bootstrap.makeboldspark.com", true)]
+    [DataRow("https://sharesmallbiz.com", true)]
+    [DataRow("https://www.sharesmallbiz.com", true)]
+    [DataRow("https://unknown.example", false)]
+    public async Task MigratedSites_CanUseChatFromTheBrowser(string origin, bool allowed)
+    {
+        using var factory = new PortalWebApplicationFactory().WithWebHostBuilder(builder => builder.UseEnvironment("Production"));
+        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
+        client.DefaultRequestHeaders.Add("Origin", origin);
+        using var negotiate = await client.PostAsync("/chatHub/negotiate?negotiateVersion=1", null);
+        negotiate.Headers.TryGetValues("Access-Control-Allow-Origin", out var granted);
+        (granted?.Single() == origin).Should().Be(allowed);
+        using var weather = await client.GetAsync("/api/async-demo/weather/with-timeout?location=%20");
+        weather.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        weather.Headers.GetValues("Access-Control-Allow-Origin").Should().Equal("*");
     }
 
     [TestMethod]
