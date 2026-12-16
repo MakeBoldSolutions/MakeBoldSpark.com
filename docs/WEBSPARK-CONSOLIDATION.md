@@ -102,6 +102,8 @@ Identity database records can be preserved. Existing sign-in cookies may be deli
 
 ## Verify and cut over
 
+Follow the [publish checklist](PUBLISH-CHECKLIST.md) for the server settings, data files and checks.
+
 Build/test commands and actual local evidence are recorded in [verification](WEBSPARK-VERIFICATION.md). The separately invoked Razor, response/SQLite and workflow browser harnesses are included in CI. Builds do not require sibling checkouts. `tools/PromptSpark.Recipe.Console` defaults to help; offline `models preview/apply/rollback` stays available. Its `generate-recipe` command uses the authenticated backend HTTP route. `tools/PromptSpark.SchemaTest` generates schemas offline.
 
 Only after staging acceptance: freeze writes, repeat the consistent final data snapshot/reconciliation, configure protected secrets/persistent paths, deploy the candidate, update DemoSite to its narrow integration token, verify routes and actual owner workflows, and switch traffic. Keep the source snapshot/old release until acceptance. Do not run the legacy `publish_all.bat`; it names obsolete projects and destructive filesystem targets.

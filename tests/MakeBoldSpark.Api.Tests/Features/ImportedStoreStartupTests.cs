@@ -75,7 +75,26 @@ public sealed class ImportedStoreStartupTests
         Assert.AreEqual("ExistingUserContent", await query.ExecuteScalarAsync());
     }
 
-    private async Task RunHostAsync(Func<IServiceProvider, Task> verify)
+    [TestMethod]
+    public async Task TriviaShows_ListDatabaseShows_WhenTheJsonFolderIsMissing()
+    {
+        await RunHostAsync(async (services, client) =>
+        {
+            var shows = services.GetRequiredService<JShowDbContext>();
+            shows.JShows.Add(new JShowEntity { Id = "stored-show", Theme = "Stored Show", Description = "Synthetic", AirDate = "2026-01-01" });
+            await shows.SaveChangesAsync();
+            Assert.IsFalse(Directory.Exists(Path.Combine(_directory, "jshow")));
+
+            var response = await client.GetAsync("/TriviaSpark/JShowMain");
+
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            StringAssert.Contains(await response.Content.ReadAsStringAsync(), "Stored Show");
+        });
+    }
+
+    private Task RunHostAsync(Func<IServiceProvider, Task> verify) => RunHostAsync((services, _) => verify(services));
+
+    private async Task RunHostAsync(Func<IServiceProvider, HttpClient, Task> verify)
     {
         var factory = new MakeBoldSparkWebApplicationFactory();
         await factory.InitializeAsync();
@@ -85,7 +104,7 @@ public sealed class ImportedStoreStartupTests
             using var client = host.CreateClient();
             Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/api/health")).StatusCode);
             using var scope = host.Services.CreateScope();
-            await verify(scope.ServiceProvider);
+            await verify(scope.ServiceProvider, client);
         }
         finally { await factory.DisposeAsync(); }
     }

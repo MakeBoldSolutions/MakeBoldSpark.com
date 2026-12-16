@@ -72,7 +72,8 @@ public class JShowService : IJShowService
 
     public async Task<List<JShowVM>> GetJShowsAsync()
     {
-        var files = Directory.GetFiles(_jsonFilePath, "JSHOW_*.json");
+        // The JSON folder only holds shows waiting to be imported, so a site without one still lists its stored shows.
+        string[] files = Directory.Exists(_jsonFilePath) ? Directory.GetFiles(_jsonFilePath, "JSHOW_*.json") : [];
         var jeopardyShows = (await GetAllJShowsAsync()) as List<JShowVM>;
 
         foreach (var file in files)
