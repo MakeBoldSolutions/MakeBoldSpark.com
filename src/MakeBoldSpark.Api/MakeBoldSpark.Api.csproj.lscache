@@ -101,6 +101,7 @@ Features/
   IntegrationToken.cs
   LlmEndpoints.cs
   ProviderExecutionHandler.cs
+  ServiceKeyAuthenticationHandler.cs
  MakeBoldSpark/
   MakeBoldSparkEndpoints.cs
   MakeBoldSparkModels.cs

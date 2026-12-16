@@ -43,6 +43,23 @@ if (args.Length > 0 && args[0] == "prepare-webspark")
     return;
 }
 
+// Prints a new key once. ApiSpark stores only the hash; the caller keeps the key.
+if (args.Length > 0 && args[0] == "new-llm-service-key")
+{
+    if (args.Length is < 2 or > 3 || string.IsNullOrWhiteSpace(args[1]) || args[1].Length > 100)
+        throw new ArgumentException("Usage: new-llm-service-key <service-name> [lifetime-days]");
+    int? days = args.Length == 2 ? null : int.TryParse(args[2], out var value) && value is >= 1 and <= 3650 ? value
+        : throw new ArgumentException("The lifetime must be 1-3650 days.");
+    var key = ServiceKey.Generate();
+    Console.WriteLine("ApiSpark settings (use the next free number if 0 is taken):");
+    Console.WriteLine($"  Llm__ServiceKeys__0__Name={args[1]}");
+    Console.WriteLine($"  Llm__ServiceKeys__0__Hash={ServiceKey.HashOf(key)}");
+    if (days is not null) Console.WriteLine($"  Llm__ServiceKeys__0__ExpiresAt={DateTimeOffset.UtcNow.AddDays(days.Value):yyyy-MM-ddTHH:mm:ssZ}");
+    Console.WriteLine("Caller setting (secret, shown only once):");
+    Console.WriteLine($"  ApiSpark__IntegrationToken={key}");
+    return;
+}
+
 //   dotnet run --project src/MakeBoldSpark.Api -- bootstrap-admin <email> <password> [displayName]
 // Hashes the password with the same PasswordHasher<Author> the login endpoint verifies
 // against, then inserts or updates that Author row with isAdmin = true, and exits — does not

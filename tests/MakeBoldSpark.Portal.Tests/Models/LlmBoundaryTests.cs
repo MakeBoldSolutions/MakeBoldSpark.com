@@ -1,16 +1,14 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Net.Http.Json;
 using System.Security.Claims;
-using System.Text.Encodings.Web;
 using MakeBoldSpark.Api.Features.Llm;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.SemanticKernel;
 using Microsoft.SemanticKernel.ChatCompletion;
 using Microsoft.SemanticKernel.Connectors.OpenAI;
@@ -41,16 +39,14 @@ public sealed class LlmBoundaryTests
             builder.ConfigureTestServices(services =>
             {
                 services.RemoveAll<IModelChatClientFactory>(); services.AddSingleton(modelFactory.Object);
-                services.AddAuthentication(options => { options.DefaultAuthenticateScheme = BoundaryAuth.Name; options.DefaultChallengeScheme = BoundaryAuth.Name; })
-                    .AddScheme<AuthenticationSchemeOptions, BoundaryAuth>(BoundaryAuth.Name, _ => { });
             });
         });
         using var client = factory.CreateClient();
         var body = new { systemPrompt = "Synthetic", messages = new[] { new { role = "user", content = "Hello" } }, model = "caller-must-not-select-this-model" };
         using (var anonymous = await client.PostAsJsonAsync("/api/integrations/llm/v1/chat", body)) anonymous.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
-        client.DefaultRequestHeaders.Add("X-Test-Scope", "different.scope");
+        client.DefaultRequestHeaders.Authorization = new("Bearer", Jwt("different.scope"));
         using (var wrong = await client.PostAsJsonAsync("/api/integrations/llm/v1/chat", body)) wrong.StatusCode.Should().Be(HttpStatusCode.Forbidden);
-        client.DefaultRequestHeaders.Remove("X-Test-Scope"); client.DefaultRequestHeaders.Add("X-Test-Scope", "openid llm.invoke");
+        client.DefaultRequestHeaders.Authorization = new("Bearer", Jwt("openid llm.invoke"));
         using var success = await client.PostAsJsonAsync("/api/integrations/llm/v1/chat", body);
         success.StatusCode.Should().Be(HttpStatusCode.OK);
         observed!.ModelId.Should().Be("gpt-6-luna"); observed.MaxTokens.Should().Be(512); observed.Store.Should().BeFalse();
@@ -102,17 +98,56 @@ public sealed class LlmBoundaryTests
         await call.Should().ThrowAsync<ProviderBudgetExceededException>();
     }
 
-    public sealed class BoundaryAuth(IOptionsMonitor<AuthenticationSchemeOptions> options, ILoggerFactory logger, UrlEncoder encoder)
-        : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
+    /// <summary>The key must keep working past a day, stop when it expires or is removed, and open nothing else.</summary>
+    [TestMethod]
+    public async Task ServiceKey_OpensOnlyTheLlmEndpoints_UntilItExpiresOrIsRemoved()
     {
-        public const string Name = "MigrationBoundary";
-        protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+        var key = ServiceKey.Generate(); var clock = new TestClock();
+        using var factory = new PortalWebApplicationFactory().WithWebHostBuilder(builder =>
         {
-            if (!Request.Headers.TryGetValue("X-Test-Scope", out var scope)) return Task.FromResult(AuthenticateResult.NoResult());
-            var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "offline-integration"), new Claim("scope", scope.ToString())], Name));
-            return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, Name)));
+            builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Llm:ServiceKeys:0:Name"] = "other", ["Llm:ServiceKeys:0:Hash"] = "not-a-hash",
+                ["Llm:ServiceKeys:1:Name"] = "demo", ["Llm:ServiceKeys:1:Hash"] = ServiceKey.HashOf(key),
+                ["Llm:ServiceKeys:1:ExpiresAt"] = clock.Today.AddDays(90).ToString("O")
+            }));
+            builder.ConfigureTestServices(services => { services.RemoveAll<TimeProvider>(); services.AddSingleton<TimeProvider>(clock); });
+        });
+        using var client = factory.CreateClient(new() { AllowAutoRedirect = false });
+        async Task<HttpStatusCode> Chat(string bearer, string path = "/api/integrations/llm/v1/chat")
+        {
+            client.DefaultRequestHeaders.Authorization = new("Bearer", bearer);
+            using var response = await client.PostAsJsonAsync(path, new { prompt = "", systemPrompt = "Synthetic", messages = Array.Empty<object>() });
+            return response.StatusCode;
         }
+
+        // An accepted caller reaches request validation.
+        (await Chat(key)).Should().Be(HttpStatusCode.BadRequest);
+        (await Chat(key, "/api/integrations/llm/v1/recipe")).Should().Be(HttpStatusCode.BadRequest);
+        (await Chat(ServiceKey.Generate())).Should().Be(HttpStatusCode.Unauthorized);
+        (await Chat(ServiceKey.HashOf(key))).Should().Be(HttpStatusCode.Unauthorized, "the stored hash is not a credential");
+        client.DefaultRequestHeaders.Authorization = new("Bearer", key);
+        foreach (var path in new[] { "/api/admin/health/deep", "/PromptSpark" })
+        {
+            using var other = await client.GetAsync(path);
+            other.StatusCode.Should().BeOneOf([HttpStatusCode.Unauthorized, HttpStatusCode.Redirect], path);
+        }
+        using (var write = await client.DeleteAsync("/api/webcms/websites/1")) write.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+
+        clock.Today = clock.Today.AddDays(89);
+        (await Chat(key)).Should().Be(HttpStatusCode.BadRequest);
+        clock.Today = clock.Today.AddDays(1);
+        (await Chat(key)).Should().Be(HttpStatusCode.Unauthorized);
+        factory.Services.GetRequiredService<IConfiguration>()["Llm:ServiceKeys:1:ExpiresAt"] = null;
+        (await Chat(key)).Should().Be(HttpStatusCode.BadRequest, "a key without an expiry date keeps working");
+        factory.Services.GetRequiredService<IConfiguration>()["Llm:ServiceKeys:1:Hash"] = "";
+        (await Chat(key)).Should().Be(HttpStatusCode.Unauthorized);
     }
+
+    private static string Jwt(string scope) => new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(
+        claims: [new Claim("sub", "offline-integration"), new Claim("scope", scope)], expires: DateTime.UtcNow.AddMinutes(5),
+        signingCredentials: new SigningCredentials(new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(
+            "synthetic-portal-signing-key-with-at-least-32-characters")), SecurityAlgorithms.HmacSha256)));
     private sealed class TestClock : TimeProvider
     {
         public DateTimeOffset Today = new(2026, 12, 14, 12, 0, 0, TimeSpan.Zero);

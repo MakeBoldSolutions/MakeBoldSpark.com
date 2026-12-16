@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.SemanticKernel.ChatCompletion;
 using PromptSpark.Domain.Models.OpenAI;
 using PromptSpark.Domain.Service;
@@ -17,7 +19,9 @@ public static class LlmEndpoints
 
     public static IServiceCollection AddLlmIntegration(this IServiceCollection services)
     {
+        services.AddAuthentication().AddScheme<AuthenticationSchemeOptions, ServiceKeyAuthenticationHandler>(ServiceKeyAuthenticationHandler.Scheme, _ => { });
         services.AddAuthorization(options => options.AddPolicy(Policy, policy => policy
+            .AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme, ServiceKeyAuthenticationHandler.Scheme)
             .RequireAuthenticatedUser().RequireAssertion(context => context.User.IsInRole("Admin") ||
                 context.User.FindAll("scope").Any(claim => claim.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries).Contains(Scope)))));
         services.AddSingleton<ProviderExecutionBudget>();

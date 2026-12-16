@@ -17,7 +17,7 @@ DemoSite owns public demonstrations. NuGet owns the existing reusable package su
 | Recipe coaching | `/api/integrations/recipespark/v1/chat/*` | Admin JWT or configured `X-MoM-API-Key`, plus session token for session operations |
 | Coaching hints | `/api/integrations/recipespark/v1/recipes/{id}/chat/hints` | Same integration policy; no shared HTTP response cache |
 | Coaching compatibility | `/api/v1/recipespark/chat/*`, `/api/v1/recipespark/recipes/{id}/chat/hints` | Same protection and session ownership as canonical routes |
-| Model workflow reply | `POST /api/integrations/llm/v1/chat` | Admin JWT or JWT scope `llm.invoke` |
+| Model workflow reply | `POST /api/integrations/llm/v1/chat` | Service key, JWT scope `llm.invoke`, or Admin JWT |
 | Structured recipe generation | `POST /api/integrations/llm/v1/recipe` | Same narrow LLM policy; does not save a recipe |
 | Demo-site chat | `/chatHub` | Anonymous; browsers are limited to `WebSpark:ChatOrigins`. A conversation belongs to the signed-in user, or to the connection for an anonymous visitor |
 | Workflow SignalR | `/promptSparkHub` | Admin Identity cookie; client conversation IDs are scoped to the authenticated owner |
@@ -40,6 +40,7 @@ Set secrets through the deployment's existing protected environment/user-secrets
 | `Llm__Enabled` | Explicit execution opt-in, default false |
 | `OPENAI_API_KEY` | Provider key, ApiSpark only |
 | `OpenAI__Profiles__*` | Backend-owned model profiles and compatibility settings |
+| `Llm__ServiceKeys__0__Name`, `__Hash`, `__ExpiresAt` | Callers allowed to use the LLM integration endpoints. Holds the key's SHA-256 hash, never the key; `ExpiresAt` is optional |
 | `Llm__DailyRequestLimit` | Per-process daily attempt budget, default 30 |
 | `Llm__DailyConversationLimit` | Part of that budget available to Conversation prompts, default 20; 0 turns them off |
 | `WebSpark__ChatOrigins__0`, `__1`, ... | Sites whose browser pages may use `/chatHub`; defaults to the BootstrapSpark and TailwindSpark addresses |
@@ -51,7 +52,13 @@ Set secrets through the deployment's existing protected environment/user-secrets
 | `Identity__Email__SmtpHost`, `__Port`, `__From`, `__Username`, `__Password` | Recovery/confirmation mail with STARTTLS; no development token logging |
 | `DemoSite__BaseUrl` | HTTPS destination for moved demo screens |
 
-For the existing self-signed JWT deployment, the operator command `issue-llm-token <service-name> <lifetime-minutes>` emits a token containing only `llm.invoke`, with a 1–1,440 minute lifetime and no Admin role. Capture it directly in a protected secret mechanism and rotate before expiry. With an external Authority, request the same narrow scope from that authority instead; the command refuses to mint a local substitute. Do not pass an Admin token to DemoSite. DemoSite requires only its backend address and integration token.
+A continuously running caller such as DemoSite uses a service key ([ADR 0019](../.knowledge/system/decisions/0019-llm-service-keys.md)):
+
+1. Run the API with `new-llm-service-key <service-name> [lifetime-days]`. It prints the ApiSpark settings and, once, the key for the caller.
+2. Add the `Llm__ServiceKeys__<number>__*` settings to ApiSpark and the key to the caller as `ApiSpark__IntegrationToken`, then restart both.
+3. To rotate, add a second entry, switch the caller to its key, then remove the first entry. To revoke, remove the entry. Restart ApiSpark if its host does not restart on a settings change.
+
+A key works only on `/api/integrations/llm/v1/*`. Use a JWT for short-lived access. For the existing self-signed JWT deployment, the operator command `issue-llm-token <service-name> <lifetime-minutes>` emits a token containing only `llm.invoke`, with a 1–1,440 minute lifetime and no Admin role. Capture it directly in a protected secret mechanism and rotate before expiry. With an external Authority, request the same narrow scope from that authority instead; the command refuses to mint a local substitute. Do not pass an Admin token to DemoSite. DemoSite requires only its backend address and integration token.
 
 ## Local development stores
 
