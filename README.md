@@ -26,9 +26,9 @@ MakeBoldSpark demonstrates how to host multiple low-volume APIs in a single, cos
 ## Target Runtime
 
 - .NET 11
-- Azure App Service Linux B1
-- SQLite under persistent App Service storage (`/home/data/makeboldspark.db`)
-- Azure Static Web Apps for public clients
+- IIS on a Windows Azure VM, published by hand ([publish checklist](docs/PUBLISH-CHECKLIST.md))
+- SQLite in a permanent folder on the VM, outside the app folder
+- Azure Static Web Apps and GitHub Pages for public clients
 
 ## Route Areas
 
