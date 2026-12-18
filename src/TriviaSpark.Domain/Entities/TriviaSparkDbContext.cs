@@ -9,7 +9,7 @@ public class TriviaSparkDbContextFactory : IDesignTimeDbContextFactory<TriviaSpa
     public TriviaSparkDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<TriviaSparkDbContext>();
-        optionsBuilder.UseSqlite("Data Source=c:\\websites\\WebSpark\\TriviaSpark.db");
+        optionsBuilder.UseSqlite("Data Source=trivia-design.db");
 
         return new TriviaSparkDbContext(optionsBuilder.Options);
     }

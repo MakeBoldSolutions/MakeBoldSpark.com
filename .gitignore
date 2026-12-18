@@ -472,3 +472,6 @@ publish/
 # Runtime state for the imported application modules
 /src/MakeBoldSpark.Api/Data/
 /src/MakeBoldSpark.Api/logs/
+
+# Local runtime data for the C:\NUGET workspace
+/.local/

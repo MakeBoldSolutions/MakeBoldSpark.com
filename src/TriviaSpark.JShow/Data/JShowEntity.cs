@@ -102,7 +102,7 @@ public class JShowDbContextFactory : IDesignTimeDbContextFactory<JShowDbContext>
 
         var connectionStringBuilder = new SqliteConnectionStringBuilder
         {
-            DataSource = "c:\\websites\\WebSpark\\JShow.db"
+            DataSource = "jshow-design.db"
         };
         var connectionString = connectionStringBuilder.ToString();
         Console.WriteLine($"Connection String: {connectionString}"); // Log the connection string

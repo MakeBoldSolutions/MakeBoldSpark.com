@@ -111,7 +111,7 @@ In PowerShell 7, from the private DemoSite repo:
 ./eng/publish-vm.ps1 -Site ApiSpark
 ```
 
-This builds the pushed `main` and saves `ApiSpark.zip` in a new dated folder under `C:\publish`. It stops if the package contains a database or is missing files. The same script builds DemoSite and ShareSmallBiz for steps 7 and 8.
+This builds the pushed `main` and saves `ApiSpark.zip` in a new dated folder under `C:\NUGET\DemoSite\artifacts\vm-publish`. It stops if the package contains a database or is missing files. The same script builds DemoSite and ShareSmallBiz for steps 7 and 8.
 
 - [ ] The script shows `Ready` and CI `passed`, with the commit you expect.
 - [ ] Copy `ApiSpark.zip` to the VM by remote desktop and extract it to a new release folder beside the current one. `web.config` must be at the top of that folder.
