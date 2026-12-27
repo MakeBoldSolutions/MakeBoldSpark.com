@@ -302,6 +302,7 @@ textarea {
 }
 
 .site-footer {
+    height: auto; /* the older rule sets 50px, and longer footer text spilled out */
     position: static !important;
     margin-top: auto;
     padding: 2rem 0 1.5rem !important;

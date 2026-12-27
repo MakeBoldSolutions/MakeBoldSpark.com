@@ -18,7 +18,7 @@
     <meta property="og:title" content="{{ title }}" />
     <meta property="og:description" content="{{ description or summary }}" />
     <title>{{ title }}{% if page.url != "/" %} | Make Bold Spark{% endif %}</title>
-    <link rel="stylesheet" href="/assets/makebold/brand.css" />
+    <link rel="stylesheet" href="{{ '/assets/makebold/brand.css' | versioned }}" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

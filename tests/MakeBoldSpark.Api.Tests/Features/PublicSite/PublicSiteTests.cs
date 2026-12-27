@@ -68,6 +68,27 @@ public sealed class PublicSiteTests
     [TestMethod]
     [DataRow("/")]
     [DataRow("/about/")]
+    [DataRow("/insights/devspark/spec-driven-development-harness/")]
+    [DataRow("/Identity/Account/Login")]
+    [DataRow("/TriviaSpark")]
+    [DataRow("/TriviaSpark/JShowMain")]
+    public async Task EveryLocalStyleScriptAndIcon_Loads(string page)
+    {
+        var html = await _client.GetStringAsync(page);
+        var files = Regex.Matches(html, "<(?:link\\b[^>]*?\\bhref|script\\b[^>]*?\\bsrc)=\"(?<file>/[^/\"][^\"]*\\.(?:css|js|svg|ico|png|webmanifest)(?:\\?[^\"]*)?)\"")
+            .Select(match => WebUtility.HtmlDecode(match.Groups["file"].Value)).Distinct().ToList();
+
+        Assert.IsNotEmpty(files);
+        foreach (var file in files)
+        {
+            using var response = await _client.GetAsync(file);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{page} needs {file}.");
+        }
+    }
+
+    [TestMethod]
+    [DataRow("/")]
+    [DataRow("/about/")]
     [DataRow("/insights/")]
     [DataRow("/subsites.json")]
     [DataRow("/spark-bar.js")]
