@@ -2,7 +2,7 @@ namespace WebSpark.Portal.Utilities;
 
 /// <summary>
 /// The role required to manage websites, menus, recipes, blog content, trivia shows, users and roles.
-/// Self-registration is open, so being signed in is not enough on its own.
+/// Accounts made while registration was open still exist, so being signed in is not enough on its own.
 /// </summary>
 public static class AdminAccess
 {
@@ -29,7 +29,7 @@ public static class AdminAccess
         var user = await users.FindByEmailAsync(email);
         if (user is null)
         {
-            await output.WriteLineAsync($"No account found for '{email}'. Register it first.");
+            await output.WriteLineAsync($"No account found for '{email}'. Set {Authentication.RegistrationFilter.Setting} to true, register the account, then set it back to false.");
             return 1;
         }
 

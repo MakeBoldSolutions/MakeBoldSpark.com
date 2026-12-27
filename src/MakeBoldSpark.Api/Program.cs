@@ -464,7 +464,7 @@ app.MapApiTestSpark(options =>
     {
         Id = "ui-makeboldspark",
         Name = "UI Make Bold Spark",
-        Description = "UI Sample Spark API hosted at ui.makeboldspark.com.",
+        Description = "the UI Sample Spark API",
         RemoteBaseUrl = "https://ui.makeboldspark.com",
         RemoteOpenApiUrl = "https://ui.makeboldspark.com/swagger/v1/swagger.json",
     });

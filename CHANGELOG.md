@@ -4,8 +4,16 @@
 
 ## [Unreleased]
 
+### Security
+
+- **Registration is closed**: The public Register page answered anyone and
+  created an account at once. It now returns 404 unless
+  `WebSpark:AllowRegistration` is `true`. Existing accounts still work, and
+  SupportSpark sign-up is separate and unchanged.
+
 ### Fixed
 
+- **ApiTestSpark cards**: A long address no longer runs past the edge.
 - **Missing Portal styles**: A package built from a fresh clone left out the
   Portal stylesheet and script, so TriviaSpark, PromptSpark and sign-in showed
   plain links. They are now always included, and a missing file fails the build.

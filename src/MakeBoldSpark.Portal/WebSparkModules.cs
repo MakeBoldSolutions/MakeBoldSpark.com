@@ -104,7 +104,14 @@ public static class WebSparkModules
         services.TryAddTransient<IEmailSender, PortalEmailSender>();
         services.AddControllersWithViews(options => options.Conventions.Add(new ManagementConvention()))
             .AddApplicationPart(typeof(WebSparkModules).Assembly);
-        services.AddRazorPages(options => options.Conventions.AuthorizeAreaFolder("Identity", "/Account/Manage", AccountPolicy))
+        services.AddRazorPages(options =>
+            {
+                options.Conventions.AuthorizeAreaFolder("Identity", "/Account/Manage", AccountPolicy);
+                // Every page that can create an account. External sign-in has no provider configured.
+                foreach (var page in new[] { "/Account/Register", "/Account/RegisterConfirmation", "/Account/ExternalLogin" })
+                    options.Conventions.AddAreaPageApplicationModelConvention("Identity", page,
+                        model => model.Filters.Add(new TypeFilterAttribute(typeof(RegistrationFilter))));
+            })
             .AddApplicationPart(typeof(WebSparkModules).Assembly);
         services.AddSignalR().AddJsonProtocol(options => options.PayloadSerializerOptions.PropertyNamingPolicy = null);
 

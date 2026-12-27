@@ -3,7 +3,7 @@ permalink: "/spark-bar.js"
 eleventyExcludeFromCollections: true
 ---
 // The Make Bold Spark family bar. Generated from subsites.json: do not edit.
-// Use:  <script src="https://makeboldspark.com/spark-bar.js" data-site="tailwind" defer></script>
+// Use:  <script src="https://makeboldspark.com/spark-bar.js" data-site="tailwind" async></script>
 // It stores nothing, sends nothing, and leaves the page as it was if it cannot run.
 (() => {
   const family = {{ directory | familyJson | safe }};
@@ -26,7 +26,7 @@ eleventyExcludeFromCollections: true
     : make("a", { href: entry.url, textContent: entry.name });
 
   const css = `
-    :host { all: initial; color-scheme: dark; display: block; position: relative; z-index: 2147483000; font: 500 14px/1.4 "Inter Tight", system-ui, sans-serif; }
+    :host { all: initial; color-scheme: dark; display: block; position: relative; z-index: 1040; font: 500 14px/1.4 "Inter Tight", system-ui, sans-serif; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: underline; }
