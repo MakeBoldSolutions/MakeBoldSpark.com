@@ -30,7 +30,7 @@ All features are specified before they are planned or implemented. Workflow: `/d
 MakeBoldSpark remains one modular ASP.NET Core application, not a collection of microservices or per-API repositories. Multiple small APIs are hosted under one backend via clearly separated route groups and feature folders. Splitting into separate services/repos requires documented justification (scale, security, release cadence, or reliability).
 
 ### VIII. Clear Authorization Boundaries
-All routes fall under a defined authorization category (`/api/public/*` anonymous read-only, `/api/public/auth/*` anonymous credential verification and token issuance only, `/api/admin/*` authenticated admin only, `/api/publish/*` publisher or admin, `/api/integrations/*` admin or service token, `/api/health` anonymous shallow health, `/api/admin/health/deep` admin only). Public routes never expose write operations, sensitive data, or CMS-data access. Admin/publishing/backup/integration routes require explicit ASP.NET Core policy-based authorization.
+All routes fall under a defined authorization category (`/api/public/*` anonymous read-only, `/api/public/auth/*` anonymous credential verification and token issuance only, `/api/admin/*` authenticated admin only, `/api/publish/*` publisher or admin, `/api/members/<app>/*` signed-in members of that app only, `/api/members/<app>/auth/*` anonymous account requests and credential verification for that app only, `/api/integrations/*` admin or service token, `/api/health` anonymous shallow health, `/api/admin/health/deep` admin only). Public routes never expose write operations, sensitive data, or CMS-data access. Admin/publishing/backup/integration/member routes require explicit ASP.NET Core policy-based authorization. Each member app has its own policy, sessions and store; a member credential is never accepted outside its app.
 
 ### IX. Relational-First Data Strategy
 EF Core + SQLite is the default persistence model for all content, CMS, and API data. Cosmos DB is used only selectively for document-oriented features or portfolio demonstrations, never as the default store. Production SQLite files reside under `/home/data/` (Azure App Service persistent storage) and are never committed to source control. Deployments update `/home/site/wwwroot` only, never `/home/data`.
@@ -42,4 +42,6 @@ Secrets, API keys, connection strings with credentials, tokens, and Cosmos keys 
 
 This constitution is authoritative over development practices in this repository. Amendments require documentation of the change, author approval, and a migration plan for affected workflows.
 
-**Version**: 2.0.1 | **Ratified**: 2026-05-06 | **Last Amended**: 2026-12-14
+**Version**: 2.1.0 | **Ratified**: 2026-05-06 | **Last Amended**: 2026-12-26
+
+2.1.0 added the member route category to Principle VIII ([ADR 0020](../system/decisions/0020-supportspark-member-accounts.md)).

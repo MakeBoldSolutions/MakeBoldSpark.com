@@ -36,6 +36,7 @@ MakeBoldSpark demonstrates how to host multiple low-volume APIs in a single, cos
 - `/api/admin/*` — authenticated CMS/admin APIs (requires Admin role)
 - `/api/publish/*` — authenticated publishing/export APIs
 - `/api/integrations/*` — authenticated integration APIs
+- `/api/members/<app>/*` — signed-in members of one app, such as SupportSpark ([ADR 0020](.knowledge/system/decisions/0020-supportspark-member-accounts.md))
 - `/api/health` — shallow health check (anonymous)
 - `/api/admin/health/deep` — deep health check (Admin only)
 

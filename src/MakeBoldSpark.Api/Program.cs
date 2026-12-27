@@ -11,6 +11,7 @@ using MakeBoldSpark.Api.Features.Auth;
 using MakeBoldSpark.Api.Features.Health;
 using MakeBoldSpark.Api.Features.PublicContent;
 using MakeBoldSpark.Api.Features.Recipe;
+using MakeBoldSpark.Api.Features.SupportSpark;
 using MakeBoldSpark.Api.Features.MakeBoldSpark;
 using MakeBoldSpark.Api.Infrastructure.Auth;
 using MakeBoldSpark.Api.Infrastructure.Cors;
@@ -188,6 +189,7 @@ builder.Services.AddWebSparkModules(builder.Configuration, builder.Environment);
 builder.Services.AddMakeBoldSparkCors(builder.Configuration, builder.Environment);
 builder.Services.AddFamilyMemories(builder.Configuration);
 builder.Services.AddArrowSparkReactions(builder.Configuration);
+builder.Services.AddSupportSpark(builder.Configuration, builder.Environment);
 
 // Login throttle (FR-014) — IP/global-keyed half of the dual-layer design (research.md);
 // the email-keyed half is applied explicitly inside AuthEndpoints.MapAuthApi. Either layer
@@ -209,6 +211,12 @@ builder.Services.AddRateLimiter(options =>
         {
             context.HttpContext.Response.Headers.CacheControl = "no-store";
             await context.HttpContext.Response.WriteAsJsonAsync(new { message = "Too many requests. Retry shortly." }, cancellationToken: token);
+            return;
+        }
+
+        if (SupportSparkSetup.IsSupportSparkRoute(context.HttpContext.Request.Path))
+        {
+            await context.HttpContext.Response.WriteAsJsonAsync(new SupportSparkNotice("Too many requests. Please wait a minute."), cancellationToken: token);
             return;
         }
 
@@ -404,6 +412,7 @@ app.UseCors(CorsSetup.PolicyName);
 app.UseDefaultFiles();   // serves wwwroot/index.html at "/"
 app.UseStaticFiles();    // serves wwwroot/**
 app.UseWebSparkModules();
+app.UseSupportSparkGate(); // before authentication, which reads the SupportSpark database
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -415,6 +424,7 @@ app.MapOpenApi();                // /openapi/v1.json
 // Route groups
 app.MapFamilyMemories();
 app.MapArrowSparkReactions();
+app.MapSupportSpark();
 var publicApi = app.MapGroup("/api/public");
 publicApi.MapPublicContentApi();
 publicApi.MapPublicRecipeApi();
@@ -471,6 +481,7 @@ if (string.IsNullOrWhiteSpace(weatherKey) || weatherKey == "KEYMISSING")
 
 // Database initialization
 await DatabaseSetup.InitializeAsync(app, app.Lifetime.ApplicationStopping);
+await app.InitializeSupportSparkAsync(app.Lifetime.ApplicationStopping);
 
 await app.RunAsync();
 
