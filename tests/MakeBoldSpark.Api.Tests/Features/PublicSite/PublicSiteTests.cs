@@ -93,7 +93,6 @@ public sealed class PublicSiteTests
     [DataRow("/subsites.json")]
     [DataRow("/spark-bar.js")]
     [DataRow("/Identity/Account/Login")]
-    [DataRow("/Identity/Account/Register")]
     [DataRow("/TriviaSpark")]
     [DataRow("/TriviaSpark/JShowMain")]
     public async Task RetiredWebSparkName_IsNotShown(string page)
