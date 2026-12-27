@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Missing Portal styles**: A package built from a fresh clone left out the
+  Portal stylesheet and script, so TriviaSpark, PromptSpark and sign-in showed
+  plain links. They are now always included, and a missing file fails the build.
+- **Missing Portal files**: Icons, the default profile picture and the form
+  checking scripts had wrong addresses.
+- **Old styles after an update**: The public stylesheet address now changes with
+  its content, so Cloudflare and browsers do not keep showing the old one.
+
 ### Changed
 
 - **Public site navigation**: The home page is now the one directory of all

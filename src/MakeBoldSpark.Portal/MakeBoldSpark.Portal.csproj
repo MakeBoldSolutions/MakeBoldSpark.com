@@ -105,4 +105,13 @@
     <Exec Command="npm ci" Condition="!Exists('node_modules')" />
     <Exec Command="npm run build" />
   </Target>
+  <!-- A fresh clone has no wwwroot/dist when MSBuild collects Content, so add what npm just built. -->
+  <Target Name="IncludePortalAssets" AfterTargets="BuildPortalAssets" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <_PortalAsset Include="wwwroot/dist/**/*" />
+      <Content Remove="@(_PortalAsset)" />
+      <Content Include="@(_PortalAsset)" />
+    </ItemGroup>
+    <Error Condition="'$(SkipNpmBuild)' != 'true' And !Exists('wwwroot/dist/css/webspark.min.css')" Text="The Portal stylesheet was not built. Check npm run build in MakeBoldSpark.Portal." />
+  </Target>
 </Project>
