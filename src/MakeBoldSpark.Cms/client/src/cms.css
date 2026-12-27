@@ -107,6 +107,9 @@ code { background: var(--brand-soft); border-radius: var(--radius-sm); color: va
 .cms-editable-row:focus-visible td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 
 .cms-entity-form form { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 72rem; }
+.cms-row-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cms-entity-list .cms-nowrap { white-space: nowrap; }
+.cms-reported-text { max-width: 32rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 .cms-field { display: grid; font-size: 0.9rem; font-weight: 600; gap: 0.4rem; }
 .cms-field--full, .cms-form-actions { grid-column: 1 / -1; }
 .cms-field textarea { min-height: 9rem; resize: vertical; }

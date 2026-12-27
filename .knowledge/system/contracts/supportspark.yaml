@@ -1,0 +1,285 @@
+openapi: "3.0.3"
+info:
+  title: MakeBoldSpark – SupportSpark API
+  version: "1.0.0"
+  description: >
+    Accounts, updates, replies, supporters and pictures for support.makeboldspark.com. See ADR 0020.
+    Every member route needs the session cookie unless marked anonymous. Every POST, PATCH and DELETE under
+    /api/members/supportspark needs an allowed Origin header (403 without it). All responses are no-store.
+    Any member route can answer 429 (slow down) or 503 (accounts are not open). Errors carry { message }.
+    A record the caller may not see answers 404, the same as one that does not exist.
+
+servers:
+  - url: https://makeboldspark.com
+    description: Production
+
+security:
+  - MemberSession: []
+
+paths:
+  /api/members/supportspark/auth/register:
+    post:
+      operationId: RequestSupportSparkAccount
+      summary: Ask for an account. The answer is the same if the address already has one.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AccountRequest' } } } }
+      responses:
+        "202": { description: Request received; an administrator must approve it }
+        "400": { description: Invalid details, or the privacy notice was not accepted }
+  /api/members/supportspark/auth/login:
+    post:
+      operationId: SignInToSupportSpark
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Credentials' } } } }
+      responses:
+        "200": { description: Signed in; sets the session cookie, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } }
+        "401": { description: Email or password is incorrect }
+        "403": { description: The password is right but the account is waiting for approval or blocked }
+  /api/members/supportspark/auth/logout:
+    post:
+      operationId: SignOutOfSupportSpark
+      security: []
+      responses: { "204": { description: Session ended and cookie cleared } }
+  /api/members/supportspark/auth/reset:
+    post:
+      operationId: ResetSupportSparkPassword
+      summary: Set a new password with the one-time code an administrator created. Ends every session.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PasswordReset' } } } }
+      responses:
+        "204": { description: Password changed }
+        "400": { description: The code is wrong or expired, or the password is too short }
+  /api/members/supportspark/auth/user:
+    get:
+      operationId: GetSupportSparkMember
+      responses:
+        "200": { description: The signed-in member, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } }
+        "401": { description: Not signed in }
+  /api/members/supportspark/account/password:
+    post:
+      operationId: ChangeSupportSparkPassword
+      summary: Change the password and end every other session.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PasswordChange' } } } }
+      responses: { "204": { description: Changed }, "400": { description: Wrong current password or the new one is too short }, "401": { description: Not signed in } }
+  /api/members/supportspark/account/delete:
+    post:
+      operationId: DeleteSupportSparkAccount
+      summary: Delete the account and everything it wrote. Needs the password.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AccountDeletion' } } } }
+      responses: { "204": { description: Deleted }, "400": { description: Wrong password }, "401": { description: Not signed in } }
+  /api/members/supportspark/conversations:
+    get:
+      operationId: ListSupportSparkConversations
+      summary: The member's own updates and those of people they support, newest first.
+      responses:
+        "200": { description: Updates, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Conversation' } } } } }
+        "401": { description: Not signed in }
+    post:
+      operationId: CreateSupportSparkConversation
+      summary: Publish an update, with its pictures, in one step.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ConversationWrite' } } } }
+      responses:
+        "201": { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/Conversation' } } } }
+        "400": { description: Invalid text or pictures }
+        "401": { description: Not signed in }
+  /api/members/supportspark/conversations/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get:
+      operationId: GetSupportSparkConversation
+      responses:
+        "200": { description: The update and its replies, content: { application/json: { schema: { $ref: '#/components/schemas/Conversation' } } } }
+        "401": { description: Not signed in }
+        "404": { description: Not found or not visible to the caller }
+    delete:
+      operationId: DeleteSupportSparkConversation
+      summary: Owner only. Deletes the update, its replies and its pictures.
+      responses: { "204": { description: Deleted }, "401": { description: Not signed in }, "404": { description: Not the caller's update } }
+  /api/members/supportspark/conversations/{id}/messages:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    post:
+      operationId: AddSupportSparkMessage
+      summary: Reply. Only the owner can attach pictures.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/MessageWrite' } } } }
+      responses:
+        "200": { description: The whole updated conversation, content: { application/json: { schema: { $ref: '#/components/schemas/Conversation' } } } }
+        "400": { description: Invalid text or pictures }
+        "401": { description: Not signed in }
+        "404": { description: Not found or not visible to the caller }
+  /api/members/supportspark/conversations/{id}/messages/{messageId}:
+    parameters: [ { $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/MessageId' } ]
+    delete:
+      operationId: DeleteSupportSparkMessage
+      summary: The author or the update's owner. The opening message goes only with the whole update.
+      responses: { "204": { description: Deleted }, "400": { description: It is the opening message }, "401": { description: Not signed in }, "404": { description: Not found or not allowed } }
+  /api/members/supportspark/conversations/{id}/messages/{messageId}/report:
+    parameters: [ { $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/MessageId' } ]
+    post:
+      operationId: ReportSupportSparkMessage
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReportWrite' } } } }
+      responses: { "202": { description: Sent to the administrators }, "400": { description: No reason given }, "401": { description: Not signed in }, "404": { description: Not found or not visible to the caller } }
+  /api/members/supportspark/images:
+    post:
+      operationId: UploadSupportSparkImage
+      summary: Upload one picture, up to 5 MB, as the raw body. It is private to the uploader until attached, and is removed after a day if never attached.
+      requestBody:
+        required: true
+        content:
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+          image/gif: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+      responses:
+        "201": { description: Stored, content: { application/json: { schema: { $ref: '#/components/schemas/Image' } } } }
+        "401": { description: Not signed in }
+        "409": { description: The member has reached the picture limit }
+        "413": { description: Larger than 5 MB }
+        "415": { description: The content is not a JPEG, PNG, GIF or WebP picture }
+  /api/members/supportspark/images/{imageId}:
+    parameters: [ { name: imageId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    get:
+      operationId: GetSupportSparkImage
+      responses: { "200": { description: The picture }, "401": { description: Not signed in }, "404": { description: Not found or not visible to the caller } }
+  /api/members/supportspark/supporters:
+    get:
+      operationId: ListSupportSparkSupporters
+      responses:
+        "200": { description: Both directions, content: { application/json: { schema: { $ref: '#/components/schemas/SupporterLists' } } } }
+        "401": { description: Not signed in }
+  /api/members/supportspark/supporters/invite:
+    post:
+      operationId: InviteSupportSparkSupporter
+      summary: The answer is the same whether or not the address has an account. No email is sent.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Invitation' } } } }
+      responses:
+        "201": { description: Invitation saved, content: { application/json: { schema: { $ref: '#/components/schemas/Supporter' } } } }
+        "400": { description: Invalid address or the caller's own }
+        "401": { description: Not signed in }
+        "409": { description: Already invited }
+  /api/members/supportspark/supporters/{id}/status:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    patch:
+      operationId: AnswerSupportSparkInvitation
+      summary: Invited person only.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/InvitationAnswer' } } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/Supporter' } } } }
+        "400": { description: Not accepted or rejected }
+        "401": { description: Not signed in }
+        "404": { description: Not an invitation to the caller }
+  /api/members/supportspark/supporters/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    delete:
+      operationId: RemoveSupportSparkSupporter
+      summary: The member removes a supporter or invitation, or a supporter stops following.
+      responses: { "204": { description: Removed }, "401": { description: Not signed in }, "404": { description: Not found }, "409": { description: The person declined; only they can change it } }
+
+  /api/admin/supportspark/accounts:
+    get:
+      operationId: ListSupportSparkAccounts
+      security: [ { Bearer: [] } ]
+      responses: { "200": { description: "Accounts, those waiting for approval first", content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Account' } } } } } }
+  /api/admin/supportspark/accounts/{accountId}/approve:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    post: { operationId: ApproveSupportSparkAccount, security: [ { Bearer: [] } ], responses: { "204": { description: Can sign in }, "404": { description: Not found } } }
+  /api/admin/supportspark/accounts/{accountId}/block:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    post: { operationId: BlockSupportSparkAccount, security: [ { Bearer: [] } ], responses: { "204": { description: Cannot sign in; sessions ended }, "404": { description: Not found } } }
+  /api/admin/supportspark/accounts/{accountId}/reset-code:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    post:
+      operationId: CreateSupportSparkResetCode
+      security: [ { Bearer: [] } ]
+      responses: { "200": { description: "One-time code, shown once and valid for 24 hours", content: { application/json: { schema: { $ref: '#/components/schemas/ResetCode' } } } }, "404": { description: Not found or not active } }
+  /api/admin/supportspark/accounts/{accountId}:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    delete: { operationId: RemoveSupportSparkAccount, security: [ { Bearer: [] } ], responses: { "204": { description: Account and everything it wrote deleted }, "404": { description: Not found } } }
+  /api/admin/supportspark/reports:
+    get:
+      operationId: ListSupportSparkReports
+      security: [ { Bearer: [] } ]
+      responses: { "200": { description: "Open reports, oldest first", content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Report' } } } } } }
+  /api/admin/supportspark/reports/{id}/resolve:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    post:
+      operationId: ResolveSupportSparkReport
+      summary: Close the report and delete its copy of the text, optionally removing the message too.
+      security: [ { Bearer: [] } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { removeMessage: { type: boolean } } } } } }
+      responses: { "204": { description: Closed }, "404": { description: Not found } }
+
+components:
+  securitySchemes:
+    MemberSession: { type: apiKey, in: cookie, name: __Secure-SupportSpark }
+    Bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: integer } }
+    MessageId: { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
+    AccountId: { name: accountId, in: path, required: true, schema: { type: string, format: uuid } }
+  schemas:
+    Password: { type: string, minLength: 12, maxLength: 72 }
+    AccountRequest:
+      type: object
+      required: [email, password, firstName, acceptPrivacy]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { $ref: '#/components/schemas/Password' }
+        firstName: { type: string, minLength: 1, maxLength: 80 }
+        lastName: { type: string, maxLength: 80 }
+        acceptPrivacy: { type: boolean, enum: [true] }
+    Credentials: { type: object, required: [email, password], properties: { email: { type: string }, password: { type: string } } }
+    PasswordReset: { type: object, required: [email, code, newPassword], properties: { email: { type: string }, code: { type: string }, newPassword: { $ref: '#/components/schemas/Password' } } }
+    PasswordChange: { type: object, required: [currentPassword, newPassword], properties: { currentPassword: { type: string }, newPassword: { $ref: '#/components/schemas/Password' } } }
+    AccountDeletion: { type: object, required: [password], properties: { password: { type: string } } }
+    Member: { type: object, properties: { id: { type: string }, email: { type: string }, firstName: { type: string }, lastName: { type: string, nullable: true }, createdAt: { type: string, format: date-time } } }
+    ConversationWrite:
+      type: object
+      required: [title, initialMessage]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 200 }
+        initialMessage: { type: string, minLength: 1, maxLength: 10000 }
+        imageIds: { type: array, maxItems: 5, items: { type: string, format: uuid } }
+    MessageWrite:
+      type: object
+      description: Text can be empty only when there is a picture.
+      properties:
+        content: { type: string, maxLength: 10000 }
+        imageIds: { type: array, maxItems: 5, items: { type: string, format: uuid } }
+    Conversation:
+      type: object
+      properties:
+        id: { type: integer }
+        memberId: { type: string }
+        memberName: { type: string }
+        title: { type: string }
+        createdAt: { type: string, format: date-time }
+        data: { type: object, properties: { messages: { type: array, items: { $ref: '#/components/schemas/Message' } } } }
+    Message:
+      type: object
+      properties:
+        id: { type: string }
+        authorId: { type: string }
+        authorName: { type: string }
+        content: { type: string }
+        timestamp: { type: string, format: date-time }
+        images: { type: array, description: Paths on this server, items: { type: string } }
+    Image: { type: object, properties: { id: { type: string, format: uuid }, url: { type: string } } }
+    ReportWrite: { type: object, required: [reason], properties: { reason: { type: string, minLength: 1, maxLength: 1000 } } }
+    Invitation: { type: object, required: [email], properties: { email: { type: string, format: email } } }
+    InvitationAnswer: { type: object, required: [status], properties: { status: { type: string, enum: [accepted, rejected] } } }
+    Supporter:
+      type: object
+      description: supporterId and supporterName are empty until the invitation is accepted.
+      properties:
+        id: { type: integer }
+        memberId: { type: string }
+        supporterId: { type: string }
+        status: { type: string, enum: [pending, accepted, rejected] }
+        createdAt: { type: string, format: date-time }
+        supporterName: { type: string, nullable: true }
+        supporterEmail: { type: string, nullable: true }
+        memberName: { type: string, nullable: true }
+        memberEmail: { type: string, nullable: true }
+    SupporterLists: { type: object, properties: { mySupporters: { type: array, items: { $ref: '#/components/schemas/Supporter' } }, supporting: { type: array, items: { $ref: '#/components/schemas/Supporter' } } } }
+    Account: { type: object, properties: { id: { type: string }, email: { type: string }, name: { type: string }, status: { type: string, enum: [pending, active, blocked] }, createdAt: { type: string, format: date-time } } }
+    ResetCode: { type: object, properties: { code: { type: string }, expiresAt: { type: string, format: date-time } } }
+    Report: { type: object, properties: { id: { type: integer }, reporterName: { type: string }, authorId: { type: string }, authorName: { type: string }, text: { type: string }, pictures: { type: integer }, reason: { type: string }, createdAt: { type: string, format: date-time } } }

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using MakeBoldSpark.Api.Features.ArrowSparkReactions;
+using MakeBoldSpark.Api.Features.SupportSpark;
 using System.Security.Claims;
 
 namespace MakeBoldSpark.Api.Infrastructure.Observability;
@@ -35,6 +36,14 @@ public class RequestLoggingMiddleware(RequestDelegate next, ILogger<RequestLoggi
         var statusCode = context.Response.StatusCode;
         var userId = context.User.FindFirstValue(ClaimTypes.NameIdentifier);
         var success = statusCode < 400;
+
+        // Who opened which record is private on member routes (ADR 0020), so log the route's pattern and no member.
+        if (SupportSparkSetup.IsSupportSparkRoute(context.Request.Path))
+        {
+            path = (context.GetEndpoint() as RouteEndpoint)?.RoutePattern.RawText ?? SupportSparkSetup.MemberRoute;
+            operationName = context.GetEndpoint()?.DisplayName ?? path;
+            userId = "not logged";
+        }
 
         logger.LogInformation(
             "HTTP {Method} {RequestPath} responded {StatusCode} in {DurationMs}ms | CorrelationId={CorrelationId} | UserId={UserId} | Feature={FeatureName} | Operation={OperationName} | Success={Success}",

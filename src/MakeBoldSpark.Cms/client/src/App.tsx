@@ -19,6 +19,7 @@ import {
 } from './cms/entityConfigs';
 import { BlogSelector } from './cms/overrides/BlogSelector';
 import { SiteSelector } from './cms/overrides/SiteSelector';
+import { SupportSparkPage } from './cms/SupportSparkPage';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { session } = useAuth();
@@ -40,6 +41,7 @@ function AppRoutes() {
               <Routes>
                 <Route path="/" element={<DashboardPage />} />
                 <Route path="/family-memories" element={<EntityCrudPage config={familyMemoryConfig} />} />
+                <Route path="/supportspark" element={<SupportSparkPage />} />
                 <Route path="/sites" element={<EntityCrudPage config={siteConfig} />} />
                 <Route path="/blogs" element={<EntityCrudPage config={blogConfig} />} />
                 <Route path="/authors" element={<EntityCrudPage config={authorConfig} />} />

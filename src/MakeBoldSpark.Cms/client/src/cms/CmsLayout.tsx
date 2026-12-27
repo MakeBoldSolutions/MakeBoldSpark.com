@@ -6,6 +6,7 @@ import { ReauthPrompt } from './ReauthPrompt';
 
 export const navSections: Array<{ to: string; label: string }> = [
   { to: '/family-memories', label: 'Family Memories' },
+  { to: '/supportspark', label: 'SupportSpark' },
   { to: '/sites', label: 'Sites' },
   { to: '/blogs', label: 'Blogs' },
   { to: '/authors', label: 'Authors' },
