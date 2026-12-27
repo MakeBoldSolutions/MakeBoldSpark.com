@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: "Make Bold Spark: from an idea to working software"
+description: "Plan, build, design, measure and use: every Make Bold Spark project, and the step it helps with. Free from Make Bold Solutions."
+permalink: "/index.html"
+section: sites
+analytics: true
+---
+<header class="hero page-hero directory-hero"><div class="hero-inner single"><div class="hero-copy">
+  <h1>Make Bold <em>Spark</em></h1>
+  <p class="hero-sub">How an idea becomes working software, shown in the open. Every project here helps with one step, and each works on its own. Start anywhere.</p>
+  <ol class="steps" aria-label="The steps">{% for group in directory.groups %}{% if group.step %}<li><a href="#{{ group.id }}"><b>{{ group.title }}</b><span>{% for site in group.sites %}{% if loop.index <= 3 %}{{ site.displayName }}{% if not loop.last and loop.index < 3 %}, {% endif %}{% endif %}{% endfor %}{% if group.sites.length > 3 %} and {{ group.sites.length - 3 }} more{% endif %}</span></a></li>{% endif %}{% endfor %}</ol>
+</div></div></header>
+<div class="section directory">
+{% for group in directory.groups %}
+  <section class="category" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+    <div class="category-header"><h2 id="{{ group.id }}-title">{% if group.step %}<span class="step-number">{{ group.step }}</span> {% endif %}{{ group.title }}</h2><p>{{ group.description }}</p></div>
+    <div class="grid">
+{% for site in group.sites %}
+      <article class="card site-card">
+        <h3><a href="{{ site.url }}"><span class="site-icon" aria-hidden="true">{{ site.icon }}</span>{{ site.displayName }}</a></h3>
+        <p>{{ site.description }}</p>
+{% if site.more %}
+        <ul class="site-more" aria-label="More from {{ site.displayName }}">{% for link in site.more %}<li><a href="{{ link.url }}">{{ link.text }}</a></li>{% endfor %}</ul>
+{% endif %}
+        <p class="site-host">{{ site.host }}</p>
+      </article>
+{% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>

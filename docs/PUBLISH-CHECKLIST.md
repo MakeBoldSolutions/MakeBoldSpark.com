@@ -165,7 +165,7 @@ The first four already use ApiSpark. BootstrapSpark and TailwindSpark need no ne
 
 ## 9. Before turning WebSpark off
 
-- [ ] Change the `web.makeboldspark.com` links in the site footer (`_footer.cshtml`) and the site list (`subsites.json`).
+- [x] Change the `web.makeboldspark.com` links in the site footer (`_footer.cshtml`) and the site list (`subsites.json`).
 - [ ] Search the remaining sites and the blog for links to `web.makeboldspark.com`.
 - [ ] Redirect `web.makeboldspark.com` to `makeboldspark.com`.
 - [ ] Keep a copy of WebSpark's data and its last release.

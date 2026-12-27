@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. The list of generated paths and the system metadata were changed by [ADR 0021](0021-one-directory-of-sites.md).
 
 ## Context
 

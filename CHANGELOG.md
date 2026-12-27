@@ -6,11 +6,23 @@
 
 ### Changed
 
+- **Public site navigation**: The home page is now the one directory of all
+  sites, and each card opens the project's own site. Every page has the same
+  menu: Sites, Articles, About. Old addresses (`/ecosystem.html`,
+  `/vision.html`, `/systems/*`, `/insights/<system>/`) redirect (ADR 0021).
+- **Family bar**: `/spark-bar.js` lets each project site show its place in
+  Make Bold Spark and link to the others (ADR 0021).
+- **Name**: Pages, titles and help text say Make Bold Spark, not WebSpark.
+  Namespaces, settings, database names and NuGet package IDs keep the old
+  name, because changing them would break stored data and other projects.
+- **`subsites.json`**: Wrong descriptions and addresses are corrected, missing
+  sites are added, and the retired `web` entry is removed.
 - **.NET 11**: All projects now target .NET 11 and current package versions.
   The host needs the .NET 11 runtime before the next deployment (ADR 0016).
 
 ### Removed
 
+- **`/assets/makebold/catalog.json`**: `subsites.json` is the one list.
 - **Bold API gateway**: The `/api/integrations/bold/v1/*` and
   `/api/admin/bold/*` routes, install-token authentication and AI provider
   clients. DevSpark replaces Bold. Existing database records are kept

@@ -6,29 +6,29 @@ namespace WebSpark.Portal.Services.Seo;
 public class SeoOptions
 {
     /// <summary>
-    /// Base URL for canonical links and structured data (e.g., "https://webspark.markhazleton.com")
+    /// Base URL for canonical links and structured data (e.g., "https://makeboldspark.com")
     /// </summary>
-    public string BaseUrl { get; set; } = "https://webspark.markhazleton.com";
+    public string BaseUrl { get; set; } = "https://makeboldspark.com";
 
     /// <summary>
     /// Default site name appended to page titles
     /// </summary>
-    public string SiteName { get; set; } = "WebSpark";
+    public string SiteName { get; set; } = "Make Bold Spark";
 
     /// <summary>
     /// Default meta description if none specified
     /// </summary>
-    public string DefaultDescription { get; set; } = "WebSpark - A modular .NET web application with AI integration.";
+    public string DefaultDescription { get; set; } = "Make Bold Spark - A modular .NET web application with AI integration.";
 
     /// <summary>
     /// Default keywords if none specified
     /// </summary>
-    public string DefaultKeywords { get; set; } = "webspark, asp.net core, ai, openai, recipes, trivia";
+    public string DefaultKeywords { get; set; } = "make bold spark, asp.net core, ai, openai, recipes, trivia";
 
     /// <summary>
     /// Default Open Graph image (relative or absolute URL)
     /// </summary>
-    public string DefaultOgImage { get; set; } = "/dist/img/social/webspark-default.png";
+    public string DefaultOgImage { get; set; } = "/assets/makebold/logos/make-bold-solutions-vertical.png";
 
     /// <summary>
     /// Twitter handle (without @)
@@ -38,7 +38,7 @@ public class SeoOptions
     /// <summary>
     /// Organization name for Schema.org
     /// </summary>
-    public string OrganizationName { get; set; } = "WebSpark";
+    public string OrganizationName { get; set; } = "Make Bold Spark";
 
     /// <summary>
     /// Organization logo URL for Schema.org

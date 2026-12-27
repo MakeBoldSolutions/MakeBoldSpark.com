@@ -1,14 +1,18 @@
-import systems from "./src/_data/systems.json" with { type: "json" };
+import { readDirectory } from "./scripts/read-directory.mjs";
 
 export default function (eleventyConfig) {
+  const { sites } = readDirectory();
+  eleventyConfig.addWatchTarget("../MakeBoldSpark.Api/wwwroot/subsites.json");
   eleventyConfig.addFilter("displayDate", (value) => new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(value)));
-  eleventyConfig.addFilter("systemById", (systems, id) => systems.find((system) => system.id === id));
-  eleventyConfig.addFilter("json", (value) => JSON.stringify(value, null, 2));
+  eleventyConfig.addFilter("siteBySlug", (list, slug) => list.find((site) => site.slug === slug));
+  eleventyConfig.addFilter("familyJson", ({ groups }) => JSON.stringify(groups.map(({ id, title, step, sites: members }) => ({
+    id, title, step, sites: members.map(({ id: siteId, displayName, url, tagline }) => ({ id: siteId, name: displayName, url, tagline }))
+  })), null, 2));
   eleventyConfig.addCollection("articles", (collectionApi) => {
     const articles = collectionApi.getFilteredByGlob("./src/content/articles/**/*.md");
-    const knownSystems = new Set(systems.map((system) => system.id));
+    const known = new Set(sites.map((site) => site.slug));
     for (const article of articles) {
-      if (!knownSystems.has(article.data.system)) {
+      if (!known.has(article.data.system)) {
         throw new Error(`Unknown system '${article.data.system}' in ${article.inputPath}`);
       }
     }

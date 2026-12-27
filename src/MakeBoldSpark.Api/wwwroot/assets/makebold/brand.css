@@ -1212,3 +1212,232 @@ h1,
     font-size: 1.08rem;
   }
 }
+
+/* Site directory, shared menu and footer */
+.skip-link {
+  background: var(--mb-black);
+  color: #fff;
+  left: 1rem;
+  padding: 0.6rem 1rem;
+  position: fixed;
+  top: -6rem;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.nav-links a {
+  font-size: 1rem;
+  padding: 0.35rem 0;
+}
+
+.nav-links a[aria-current] {
+  border-bottom: 3px solid var(--mb-red);
+  color: var(--mb-black);
+}
+
+/* Short headers: people come here to find something, not to scroll past a title. */
+.hero.page-hero {
+  min-height: auto;
+  padding-bottom: 1.5rem;
+}
+
+.hero.page-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  max-width: 18ch;
+}
+
+.page-hero + .section {
+  padding-top: 1.5rem;
+}
+
+.steps {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  margin-top: 1.75rem;
+}
+
+.steps a {
+  background: #fff;
+  border: 1px solid var(--mb-line);
+  border-radius: var(--mb-radius);
+  color: var(--mb-muted);
+  display: block;
+  font-size: 0.9rem;
+  height: 100%;
+  line-height: 1.4;
+  padding: 0.8rem 1rem;
+  text-decoration: none;
+}
+
+.steps b {
+  color: var(--mb-red);
+  display: block;
+  font-size: 1.2rem;
+}
+
+.steps a:hover {
+  border-color: var(--mb-red);
+}
+
+.step-number {
+  color: var(--mb-red);
+  margin-right: 0.3rem;
+}
+
+.directory .category {
+  margin-top: 0;
+  padding-bottom: 3.25rem;
+  scroll-margin-top: 7rem;
+}
+
+.category-header h2 {
+  color: var(--mb-black);
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.directory .grid {
+  margin-top: 1.25rem;
+}
+
+.site-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.site-card h3 a {
+  align-items: center;
+  color: var(--mb-red);
+  display: flex;
+  font-size: 1.2rem;
+  gap: 0.6rem;
+}
+
+.site-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.site-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+}
+
+.site-more a {
+  color: var(--mb-ink);
+  font-size: 0.92rem;
+  text-underline-offset: 0.2em;
+}
+
+.site-more a:hover {
+  color: var(--mb-red);
+}
+
+.card .site-host {
+  font-size: 0.85rem;
+  margin-top: auto;
+  overflow-wrap: anywhere;
+}
+
+.article-card {
+  min-height: 0;
+}
+
+.article-card h2 a {
+  color: var(--mb-red);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.article-card h2 a:hover {
+  text-decoration: underline;
+}
+
+.names dt {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+
+.names dd {
+  color: rgba(247, 244, 239, 0.8);
+  margin: 0.2rem 0 1.4rem;
+}
+
+.article-footer {
+  background: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.article-footer .btn-primary {
+  color: #fff;
+}
+
+.article-footer .btn-outline {
+  color: var(--mb-black);
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 3rem;
+  margin-top: 1.75rem;
+}
+
+.footer-columns h2 {
+  color: var(--mb-paper);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.footer-columns ul {
+  list-style: none;
+}
+
+.footer-columns a {
+  display: block;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  text-decoration: none;
+}
+
+footer .footer-columns a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (min-width: 900px) {
+  .hero.page-hero {
+    padding-top: 7.5rem;
+  }
+
+  /* The same left edge as the sections below, which have padding inside their width. */
+  .hero.page-hero .hero-inner,
+  .footer-inner,
+  .copyright {
+    max-width: 70rem;
+  }
+
+  .grid.grid-pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-columns {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

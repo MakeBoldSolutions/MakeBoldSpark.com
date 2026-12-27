@@ -3,6 +3,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { verifyNavigation } from "./verify-navigation.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const contentRoot = path.join(root, "src", "content", "articles");
@@ -48,16 +49,9 @@ async function withFixtures(fixtures, action) {
 await rm(outputRoot, { recursive: true, force: true });
 if (await runBuild() !== 0) throw new Error("Normal build must exit 0.");
 
-// Entry points remain discoverable from the generated public footer.
-for (const page of [path.join(outputRoot, "insights", "index.html"), path.join(root, "..", "MakeBoldSpark.Api", "wwwroot", "index.html")]) {
-  const html = await readFile(page, "utf8");
-  const footer = html.match(/<footer>[\s\S]*?<\/footer>/)?.[0] ?? "";
-  for (const href of ["/recipes/", "/cms/login", "/Identity/Account/Login?ReturnUrl=%2FPromptSpark"]) {
-    if (!footer.includes(`href="${href}"`)) throw new Error(`Footer is missing login destination: ${href} in ${page}`);
-  }
-}
+await verifyNavigation(outputRoot);
 
-const targets = [path.join(outputRoot, "insights"), path.join(outputRoot, "systems"), path.join(outputRoot, "assets", "makebold")];
+const targets = [outputRoot];
 const before = await Promise.all(targets.map(digest));
 const unknown = await withFixtures([path.join(fixtureRoot, "unknown-system-reference.md")], runBuild);
 if (unknown === 0) throw new Error("Unknown-system fixture must exit non-zero.");

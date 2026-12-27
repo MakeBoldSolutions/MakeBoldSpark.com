@@ -1,5 +1,5 @@
 {
-  "title": "WebSpark Portal",
+  "title": "Make Bold Spark Portal",
   "name": "web-spark-portal",
   "version": "8.0.1",
   "scripts": {
@@ -13,7 +13,7 @@
     "start:debug": "npm run build && node scripts/start-debug.js",
     "PromptSpark": "npm run build:promptspark"
   },
-  "description": "The admin portal for all things WebSpark.",
+  "description": "The admin portal for all things Make Bold Spark.",
   "keywords": [
     "css",
     "sass",

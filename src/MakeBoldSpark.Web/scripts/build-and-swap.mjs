@@ -12,7 +12,7 @@ const outputRoot = outputArgument >= 0
   : apiWwwroot;
 const stageRoot = await mkdtemp(path.join(os.tmpdir(), "makeboldspark-eleventy-"));
 const backupRoot = await mkdtemp(path.join(os.tmpdir(), "makeboldspark-backup-"));
-const targets = ["insights", "systems", path.join("assets", "makebold", "catalog.json")];
+const targets = ["index.html", "about", "insights", "spark-bar.js"];
 
 function run(command, args) {
   return new Promise((resolve, reject) => {
