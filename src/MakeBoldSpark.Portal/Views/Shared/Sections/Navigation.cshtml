@@ -5,7 +5,9 @@
     var areaName = ViewContext.RouteData.Values["area"]?.ToString() ?? "";
     var currentPath =
     $"/{ViewContext.RouteData.Values["area"]}/{ViewContext.RouteData.Values["controller"]}/{ViewContext.RouteData.Values["action"]}";
-    var currentArea = $"/{ViewContext.RouteData.Values["area"]}";
+    var isIdentity = string.Equals(areaName, "Identity", StringComparison.OrdinalIgnoreCase);
+    // The Identity area has no start page. Its account page asks a visitor to sign in.
+    var currentArea = isIdentity ? "/Identity/Account/Manage" : $"/{areaName}";
 
     // Fully qualified System.IO.Path.Combine to avoid ambiguity
     var jsonFile = !string.IsNullOrEmpty(areaName)
@@ -32,9 +34,9 @@
 {
     <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm site-navbar">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="/" aria-label="WebSpark home">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/" aria-label="Make Bold Spark home">
                 <img class="brand-parent-mark" src="/portal/img/make-bold-solutions-logo.svg" alt="Make Bold Solutions" />
-                <span class="brand-wordmark"><strong>Web</strong>Spark</span>
+                <span class="brand-wordmark">Make Bold <strong>Spark</strong></span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav"
                 aria-controls="mobileNav" aria-label="Toggle navigation">
@@ -77,12 +79,12 @@
 {
     <nav class="navbar navbar-expand-lg sticky-top site-navbar site-area-navbar">
         <div class="container">
-            <a class="navbar-brand me-2 d-flex align-items-center gap-2" href="/" aria-label="WebSpark home">
+            <a class="navbar-brand me-2 d-flex align-items-center gap-2" href="/" aria-label="Make Bold Spark home">
                 <img class="brand-parent-mark" src="/portal/img/make-bold-solutions-logo.svg" alt="Make Bold Solutions" />
-                <span class="d-none d-sm-inline">WebSpark</span>
+                <span class="d-none d-sm-inline">Make Bold Spark</span>
             </a>
             <a class="navbar-brand d-flex align-items-center gap-2" href="@currentArea">
-                <span class="area-brand-divider"></span><span>@areaName</span>
+                <span class="area-brand-divider"></span><span>@(isIdentity ? "Account" : areaName)</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#areaNavCanvas"
                 aria-controls="areaNavCanvas" aria-label="Toggle navigation">
@@ -134,12 +136,6 @@
                 <a class="nav-link @(currentPath.StartsWith("/AsyncSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
                     href="/AsyncSpark">
                     <i class="bi bi-arrow-repeat"></i>AsyncSpark
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link @(currentPath.StartsWith("/GitHubSpark", StringComparison.OrdinalIgnoreCase) ? "active" : "") d-flex align-items-center gap-1"
-                    href="/GitHubSpark">
-                    <i class="bi bi-github"></i>GitHubSpark
                 </a>
             </li>
             <li class="nav-item">

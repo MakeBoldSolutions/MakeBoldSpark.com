@@ -94,7 +94,7 @@ namespace WebSpark.Portal.Areas.WebCMS.Controllers
                     Image: !string.IsNullOrWhiteSpace(post.Cover) ? post.Cover : "/dist/img/default-blog-image.png",
                     DatePublished: post.Published,
                     DateModified: post.UpdatedDate,
-                    AuthorName: "WebSpark Team", // TODO: Resolve author name from post.AuthorId
+                    AuthorName: "Make Bold Spark", // TODO: Resolve author name from post.AuthorId
                     Url: $"{Request.Scheme}://{Request.Host}/webcms/post/details/{id}"
                 ));
                 

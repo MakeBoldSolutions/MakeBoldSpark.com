@@ -2,16 +2,53 @@
   "meta": {
     "domain": "makeboldspark.com",
     "description": "Make Bold Spark ecosystem inventory of initiatives, reference implementations, tools, and demonstrations",
-    "lastUpdated": "2026-06-08",
+    "lastUpdated": "2026-12-27",
     "positioning": "Make Bold Spark explores practical ways to improve software delivery through better context, specifications, and AI-assisted development.",
     "tagline": "Spec-Driven Systems. Real Applications. Practical AI.",
     "supportingPhrase": "Better Context. Better Software. Faster Delivery.",
     "inventoryPurpose": "Show how each Spark initiative supports practical specification-driven and AI-assisted software delivery.",
-    "inventorySource": "Generated from active Make Bold Spark subdomain metadata maintained in this file.",
+    "inventorySource": "Maintained in this file. The makeboldspark.com home page is built from it.",
     "organization": "Make Bold Solutions LLC",
     "ecosystemTitle": "The Make Bold Spark Ecosystem",
     "ecosystemIntroduction": "Each Spark initiative explores a different aspect of building better software through better context, specifications, workflows, contracts, and AI-assisted development. Together they form a practical collection of reference implementations demonstrating real-world software delivery patterns."
   },
+  "groups": [
+    {
+      "id": "plan",
+      "title": "Plan",
+      "description": "Decide what to build before anyone writes code.",
+      "step": 1
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "description": "Free .NET packages with guides and live demos, and a workbench for testing APIs.",
+      "step": 2
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "description": "See the same ideas in different frameworks, and copy what works.",
+      "step": 3
+    },
+    {
+      "id": "measure",
+      "title": "Measure",
+      "description": "Find out what really happened in a repository.",
+      "step": 4
+    },
+    {
+      "id": "use",
+      "title": "Use",
+      "description": "Finished apps and games. No coding needed.",
+      "step": 5
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "description": "Notes, and where these ideas come from."
+    }
+  ],
   "taxonomy": {
     "categories": [
       {
@@ -118,7 +155,7 @@
       "subdomain": "dev",
       "url": "https://dev.makeboldspark.com",
       "icon": "🛠️",
-      "description": "Flagship specification-driven development initiative that helps transform requirements into specifications, plans, tasks, and implementation context.",
+      "description": "Turn an idea into a specification, a plan and tasks before an AI coding assistant writes any code.",
       "host": "markhazleton.github.io",
       "hostType": "github",
       "tag": "GitHub Pages",
@@ -152,15 +189,30 @@
       ],
       "links": {
         "site": "https://dev.makeboldspark.com"
-      }
+      },
+      "group": "plan",
+      "more": [
+        {
+          "text": "Quick start",
+          "url": "https://dev.makeboldspark.com/get-started/quickstart.html"
+        },
+        {
+          "text": "DevSpark vision",
+          "url": "https://dev.makeboldspark.com/why/vision.html"
+        },
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/devspark"
+        }
+      ]
     },
     {
       "id": "apitest",
       "name": "API Test Spark",
       "subdomain": "apitest",
-      "url": "https://apitest.makeboldspark.com",
+      "url": "https://demo.makeboldspark.com/api-test-spark/host-api",
       "icon": "⚡",
-      "description": "From API contracts to feature stories: OpenAPI-powered exploration with real request and response examples for agent-ready implementation context.",
+      "description": "Explore a web API in the browser: send requests, read the responses and create documentation from them.",
       "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
       "hostType": "azure",
       "tag": "Azure",
@@ -194,8 +246,15 @@
         "httpclientdecorator"
       ],
       "links": {
-        "site": "https://apitest.makeboldspark.com"
-      }
+        "site": "https://demo.makeboldspark.com/api-test-spark/host-api"
+      },
+      "group": "build",
+      "more": [
+        {
+          "text": "Try it on this site's API",
+          "url": "https://makeboldspark.com/api-test-spark/"
+        }
+      ]
     },
     {
       "id": "chat",
@@ -236,12 +295,50 @@
       }
     },
     {
+      "id": "simpleblog",
+      "name": "Simple Blog",
+      "subdomain": "simpleblog",
+      "url": "https://simpleblog.makeboldspark.com",
+      "icon": "📝",
+      "description": "Short notes by Mark Hazleton on Azure, .NET and whatever else is interesting this week.",
+      "host": "markhazleton.github.io",
+      "hostType": "github",
+      "tag": "GitHub Pages",
+      "active": true,
+      "featured": false,
+      "sortOrder": 50,
+      "strategicCategory": "context-ai",
+      "initiativeType": "supporting-initiative",
+      "makeBoldSparkRole": "Publishes practical delivery insights that support the broader Make Bold Spark message.",
+      "contextContribution": "Captures reusable technical notes, examples, and decision context.",
+      "deliveryPattern": "Experience -> Insight -> Reusable Guidance",
+      "audience": [
+        "developers",
+        "architects"
+      ],
+      "capabilities": [
+        "technical writing",
+        "delivery guidance",
+        "developer experience"
+      ],
+      "tagline": "Reusable Technical Insight",
+      "status": "Supporting Initiative",
+      "relatedInitiatives": [
+        "dev"
+      ],
+      "displayName": "Simple Blog",
+      "links": {
+        "site": "https://simpleblog.makeboldspark.com"
+      },
+      "group": "background"
+    },
+    {
       "id": "git-spark",
       "name": "Git Spark",
       "subdomain": "git-spark",
       "url": "https://git-spark.makeboldspark.com",
       "icon": "🔥",
-      "description": "npm package and reporting utility for analyzing any Git repository and generating interactive reports with contributor statistics, commit history, code change patterns, and file analysis.",
+      "description": "Create a report on any Git repository: who changed what, when, and which files change most.",
       "host": "markhazleton.github.io",
       "hostType": "github",
       "tag": "GitHub Pages",
@@ -275,619 +372,14 @@
       ],
       "links": {
         "site": "https://git-spark.makeboldspark.com"
-      }
-    },
-    {
-      "id": "simpleblog",
-      "name": "Simple Blog",
-      "subdomain": "simpleblog",
-      "url": "https://simpleblog.makeboldspark.com",
-      "icon": "📝",
-      "description": "Mark's Dev Notebook — a simple developer blog on GitHub Pages with Jekyll covering Azure, .NET, and software delivery topics.",
-      "host": "markhazleton.github.io",
-      "hostType": "github",
-      "tag": "GitHub Pages",
-      "active": true,
-      "featured": false,
-      "sortOrder": 50,
-      "strategicCategory": "context-ai",
-      "initiativeType": "supporting-initiative",
-      "makeBoldSparkRole": "Publishes practical delivery insights that support the broader Make Bold Spark message.",
-      "contextContribution": "Captures reusable technical notes, examples, and decision context.",
-      "deliveryPattern": "Experience -> Insight -> Reusable Guidance",
-      "audience": [
-        "developers",
-        "architects"
-      ],
-      "capabilities": [
-        "technical writing",
-        "delivery guidance",
-        "developer experience"
-      ],
-      "tagline": "Reusable Technical Insight",
-      "status": "Supporting Initiative",
-      "relatedInitiatives": [
-        "dev"
-      ],
-      "displayName": "Simple Blog",
-      "links": {
-        "site": "https://simpleblog.makeboldspark.com"
-      }
-    },
-    {
-      "id": "httpclientdecorator",
-      "name": "HttpClient Decorator",
-      "subdomain": "httpclientdecorator",
-      "url": "https://httpclientdecorator.makeboldspark.com",
-      "icon": "🔗",
-      "description": "Resilience patterns for .NET HTTP clients — retry, circuit breaker, caching, and logging decorators.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 110,
-      "strategicCategory": "api-context-integration",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Demonstrates practical API client resilience patterns.",
-      "contextContribution": "Shows implementation examples for reliable outbound HTTP behavior.",
-      "deliveryPattern": "Integration Need -> Resilience Pattern -> Client Implementation",
-      "audience": [
-        "backend developers",
-        ".NET teams"
-      ],
-      "capabilities": [
-        "HTTP clients",
-        "Polly",
-        "retry patterns",
-        "circuit breaker",
-        "logging"
-      ],
-      "displayName": "RequestSpark Pattern: HttpClient Decorator",
-      "tagline": "Structured API Resilience",
-      "status": "Reference Implementation",
-      "relatedInitiatives": [
-        "apitest",
-        "httpclientutility"
-      ],
-      "links": {
-        "site": "https://httpclientdecorator.makeboldspark.com"
-      }
-    },
-    {
-      "id": "httpclientutility",
-      "name": "HttpClient Utility",
-      "subdomain": "httpclientutility",
-      "url": "https://httpclientutility.makeboldspark.com",
-      "icon": "🔧",
-      "description": "Drop-in HttpClient wrapper for .NET 8-10 with Polly resilience, response caching, OpenTelemetry tracing, and batch execution orchestration.",
-      "host": "markhazleton.github.io",
-      "hostType": "github",
-      "tag": "GitHub Pages",
-      "active": true,
-      "featured": false,
-      "sortOrder": 120,
-      "strategicCategory": "api-context-integration",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Packages proven API client patterns into a reusable implementation accelerator.",
-      "contextContribution": "Provides concrete client behavior that can be reused instead of re-specified from scratch.",
-      "deliveryPattern": "Client Requirements -> Reusable Utility -> Consistent Integration",
-      "audience": [
-        ".NET developers",
-        "integration teams"
-      ],
-      "capabilities": [
-        "HTTP clients",
-        "resilience",
-        "OpenTelemetry",
-        "caching",
-        "batch execution"
-      ],
-      "displayName": "RequestSpark Pattern: HttpClient Utility",
-      "tagline": "Reusable API Client Infrastructure",
-      "status": "Reference Implementation",
-      "relatedInitiatives": [
-        "apitest",
-        "httpclientdecorator"
-      ],
-      "links": {
-        "site": "https://httpclientutility.makeboldspark.com"
-      }
-    },
-    {
-      "id": "slurper",
-      "name": "Slurper Spark",
-      "subdomain": "slurper",
-      "url": "https://slurper.makeboldspark.com",
-      "icon": "🎯",
-      "description": "MakeBoldSpark.Slurper NuGet package site — a .NET data extractor for XML, JSON, CSV, and HTML using dynamic objects.",
-      "host": "markhazleton.github.io",
-      "hostType": "github",
-      "tag": "GitHub Pages",
-      "active": true,
-      "featured": false,
-      "sortOrder": 130,
-      "strategicCategory": "api-context-integration",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Turns varied data formats into consumable implementation context.",
-      "contextContribution": "Extracts useful structure from XML, JSON, CSV, and HTML without requiring custom models first.",
-      "deliveryPattern": "Raw Data -> Structured Extraction -> Application Context",
-      "audience": [
-        "developers",
-        "data integration teams"
-      ],
-      "capabilities": [
-        "data extraction",
-        "XML",
-        "JSON",
-        "CSV",
-        "HTML"
-      ],
-      "tagline": "Extracting Structure from Raw Data",
-      "status": "Reference Implementation",
-      "relatedInitiatives": [
-        "slurper-demo",
-        "apitest"
-      ],
-      "displayName": "Slurper Spark",
-      "links": {
-        "site": "https://slurper.makeboldspark.com"
-      }
-    },
-    {
-      "id": "slurper-demo",
-      "name": "Slurper Demo",
-      "subdomain": "slurper-demo",
-      "url": "https://slurper-demo.makeboldspark.com",
-      "icon": "🕵️",
-      "description": "Interactive demo for the MakeBoldSpark.Slurper data extraction library covering XML, JSON, CSV, and HTML parsing.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 140,
-      "strategicCategory": "api-context-integration",
-      "initiativeType": "learning-system",
-      "makeBoldSparkRole": "Makes data extraction behavior inspectable through a working demonstration system.",
-      "contextContribution": "Provides examples that explain how raw data becomes usable application input.",
-      "deliveryPattern": "Sample Data -> Extraction Demo -> Implementation Example",
-      "audience": [
-        "developers",
-        "learners"
-      ],
-      "capabilities": [
-        "interactive examples",
-        "data parsing",
-        "implementation demonstration"
-      ],
-      "tagline": "Data Extraction by Example",
-      "status": "Demonstration System",
-      "relatedInitiatives": [
-        "slurper"
-      ],
-      "displayName": "Slurper Demo",
-      "links": {
-        "site": "https://slurper-demo.makeboldspark.com"
-      }
-    },
-    {
-      "id": "bootstrap",
-      "name": "Bootstrap Showcase",
-      "subdomain": "bootstrap",
-      "url": "https://bootstrap.makeboldspark.com",
-      "icon": "🅱️",
-      "description": "Component library and theme gallery built on Bootstrap 5, deployed to Azure Static Web Apps.",
-      "host": "gentle-smoke-063be0b10.6.azurestaticapps.net",
-      "hostType": "static",
-      "tag": "Static Web App",
-      "active": true,
-      "featured": false,
-      "sortOrder": 210,
-      "strategicCategory": "application-frameworks",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Demonstrates Bootstrap-based UI patterns that can accelerate application delivery.",
-      "contextContribution": "Provides concrete component examples and visual implementation guidance.",
-      "deliveryPattern": "UI Pattern -> Component Example -> Application Screen",
-      "audience": [
-        "frontend developers",
-        "application teams"
-      ],
-      "capabilities": [
-        "Bootstrap",
-        "component library",
-        "theme gallery"
-      ],
-      "displayName": "BootstrapSpark",
-      "tagline": "Accelerating Application Delivery",
-      "status": "Reference Implementation",
-      "relatedInitiatives": [
-        "web",
-        "ui",
-        "bootswatch"
-      ],
-      "links": {
-        "site": "https://bootstrap.makeboldspark.com"
-      }
-    },
-    {
-      "id": "bootswatch",
-      "name": "Bootswatch Themes",
-      "subdomain": "bootswatch",
-      "url": "https://bootswatch.makeboldspark.com",
-      "icon": "🎨",
-      "description": "Live preview and comparison of Bootswatch themes across Bootstrap components.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 220,
-      "strategicCategory": "application-frameworks",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Helps evaluate visual system choices through working component previews.",
-      "contextContribution": "Provides comparative UI examples that reduce ambiguity in design implementation.",
-      "deliveryPattern": "Theme Option -> Component Preview -> UI Decision",
-      "audience": [
-        "frontend developers",
-        "design-minded developers"
-      ],
-      "capabilities": [
-        "Bootstrap",
-        "Bootswatch",
-        "theme comparison"
-      ],
-      "tagline": "Theme Decisions by Preview",
-      "status": "Reference Implementation",
-      "relatedInitiatives": [
-        "bootstrap",
-        "ui"
-      ],
-      "displayName": "Bootswatch Themes",
-      "links": {
-        "site": "https://bootswatch.makeboldspark.com"
-      }
-    },
-    {
-      "id": "tailwind",
-      "name": "Tailwind Showcase",
-      "subdomain": "tailwind",
-      "url": "https://tailwind.makeboldspark.com",
-      "icon": "🌊",
-      "description": "Design system showcase and component gallery built with Tailwind CSS.",
-      "host": "markhazleton.github.io",
-      "hostType": "github",
-      "tag": "GitHub Pages",
-      "active": true,
-      "featured": false,
-      "sortOrder": 230,
-      "strategicCategory": "application-frameworks",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Demonstrates Tailwind-based implementation patterns for reusable application UI.",
-      "contextContribution": "Shows component-level examples that can guide future frontend implementation.",
-      "deliveryPattern": "Design Intent -> Tailwind Component -> Application UI",
-      "audience": [
-        "frontend developers",
-        "application teams"
-      ],
-      "capabilities": [
-        "Tailwind CSS",
-        "design systems",
-        "component gallery"
-      ],
-      "displayName": "TailwindSpark",
-      "tagline": "Modern UI Foundations",
-      "status": "Reference Implementation",
-      "relatedInitiatives": [
-        "ui",
-        "bootstrap"
-      ],
-      "links": {
-        "site": "https://tailwind.makeboldspark.com"
-      }
-    },
-    {
-      "id": "ui",
-      "name": "UI Components",
-      "subdomain": "ui",
-      "url": "https://ui.makeboldspark.com",
-      "icon": "🖥️",
-      "description": "Reusable UI component library and design system used across Make Bold Spark systems.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 240,
-      "strategicCategory": "application-frameworks",
-      "initiativeType": "platform-component",
-      "makeBoldSparkRole": "Provides reusable interface building blocks for consistent application delivery.",
-      "contextContribution": "Captures UI patterns as concrete, inspectable components.",
-      "deliveryPattern": "Reusable Pattern -> Shared Component -> Consistent Experience",
-      "audience": [
-        "frontend developers",
-        "product teams"
-      ],
-      "capabilities": [
-        "UI components",
-        "design system",
-        "reuse"
-      ],
-      "tagline": "Shared Interface Building Blocks",
-      "status": "Platform Component",
-      "relatedInitiatives": [
-        "bootstrap",
-        "tailwind",
-        "web"
-      ],
-      "displayName": "UI Components",
-      "links": {
-        "site": "https://ui.makeboldspark.com"
-      }
-    },
-    {
-      "id": "web",
-      "name": "Web Spark",
-      "subdomain": "web",
-      "url": "https://web.makeboldspark.com",
-      "icon": "🌐",
-      "description": "MakeBoldSpark platform — the publishing engine powering content-driven Make Bold Spark systems.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 250,
-      "strategicCategory": "application-frameworks",
-      "initiativeType": "platform-component",
-      "makeBoldSparkRole": "Provides the publishing and content platform pattern behind several Make Bold Spark systems.",
-      "contextContribution": "Turns content structure and site configuration into deployable web experiences.",
-      "deliveryPattern": "Content Model -> Publishing Platform -> Static-first Experience",
-      "audience": [
-        "developers",
-        "content system builders"
-      ],
-      "capabilities": [
-        "publishing",
-        "content platform",
-        "static-first sites"
-      ],
-      "displayName": "MakeBoldSpark",
-      "tagline": "Building Modern Web Applications Faster",
-      "status": "Platform Component",
-      "relatedInitiatives": [
-        "bootstrap",
-        "ui"
-      ],
-      "links": {
-        "site": "https://web.makeboldspark.com"
-      }
-    },
-    {
-      "id": "prism",
-      "name": "Prism",
-      "subdomain": "prism",
-      "url": "https://demo.makeboldspark.com/prism",
-      "icon": "🔷",
-      "description": "Code syntax highlighting and documentation tools powered by the Prism.js library.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 260,
-      "strategicCategory": "application-frameworks",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Supports clearer code examples and documentation experiences.",
-      "contextContribution": "Improves the readability of implementation guidance and technical examples.",
-      "deliveryPattern": "Code Example -> Highlighted Documentation -> Better Understanding",
-      "audience": [
-        "developers",
-        "technical writers"
-      ],
-      "capabilities": [
-        "syntax highlighting",
-        "documentation",
-        "code examples"
-      ],
-      "tagline": "Readable Code Examples",
-      "status": "Reference Implementation",
-      "relatedInitiatives": [
-        "web",
-        "simpleblog"
-      ],
-      "displayName": "Prism",
-      "links": {
-        "site": "https://demo.makeboldspark.com/prism"
-      }
-    },
-    {
-      "id": "async",
-      "name": "Async Patterns",
-      "subdomain": "async",
-      "url": "https://async.makeboldspark.com",
-      "icon": "⚡",
-      "description": "Interactive demonstrations of async/await, concurrency, and parallel execution in .NET.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 310,
-      "strategicCategory": "learning-demonstration",
-      "initiativeType": "learning-system",
-      "makeBoldSparkRole": "Makes concurrency concepts visible through working .NET examples.",
-      "contextContribution": "Provides concrete examples that explain runtime behavior and implementation tradeoffs.",
-      "deliveryPattern": "Concept -> Working Example -> Implementation Understanding",
-      "audience": [
-        ".NET developers",
-        "learners"
-      ],
-      "capabilities": [
-        "async/await",
-        "concurrency",
-        "parallel execution",
-        ".NET"
-      ],
-      "displayName": "AsyncSpark",
-      "tagline": "Understanding Asynchronous Programming",
-      "status": "Learning System",
-      "relatedInitiatives": [
-        "teach"
-      ],
-      "links": {
-        "site": "https://async.makeboldspark.com"
-      }
-    },
-    {
-      "id": "teach",
-      "name": "Teach",
-      "subdomain": "teach",
-      "url": "https://teach.makeboldspark.com",
-      "icon": "🎓",
-      "description": "Learning tools and educational content covering software development concepts and practices.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 320,
-      "strategicCategory": "learning-demonstration",
-      "initiativeType": "learning-system",
-      "makeBoldSparkRole": "Supports the Make Bold Spark goal of explaining practical software delivery through structured learning.",
-      "contextContribution": "Organizes technical concepts into teachable examples and learning flows.",
-      "deliveryPattern": "Concept -> Lesson Context -> Practical Understanding",
-      "audience": [
-        "learners",
-        "developers"
-      ],
-      "capabilities": [
-        "education",
-        "software concepts",
-        "guided learning"
-      ],
-      "displayName": "TeachSpark",
-      "tagline": "Educational Technology Demonstrations",
-      "status": "Learning System",
-      "relatedInitiatives": [
-        "async",
-        "trivia"
-      ],
-      "links": {
-        "site": "https://teach.makeboldspark.com"
-      }
-    },
-    {
-      "id": "trivia",
-      "name": "Trivia",
-      "subdomain": "trivia",
-      "url": "https://trivia.makeboldspark.com",
-      "icon": "🧠",
-      "description": "Interactive trivia engine with categories, scoring, and real-time multiplayer support.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 330,
-      "strategicCategory": "learning-demonstration",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Demonstrates a complete interactive application with state, scoring, and user workflows.",
-      "contextContribution": "Provides a working application pattern for interactive learning and game-like flows.",
-      "deliveryPattern": "Domain Rules -> Interactive Workflow -> Working Application",
-      "audience": [
-        "developers",
-        "learners"
-      ],
-      "capabilities": [
-        "interactive application",
-        "real-time workflows",
-        "scoring"
-      ],
-      "displayName": "TriviaSpark",
-      "tagline": "Learning Through Interactive Experiences",
-      "status": "Learning System",
-      "relatedInitiatives": [
-        "teach"
-      ],
-      "links": {
-        "site": "https://trivia.makeboldspark.com"
-      }
-    },
-    {
-      "id": "museum",
-      "name": "Museum",
-      "subdomain": "museum",
-      "url": "https://museum.makeboldspark.com",
-      "icon": "🏛️",
-      "description": "Digital museum experience showcasing curated collections and interactive exhibits.",
-      "host": "markhazleton.github.io",
-      "hostType": "github",
-      "tag": "GitHub Pages",
-      "active": true,
-      "featured": false,
-      "sortOrder": 340,
-      "strategicCategory": "emerging-initiatives",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Shows how curated information can become a navigable, interactive experience.",
-      "contextContribution": "Turns collection data and exhibit structure into user-facing context.",
-      "deliveryPattern": "Curated Content -> Exhibit Model -> Interactive Experience",
-      "audience": [
-        "developers",
-        "content creators"
-      ],
-      "capabilities": [
-        "curation",
-        "interactive exhibits",
-        "content modeling"
-      ],
-      "displayName": "MuseumSpark",
-      "tagline": "Curated Knowledge Experiences",
-      "status": "Emerging Initiative",
-      "relatedInitiatives": [
-        "teach"
-      ],
-      "links": {
-        "site": "https://museum.makeboldspark.com"
-      }
-    },
-    {
-      "id": "dataanalysis",
-      "name": "Data Analysis",
-      "subdomain": "dataanalysis",
-      "url": "https://dataanalysis.makeboldspark.com",
-      "icon": "📈",
-      "description": "Data visualization and analytics tools exploring patterns in real datasets.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 350,
-      "strategicCategory": "emerging-initiatives",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Demonstrates how raw data becomes insight through visualization and analysis.",
-      "contextContribution": "Converts datasets into patterns that support understanding and decisions.",
-      "deliveryPattern": "Raw Data -> Analysis -> Delivery Insight",
-      "audience": [
-        "developers",
-        "analysts"
-      ],
-      "capabilities": [
-        "data visualization",
-        "analytics",
-        "real datasets"
-      ],
-      "displayName": "DataSpark",
-      "tagline": "Turning Data into Delivery Insight",
-      "status": "Emerging Initiative",
-      "relatedInitiatives": [
-        "github-stats",
-        "git-spark"
-      ],
-      "links": {
-        "site": "https://dataanalysis.makeboldspark.com"
-      }
+      },
+      "group": "measure",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/git-spark"
+        }
+      ]
     },
     {
       "id": "github-stats",
@@ -895,7 +387,7 @@
       "subdomain": "github-stats",
       "url": "https://github-stats.makeboldspark.com",
       "icon": "📊",
-      "description": "GitHub user statistics dashboard focused on owned repositories, contribution activity, repository visibility, and profile-level reporting.",
+      "description": "A dashboard of the public GitHub repositories from Make Bold Solutions, with activity and AI-written summaries.",
       "host": "markhazleton.github.io",
       "hostType": "github",
       "tag": "GitHub Pages",
@@ -928,7 +420,802 @@
       ],
       "links": {
         "site": "https://github-stats.makeboldspark.com"
+      },
+      "group": "measure",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/github-stats-spark"
+        }
+      ]
+    },
+    {
+      "id": "nuget",
+      "name": "NuGet Packages",
+      "subdomain": "nuget",
+      "url": "https://nuget.makeboldspark.com/",
+      "icon": "📦",
+      "description": "Documentation for our free .NET packages: installation, guides and API reference.",
+      "hostType": "github",
+      "tag": "GitHub Pages",
+      "active": true,
+      "featured": false,
+      "sortOrder": 105,
+      "strategicCategory": "api-context-integration",
+      "initiativeType": "reference-implementation",
+      "deliveryPattern": "Package Need -> Guide -> Working Code",
+      "audience": [
+        ".NET developers"
+      ],
+      "capabilities": [
+        ".NET",
+        "NuGet",
+        "documentation"
+      ],
+      "displayName": "NuGet Packages",
+      "tagline": "Documentation for the Package Suite",
+      "status": "Package Documentation",
+      "relatedInitiatives": [],
+      "links": {
+        "site": "https://nuget.makeboldspark.com/"
+      },
+      "group": "build",
+      "more": [
+        {
+          "text": "HTTP client",
+          "url": "https://nuget.makeboldspark.com/packages/http-client/"
+        },
+        {
+          "text": "Data extraction (Slurper)",
+          "url": "https://nuget.makeboldspark.com/packages/slurper/"
+        },
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/NuGet"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "name": "DemoSite",
+      "subdomain": "demo",
+      "url": "https://demo.makeboldspark.com/",
+      "icon": "🧪",
+      "description": "Run the packages in your browser before you install them, and learn asynchronous .NET step by step.",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 106,
+      "strategicCategory": "api-context-integration",
+      "initiativeType": "reference-implementation",
+      "deliveryPattern": "Concept -> Working Example -> Your Code",
+      "audience": [
+        ".NET developers",
+        "learners"
+      ],
+      "capabilities": [
+        ".NET",
+        "async/await",
+        "package demos"
+      ],
+      "displayName": "DemoSite",
+      "tagline": "Working .NET Examples",
+      "status": "Demonstration System",
+      "relatedInitiatives": [],
+      "links": {
+        "site": "https://demo.makeboldspark.com/"
+      },
+      "group": "build",
+      "more": [
+        {
+          "text": "Async lessons",
+          "url": "https://demo.makeboldspark.com/Home/Learn"
+        },
+        {
+          "text": "HTTP client",
+          "url": "https://demo.makeboldspark.com/http/"
+        },
+        {
+          "text": "Slurper",
+          "url": "https://demo.makeboldspark.com/slurper"
+        },
+        {
+          "text": "Themes",
+          "url": "https://demo.makeboldspark.com/themes/"
+        },
+        {
+          "text": "Workflow chat",
+          "url": "https://demo.makeboldspark.com/chat"
+        },
+        {
+          "text": "Syntax highlighting",
+          "url": "https://demo.makeboldspark.com/prism"
+        }
+      ]
+    },
+    {
+      "id": "httpclientdecorator",
+      "name": "HttpClient Decorator",
+      "subdomain": "httpclientdecorator",
+      "url": "https://demo.makeboldspark.com/http/",
+      "icon": "🔗",
+      "description": "Resilience patterns for .NET HTTP clients — retry, circuit breaker, caching, and logging decorators.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 110,
+      "strategicCategory": "api-context-integration",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Demonstrates practical API client resilience patterns.",
+      "contextContribution": "Shows implementation examples for reliable outbound HTTP behavior.",
+      "deliveryPattern": "Integration Need -> Resilience Pattern -> Client Implementation",
+      "audience": [
+        "backend developers",
+        ".NET teams"
+      ],
+      "capabilities": [
+        "HTTP clients",
+        "Polly",
+        "retry patterns",
+        "circuit breaker",
+        "logging"
+      ],
+      "displayName": "RequestSpark Pattern: HttpClient Decorator",
+      "tagline": "Structured API Resilience",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "apitest",
+        "httpclientutility"
+      ],
+      "links": {
+        "site": "https://demo.makeboldspark.com/http/"
       }
+    },
+    {
+      "id": "httpclientutility",
+      "name": "HttpClient Utility",
+      "subdomain": "httpclientutility",
+      "url": "https://nuget.makeboldspark.com/packages/http-client/",
+      "icon": "🔧",
+      "description": "HttpClient wrapper for .NET with retries, response caching, OpenTelemetry tracing and batch requests.",
+      "host": "markhazleton.github.io",
+      "hostType": "github",
+      "tag": "GitHub Pages",
+      "active": true,
+      "featured": false,
+      "sortOrder": 120,
+      "strategicCategory": "api-context-integration",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Packages proven API client patterns into a reusable implementation accelerator.",
+      "contextContribution": "Provides concrete client behavior that can be reused instead of re-specified from scratch.",
+      "deliveryPattern": "Client Requirements -> Reusable Utility -> Consistent Integration",
+      "audience": [
+        ".NET developers",
+        "integration teams"
+      ],
+      "capabilities": [
+        "HTTP clients",
+        "resilience",
+        "OpenTelemetry",
+        "caching",
+        "batch execution"
+      ],
+      "displayName": "RequestSpark Pattern: HttpClient Utility",
+      "tagline": "Reusable API Client Infrastructure",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "apitest",
+        "httpclientdecorator"
+      ],
+      "links": {
+        "site": "https://nuget.makeboldspark.com/packages/http-client/"
+      }
+    },
+    {
+      "id": "slurper",
+      "name": "Slurper Spark",
+      "subdomain": "slurper",
+      "url": "https://nuget.makeboldspark.com/packages/slurper/",
+      "icon": "🎯",
+      "description": "Slurper, a .NET package that reads XML, JSON, CSV and HTML into dynamic objects.",
+      "host": "markhazleton.github.io",
+      "hostType": "github",
+      "tag": "GitHub Pages",
+      "active": true,
+      "featured": false,
+      "sortOrder": 130,
+      "strategicCategory": "api-context-integration",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Turns varied data formats into consumable implementation context.",
+      "contextContribution": "Extracts useful structure from XML, JSON, CSV, and HTML without requiring custom models first.",
+      "deliveryPattern": "Raw Data -> Structured Extraction -> Application Context",
+      "audience": [
+        "developers",
+        "data integration teams"
+      ],
+      "capabilities": [
+        "data extraction",
+        "XML",
+        "JSON",
+        "CSV",
+        "HTML"
+      ],
+      "tagline": "Extracting Structure from Raw Data",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "slurper-demo",
+        "apitest"
+      ],
+      "displayName": "Slurper Spark",
+      "links": {
+        "site": "https://nuget.makeboldspark.com/packages/slurper/"
+      }
+    },
+    {
+      "id": "slurper-demo",
+      "name": "Slurper Demo",
+      "subdomain": "slurper-demo",
+      "url": "https://demo.makeboldspark.com/slurper",
+      "icon": "🕵️",
+      "description": "Try the Slurper data extraction package with XML, JSON, CSV and HTML.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 140,
+      "strategicCategory": "api-context-integration",
+      "initiativeType": "learning-system",
+      "makeBoldSparkRole": "Makes data extraction behavior inspectable through a working demonstration system.",
+      "contextContribution": "Provides examples that explain how raw data becomes usable application input.",
+      "deliveryPattern": "Sample Data -> Extraction Demo -> Implementation Example",
+      "audience": [
+        "developers",
+        "learners"
+      ],
+      "capabilities": [
+        "interactive examples",
+        "data parsing",
+        "implementation demonstration"
+      ],
+      "tagline": "Data Extraction by Example",
+      "status": "Demonstration System",
+      "relatedInitiatives": [
+        "slurper"
+      ],
+      "displayName": "Slurper Demo",
+      "links": {
+        "site": "https://demo.makeboldspark.com/slurper"
+      }
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap Showcase",
+      "subdomain": "bootstrap",
+      "url": "https://bootstrap.makeboldspark.com",
+      "icon": "🅱️",
+      "description": "A React portfolio site that shows Bootstrap components, interactive demos and data tables.",
+      "host": "gentle-smoke-063be0b10.6.azurestaticapps.net",
+      "hostType": "static",
+      "tag": "Static Web App",
+      "active": true,
+      "featured": false,
+      "sortOrder": 210,
+      "strategicCategory": "application-frameworks",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Demonstrates Bootstrap-based UI patterns that can accelerate application delivery.",
+      "contextContribution": "Provides concrete component examples and visual implementation guidance.",
+      "deliveryPattern": "UI Pattern -> Component Example -> Application Screen",
+      "audience": [
+        "frontend developers",
+        "application teams"
+      ],
+      "capabilities": [
+        "Bootstrap",
+        "component library",
+        "theme gallery"
+      ],
+      "displayName": "BootstrapSpark",
+      "tagline": "Accelerating Application Delivery",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "ui",
+        "bootswatch"
+      ],
+      "links": {
+        "site": "https://bootstrap.makeboldspark.com"
+      },
+      "group": "design",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/BootstrapSpark"
+        }
+      ]
+    },
+    {
+      "id": "bootswatch",
+      "name": "Bootswatch Themes",
+      "subdomain": "bootswatch",
+      "url": "https://demo.makeboldspark.com/themes/",
+      "icon": "🎨",
+      "description": "Live preview and comparison of Bootswatch themes across Bootstrap components.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 220,
+      "strategicCategory": "application-frameworks",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Helps evaluate visual system choices through working component previews.",
+      "contextContribution": "Provides comparative UI examples that reduce ambiguity in design implementation.",
+      "deliveryPattern": "Theme Option -> Component Preview -> UI Decision",
+      "audience": [
+        "frontend developers",
+        "design-minded developers"
+      ],
+      "capabilities": [
+        "Bootstrap",
+        "Bootswatch",
+        "theme comparison"
+      ],
+      "tagline": "Theme Decisions by Preview",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "bootstrap",
+        "ui"
+      ],
+      "displayName": "Bootswatch Themes",
+      "links": {
+        "site": "https://demo.makeboldspark.com/themes/"
+      }
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind Showcase",
+      "subdomain": "tailwind",
+      "url": "https://tailwind.makeboldspark.com",
+      "icon": "🌊",
+      "description": "Tailwind CSS components, animations and a sample dashboard, built with React and TypeScript.",
+      "host": "markhazleton.github.io",
+      "hostType": "github",
+      "tag": "GitHub Pages",
+      "active": true,
+      "featured": false,
+      "sortOrder": 230,
+      "strategicCategory": "application-frameworks",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Demonstrates Tailwind-based implementation patterns for reusable application UI.",
+      "contextContribution": "Shows component-level examples that can guide future frontend implementation.",
+      "deliveryPattern": "Design Intent -> Tailwind Component -> Application UI",
+      "audience": [
+        "frontend developers",
+        "application teams"
+      ],
+      "capabilities": [
+        "Tailwind CSS",
+        "design systems",
+        "component gallery"
+      ],
+      "displayName": "TailwindSpark",
+      "tagline": "Modern UI Foundations",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "ui",
+        "bootstrap"
+      ],
+      "links": {
+        "site": "https://tailwind.makeboldspark.com"
+      },
+      "group": "design",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/TailwindSpark"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "name": "UI Sample",
+      "subdomain": "ui",
+      "url": "https://ui.makeboldspark.com",
+      "icon": "🖥️",
+      "description": "The same employee directory built nine ways, including MVC, Razor Pages, React, Vue, htmx and Blazor, so you can compare them.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 240,
+      "strategicCategory": "application-frameworks",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Compares user interface approaches by solving one problem in each of them.",
+      "contextContribution": "Shows the real differences between UI technologies with identical requirements.",
+      "deliveryPattern": "One Requirement -> Nine Implementations -> Informed Choice",
+      "audience": [
+        "frontend developers",
+        "product teams"
+      ],
+      "capabilities": [
+        "ASP.NET Core",
+        "React",
+        "Vue",
+        "htmx",
+        "Blazor"
+      ],
+      "tagline": "One Problem, Nine Ways to Build It",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "bootstrap",
+        "tailwind"
+      ],
+      "displayName": "UISampleSpark",
+      "links": {
+        "site": "https://ui.makeboldspark.com"
+      },
+      "group": "design",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/UISampleSpark"
+        }
+      ]
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "subdomain": "prism",
+      "url": "https://demo.makeboldspark.com/prism",
+      "icon": "🔷",
+      "description": "Code syntax highlighting and documentation tools powered by the Prism.js library.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 260,
+      "strategicCategory": "application-frameworks",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Supports clearer code examples and documentation experiences.",
+      "contextContribution": "Improves the readability of implementation guidance and technical examples.",
+      "deliveryPattern": "Code Example -> Highlighted Documentation -> Better Understanding",
+      "audience": [
+        "developers",
+        "technical writers"
+      ],
+      "capabilities": [
+        "syntax highlighting",
+        "documentation",
+        "code examples"
+      ],
+      "tagline": "Readable Code Examples",
+      "status": "Reference Implementation",
+      "relatedInitiatives": [
+        "simpleblog"
+      ],
+      "displayName": "Prism",
+      "links": {
+        "site": "https://demo.makeboldspark.com/prism"
+      }
+    },
+    {
+      "id": "async",
+      "name": "Async Patterns",
+      "subdomain": "async",
+      "url": "https://demo.makeboldspark.com/Home/Learn",
+      "icon": "⚡",
+      "description": "Interactive demonstrations of async/await, concurrency, and parallel execution in .NET.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 310,
+      "strategicCategory": "learning-demonstration",
+      "initiativeType": "learning-system",
+      "makeBoldSparkRole": "Makes concurrency concepts visible through working .NET examples.",
+      "contextContribution": "Provides concrete examples that explain runtime behavior and implementation tradeoffs.",
+      "deliveryPattern": "Concept -> Working Example -> Implementation Understanding",
+      "audience": [
+        ".NET developers",
+        "learners"
+      ],
+      "capabilities": [
+        "async/await",
+        "concurrency",
+        "parallel execution",
+        ".NET"
+      ],
+      "displayName": "AsyncSpark",
+      "tagline": "Understanding Asynchronous Programming",
+      "status": "Learning System",
+      "relatedInitiatives": [
+        "teach"
+      ],
+      "links": {
+        "site": "https://demo.makeboldspark.com/Home/Learn"
+      }
+    },
+    {
+      "id": "teach",
+      "name": "Teach",
+      "subdomain": "teach",
+      "url": "https://teach.makeboldspark.com",
+      "icon": "🎓",
+      "description": "Teachers can create standards-aligned worksheets with the help of AI.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 320,
+      "strategicCategory": "learning-demonstration",
+      "initiativeType": "learning-system",
+      "makeBoldSparkRole": "Applies AI to a concrete classroom task.",
+      "contextContribution": "Turns standards and a teaching style into usable worksheets.",
+      "deliveryPattern": "Standard -> Worksheet Request -> Classroom Material",
+      "audience": [
+        "teachers",
+        "developers"
+      ],
+      "capabilities": [
+        "worksheets",
+        "education",
+        "AI"
+      ],
+      "displayName": "TeachSpark",
+      "tagline": "AI Worksheets for Teachers",
+      "status": "Learning System",
+      "relatedInitiatives": [
+        "async",
+        "trivia"
+      ],
+      "links": {
+        "site": "https://teach.makeboldspark.com"
+      },
+      "group": "use",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/TeachSpark"
+        }
+      ]
+    },
+    {
+      "id": "trivia",
+      "name": "Trivia",
+      "subdomain": "trivia",
+      "url": "https://makeboldspark.com/TriviaSpark",
+      "icon": "🧠",
+      "description": "Play trivia shows on topics from world geography to 1980s music.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 330,
+      "strategicCategory": "learning-demonstration",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Demonstrates a complete interactive application with state, scoring, and user workflows.",
+      "contextContribution": "Provides a working application pattern for interactive learning and game-like flows.",
+      "deliveryPattern": "Topic -> Question Set -> Trivia Game",
+      "audience": [
+        "developers",
+        "learners"
+      ],
+      "capabilities": [
+        "trivia",
+        "games",
+        "AI-written questions"
+      ],
+      "displayName": "TriviaSpark",
+      "tagline": "Learning Through Interactive Experiences",
+      "status": "Learning System",
+      "relatedInitiatives": [
+        "teach"
+      ],
+      "links": {
+        "site": "https://makeboldspark.com/TriviaSpark"
+      },
+      "group": "use"
+    },
+    {
+      "id": "arrow",
+      "name": "ArrowSpark",
+      "subdomain": "arrow",
+      "url": "https://arrow.makeboldspark.com/",
+      "icon": "🏹",
+      "description": "A puzzle game: clear the board by sending each arrow off its edge. You can never get stuck.",
+      "hostType": "static",
+      "tag": "Static Web App",
+      "active": true,
+      "featured": false,
+      "sortOrder": 335,
+      "strategicCategory": "learning-demonstration",
+      "initiativeType": "reference-implementation",
+      "deliveryPattern": "Game Rules -> Specification -> Playable Game",
+      "audience": [
+        "players",
+        "developers"
+      ],
+      "capabilities": [
+        "game",
+        "puzzle",
+        "spec-driven development"
+      ],
+      "displayName": "ArrowSpark",
+      "tagline": "A Puzzle Game with Arrows",
+      "status": "Game",
+      "relatedInitiatives": [],
+      "links": {
+        "site": "https://arrow.makeboldspark.com/"
+      },
+      "group": "use",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/ArrowSpark"
+        }
+      ]
+    },
+    {
+      "id": "museum",
+      "name": "Museum",
+      "subdomain": "museum",
+      "url": "https://museum.makeboldspark.com",
+      "icon": "🏛️",
+      "description": "Plan art museum trips across North America: find museums worth a visit and decide which to see first.",
+      "host": "markhazleton.github.io",
+      "hostType": "github",
+      "tag": "GitHub Pages",
+      "active": true,
+      "featured": false,
+      "sortOrder": 340,
+      "strategicCategory": "emerging-initiatives",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Turns a plain membership list into a planning tool.",
+      "contextContribution": "Enriches museum data so that visits can be compared and ranked.",
+      "deliveryPattern": "Museum List -> Enriched Data -> Trip Plan",
+      "audience": [
+        "art lovers",
+        "travelers"
+      ],
+      "capabilities": [
+        "museums",
+        "trip planning",
+        "curated data"
+      ],
+      "displayName": "MuseumSpark",
+      "tagline": "Plan Your Museum Trips",
+      "status": "Emerging Initiative",
+      "relatedInitiatives": [
+        "teach"
+      ],
+      "links": {
+        "site": "https://museum.makeboldspark.com"
+      },
+      "group": "use",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/MuseumSpark"
+        }
+      ]
+    },
+    {
+      "id": "barcode",
+      "name": "Barcode Lab",
+      "subdomain": "barcode",
+      "url": "https://barcode.makeboldspark.com/",
+      "icon": "🏷️",
+      "description": "Create barcodes and QR codes, and see how product codes such as UPC and GS1 work.",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 345,
+      "strategicCategory": "emerging-initiatives",
+      "initiativeType": "reference-implementation",
+      "deliveryPattern": "Product Data -> Code -> Printable Image",
+      "audience": [
+        "small businesses",
+        "developers"
+      ],
+      "capabilities": [
+        "barcodes",
+        "QR codes",
+        "GS1",
+        ".NET"
+      ],
+      "displayName": "Barcode Lab",
+      "tagline": "Barcodes and QR Codes",
+      "status": "Demonstration System",
+      "relatedInitiatives": [],
+      "links": {
+        "site": "https://barcode.makeboldspark.com/"
+      },
+      "group": "use",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/barcodelib"
+        }
+      ]
+    },
+    {
+      "id": "dataanalysis",
+      "name": "Data Analysis",
+      "subdomain": "dataanalysis",
+      "url": "https://dataanalysis.makeboldspark.com",
+      "icon": "📈",
+      "description": "Pick a sample data set, then explore it with tables, pivot tables and charts.",
+      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
+      "hostType": "azure",
+      "tag": "Azure",
+      "active": true,
+      "featured": false,
+      "sortOrder": 350,
+      "strategicCategory": "emerging-initiatives",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Demonstrates how raw data becomes insight through visualization and analysis.",
+      "contextContribution": "Converts datasets into patterns that support understanding and decisions.",
+      "deliveryPattern": "Raw Data -> Analysis -> Delivery Insight",
+      "audience": [
+        "developers",
+        "analysts"
+      ],
+      "capabilities": [
+        "data visualization",
+        "analytics",
+        "real datasets"
+      ],
+      "displayName": "DataSpark",
+      "tagline": "Turning Data into Delivery Insight",
+      "status": "Emerging Initiative",
+      "relatedInitiatives": [
+        "github-stats",
+        "git-spark"
+      ],
+      "links": {
+        "site": "https://dataanalysis.makeboldspark.com"
+      },
+      "group": "use"
+    },
+    {
+      "id": "mom",
+      "name": "Mechanics of Motherhood",
+      "subdomain": "mom",
+      "url": "https://mechanicsofmotherhood.com/",
+      "icon": "🍲",
+      "description": "Tested family recipes and meal ideas for busy working mothers.",
+      "hostType": "github",
+      "tag": "GitHub Pages",
+      "active": true,
+      "featured": false,
+      "sortOrder": 355,
+      "strategicCategory": "emerging-initiatives",
+      "initiativeType": "reference-implementation",
+      "deliveryPattern": "Recipe Data -> Public API -> Recipe Site",
+      "audience": [
+        "families"
+      ],
+      "capabilities": [
+        "recipes",
+        "meal planning"
+      ],
+      "displayName": "Mechanics of Motherhood",
+      "tagline": "Real Recipes for Real Moms",
+      "status": "Live Site",
+      "relatedInitiatives": [],
+      "links": {
+        "site": "https://mechanicsofmotherhood.com/"
+      },
+      "group": "use"
     },
     {
       "id": "keypresscounter",
@@ -936,73 +1223,82 @@
       "subdomain": "keypresscounter",
       "url": "https://keypresscounter.makeboldspark.com",
       "icon": "⌨️",
-      "description": "Track keystrokes, measure WPM, and explore typing patterns in real time.",
+      "description": "A small Windows tray program that counts keystrokes and mouse clicks and shows system performance. It never records what you type.",
       "host": "markhazleton.github.io",
       "hostType": "github",
       "tag": "GitHub Pages",
       "active": true,
       "featured": false,
       "sortOrder": 370,
-      "strategicCategory": "learning-demonstration",
+      "strategicCategory": "emerging-initiatives",
       "initiativeType": "learning-system",
-      "makeBoldSparkRole": "Demonstrates real-time input tracking and feedback loops.",
-      "contextContribution": "Turns user input events into measurable behavior and immediate feedback.",
-      "deliveryPattern": "Input Events -> Metrics -> Feedback",
+      "makeBoldSparkRole": "Shows a focused desktop utility that keeps its data on the computer.",
+      "contextContribution": "Turns input counts and system performance into a private, local activity summary.",
+      "deliveryPattern": "Input Activity -> Counts -> Local Report",
       "audience": [
         "learners",
         "developers"
       ],
       "capabilities": [
-        "real-time input",
-        "metrics",
-        "feedback loops"
+        "Windows",
+        "system tray",
+        "input counts",
+        "performance monitoring"
       ],
-      "tagline": "Real-Time Input Feedback",
-      "status": "Demonstration System",
+      "tagline": "Windows Input and Performance Monitor",
+      "status": "Windows Utility",
       "relatedInitiatives": [
-        "wpm"
+        "git-spark"
       ],
       "displayName": "Keypress Counter",
       "links": {
         "site": "https://keypresscounter.makeboldspark.com"
-      }
+      },
+      "group": "use",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/KeyPressCounter"
+        }
+      ]
     },
     {
       "id": "wpm",
-      "name": "WPM Trainer",
+      "name": "Web Project Mechanics",
       "subdomain": "wpm",
       "url": "https://wpm.makeboldspark.com",
-      "icon": "🏃",
-      "description": "Typing speed and accuracy training tool with progressive challenges.",
+      "icon": "🗂️",
+      "description": "The history and documentation of a web content management system that has evolved over two decades.",
       "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
       "hostType": "azure",
       "tag": "Azure",
       "active": true,
       "featured": false,
       "sortOrder": 380,
-      "strategicCategory": "learning-demonstration",
-      "initiativeType": "learning-system",
-      "makeBoldSparkRole": "Shows a focused practice workflow with measurable progress.",
-      "contextContribution": "Turns practice sessions into performance context and improvement feedback.",
-      "deliveryPattern": "Practice -> Measurement -> Improvement",
+      "strategicCategory": "application-frameworks",
+      "initiativeType": "reference-implementation",
+      "makeBoldSparkRole": "Documents the content management system that came before the Spark projects.",
+      "contextContribution": "Keeps the lessons of a long-lived web platform available.",
+      "deliveryPattern": "Content -> Shared Platform -> Many Sites",
       "audience": [
-        "learners",
-        "developers"
+        "developers",
+        "site owners"
       ],
       "capabilities": [
-        "training workflow",
-        "progressive challenge",
-        "performance metrics"
+        "content management",
+        "multi-site",
+        "documentation"
       ],
-      "tagline": "Practice, Measure, Improve",
-      "status": "Learning System",
+      "tagline": "Two Decades of Content Management",
+      "status": "Documentation",
       "relatedInitiatives": [
-        "keypresscounter"
+        "simpleblog"
       ],
-      "displayName": "WPM Trainer",
+      "displayName": "Web Project Mechanics",
       "links": {
         "site": "https://wpm.makeboldspark.com"
-      }
+      },
+      "group": "background"
     },
     {
       "id": "art",
@@ -1010,7 +1306,7 @@
       "subdomain": "art",
       "url": "https://art.makeboldspark.com",
       "icon": "🎨",
-      "description": "Generative art and creative coding reference implementations exploring algorithmic aesthetics.",
+      "description": "Browse art collections from the Art Institute of Chicago and chat with AI about the works.",
       "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
       "hostType": "azure",
       "tag": "Azure",
@@ -1019,27 +1315,34 @@
       "sortOrder": 390,
       "strategicCategory": "emerging-initiatives",
       "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Demonstrates creative coding as inspectable algorithmic behavior.",
-      "contextContribution": "Turns generation rules and parameters into visible outcomes.",
-      "deliveryPattern": "Algorithm -> Parameters -> Generated Output",
+      "makeBoldSparkRole": "Shows a complete application built on a public museum API.",
+      "contextContribution": "Combines public collection data with AI conversation.",
+      "deliveryPattern": "Public API -> Curated Collections -> AI Conversation",
       "audience": [
-        "creative developers",
-        "learners"
+        "art lovers",
+        ".NET developers"
       ],
       "capabilities": [
-        "creative coding",
-        "generative systems",
-        "algorithmic examples"
+        "Art Institute of Chicago API",
+        "collections",
+        "AI chat"
       ],
       "displayName": "ArtSpark",
-      "tagline": "Creative Coding as Working Software",
+      "tagline": "Discover Art Collections",
       "status": "Emerging Initiative",
       "relatedInitiatives": [
         "museum"
       ],
       "links": {
         "site": "https://art.makeboldspark.com"
-      }
+      },
+      "group": "use",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/ArtSpark"
+        }
+      ]
     },
     {
       "id": "support",
@@ -1047,7 +1350,7 @@
       "subdomain": "support",
       "url": "https://support.makeboldspark.com",
       "icon": "💙",
-      "description": "SupportSpark — a safe, distraction-free space to share your journey through difficult times with the people who matter most. Private, secure, and ad-free.",
+      "description": "Share updates with family and friends through an illness or a hard time, in private and without ads. Try the demo or request an account.",
       "host": "markhazleton.github.io",
       "hostType": "github",
       "tag": "GitHub Pages",
@@ -1072,12 +1375,18 @@
       "tagline": "Focused Human-Centered Workflows",
       "status": "Reference Implementation",
       "relatedInitiatives": [
-        "web",
         "ui"
       ],
       "links": {
         "site": "https://support.makeboldspark.com"
-      }
+      },
+      "group": "use",
+      "more": [
+        {
+          "text": "Source code",
+          "url": "https://github.com/MakeBoldSolutions/SupportSpark"
+        }
+      ]
     }
   ]
 }

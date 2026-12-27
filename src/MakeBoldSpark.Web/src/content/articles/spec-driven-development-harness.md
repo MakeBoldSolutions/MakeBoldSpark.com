@@ -8,6 +8,7 @@ published: 2026-06-15
 updated: 2026-06-15
 featured: true
 layout: layouts/article.njk
+section: articles
 permalink: "/insights/{{ system }}/{{ page.fileSlug }}/index.html"
 ---
 

@@ -10,6 +10,7 @@ using MakeBoldSpark.Api.Features.AsyncDemo.WeatherPatterns;
 using MakeBoldSpark.Api.Features.Auth;
 using MakeBoldSpark.Api.Features.Health;
 using MakeBoldSpark.Api.Features.PublicContent;
+using MakeBoldSpark.Api.Features.PublicSite;
 using MakeBoldSpark.Api.Features.Recipe;
 using MakeBoldSpark.Api.Features.SupportSpark;
 using MakeBoldSpark.Api.Features.MakeBoldSpark;
@@ -409,6 +410,7 @@ if (args.Length > 0 && args[0] == "grant-admin")
 // Middleware pipeline
 app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseCors(CorsSetup.PolicyName);
+app.UseMovedPages();
 app.UseDefaultFiles();   // serves wwwroot/index.html at "/"
 app.UseStaticFiles();    // serves wwwroot/**
 app.UseWebSparkModules();

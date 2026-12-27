@@ -16,7 +16,7 @@ public class SeoOptionsTests
         var options = new SeoOptions();
 
         // Assert
-        options.BaseUrl.Should().Be("https://webspark.markhazleton.com");
+        options.BaseUrl.Should().Be("https://makeboldspark.com");
     }
 
     [TestMethod]
@@ -26,7 +26,7 @@ public class SeoOptionsTests
         var options = new SeoOptions();
 
         // Assert
-        options.SiteName.Should().Be("WebSpark");
+        options.SiteName.Should().Be("Make Bold Spark");
     }
 
     [TestMethod]
@@ -36,7 +36,7 @@ public class SeoOptionsTests
         var options = new SeoOptions();
 
         // Assert
-        options.DefaultDescription.Should().Be("WebSpark - A modular .NET web application with AI integration.");
+        options.DefaultDescription.Should().Be("Make Bold Spark - A modular .NET web application with AI integration.");
     }
 
     [TestMethod]
@@ -46,7 +46,7 @@ public class SeoOptionsTests
         var options = new SeoOptions();
 
         // Assert
-        options.DefaultKeywords.Should().Be("webspark, asp.net core, ai, openai, recipes, trivia");
+        options.DefaultKeywords.Should().Be("make bold spark, asp.net core, ai, openai, recipes, trivia");
     }
 
     [TestMethod]
@@ -56,7 +56,7 @@ public class SeoOptionsTests
         var options = new SeoOptions();
 
         // Assert
-        options.DefaultOgImage.Should().Be("/dist/img/social/webspark-default.png");
+        options.DefaultOgImage.Should().Be("/assets/makebold/logos/make-bold-solutions-vertical.png");
     }
 
     [TestMethod]
@@ -76,7 +76,7 @@ public class SeoOptionsTests
         var options = new SeoOptions();
 
         // Assert
-        options.OrganizationName.Should().Be("WebSpark");
+        options.OrganizationName.Should().Be("Make Bold Spark");
     }
 
     [TestMethod]

@@ -1,6 +1,6 @@
 # MakeBoldSpark
 
-**WebSpark consolidation:** production administration and every LLM call now belong to this backend. [Ownership, configuration, data preparation and rollback](docs/WEBSPARK-CONSOLIDATION.md). Local changes await production acceptance.
+**One backend:** production administration and every LLM call now belong to this backend. [Ownership, configuration, data preparation and rollback](docs/WEBSPARK-CONSOLIDATION.md). Local changes await production acceptance.
 
 **Live Site**: [makeboldspark.com](https://makeboldspark.com)
 
