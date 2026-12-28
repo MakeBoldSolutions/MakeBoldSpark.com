@@ -106,15 +106,40 @@ Features/
   MakeBoldSparkEndpoints.cs
   MakeBoldSparkModels.cs
   MakeBoldSparkService.cs
+ Museums/
+  Migrations/
+   20261228164956_InitialMuseums.cs
+   20261228164956_InitialMuseums.Designer.cs
+   MuseumDbContextModelSnapshot.cs
+  MuseumData.cs
+  MuseumEndpoints.cs
+  MuseumImporter.cs
+  MuseumModels.cs
+  MuseumQueries.cs
+  MuseumSetup.cs
  PublicContent/
   ContentModels.cs
   ContentService.cs
   PublicContentEndpoints.cs
+ PublicSite/MovedPages.cs
  Recipe/
   RecipeEndpoints.cs
   RecipeMaintenanceContracts.cs
   RecipeMaintenanceEndpoints.cs
   RecipeService.cs
+ SupportSpark/
+  Migrations/
+   20261227015223_InitialSupportSpark.cs
+   20261227015223_InitialSupportSpark.Designer.cs
+   SupportSparkDbContextModelSnapshot.cs
+  SupportSparkAccounts.cs
+  SupportSparkAdmin.cs
+  SupportSparkData.cs
+  SupportSparkEndpoints.cs
+  SupportSparkModels.cs
+  SupportSparkService.cs
+  SupportSparkSessions.cs
+  SupportSparkSetup.cs
 Infrastructure/
  Auth/AuthorizationSetup.cs
  Cors/CorsSetup.cs

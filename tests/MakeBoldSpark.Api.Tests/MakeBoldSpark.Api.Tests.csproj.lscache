@@ -76,10 +76,15 @@ Features/
   FamilyMemoryTests.cs
  Health/HealthEndpointTests.cs
  MakeBoldSpark/MakeBoldSparkEndpointTests.cs
+ Museums/MuseumTests.cs
  PublicContent/PublicContentEndpointTests.cs
+ PublicSite/
+  PublicSiteTests.cs
+  RegistrationTests.cs
  Recipe/
   RecipeEndpointTests.cs
   RecipeMaintenanceEndpointTests.cs
+ SupportSpark/SupportSparkTests.cs
  CmsHostingTests.cs
  ImportedStoreStartupTests.cs
  LocalSetupTests.cs
