@@ -315,5 +315,8 @@ visitor's words out of addresses and logs. The plan has to record this in an ADR
 Status on 2026-12-28: the art facts of slice A are built in MuseumSpark. They cover 615 artists in 266 museums. About
 a quarter of the paintings found belong to museums that are not in the dataset, so SC-002 waits for those museums. The positions still have to be moved into the museum records.
 
+Slice B is built in MuseumSpark as the page `/search`. It uses the positions the site already publishes, most of them from
+Google, so FR-005 is still open.
+
 **Rolling back:** A and B are files on a static site, so publishing the previous version undoes them. C and D are turned
 off in configuration, and the site returns to search by name, artist and place. Embeddings can be deleted and rebuilt.
