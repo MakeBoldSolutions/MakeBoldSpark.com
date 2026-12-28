@@ -1,12 +1,12 @@
 openapi: "3.0.3"
 info:
   title: MakeBoldSpark – Museums API
-  version: "0.1.0"
+  version: "1.0.0"
   description: >
-    DRAFT, not implemented. See spec.md. Moves to .knowledge/system/contracts/museums.yaml when agreed.
+    The museums of museum.makeboldspark.com, imported from the data that site publishes.
     Public routes are anonymous, read-only and callable from any origin without credentials.
-    Missing values are omitted. Fields sourced from Google (address, position, hours, phone, business status) are left
-    out until the question in spec.md is settled.
+    Missing values are omitted. Address, position, hours, phone and business status are left out because they came from
+    Google. Any route can answer 503 while the museum database is not set up.
 
 servers:
   - url: https://makeboldspark.com
@@ -47,19 +47,6 @@ paths:
       responses:
         "200": { description: Filter values, content: { application/json: { schema: { $ref: '#/components/schemas/Facets' } } } }
         "429": { $ref: '#/components/responses/TooMany' }
-  /api/public/museums/nearby:
-    get:
-      operationId: ListNearbyMuseums
-      summary: Museums around a position, nearest first. Not available until map positions are cleared for republishing.
-      parameters:
-        - { name: latitude, in: query, required: true, schema: { type: number, minimum: -90, maximum: 90 } }
-        - { name: longitude, in: query, required: true, schema: { type: number, minimum: -180, maximum: 180 } }
-        - { name: radius_km, in: query, schema: { type: number, minimum: 1, maximum: 200, default: 50 } }
-        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
-      responses:
-        "200": { description: Nearby museums, content: { application/json: { schema: { $ref: '#/components/schemas/NearbyMuseums' } } } }
-        "400": { $ref: '#/components/responses/Invalid' }
-        "429": { $ref: '#/components/responses/TooMany' }
   /api/public/museums/{museumId}:
     get:
       operationId: GetMuseum
@@ -81,6 +68,7 @@ paths:
         "200": { description: Imported, content: { application/json: { schema: { $ref: '#/components/schemas/ImportResult' } } } }
         "401": { description: Not signed in }
         "403": { description: Administrator role required }
+        "400": { $ref: '#/components/responses/Invalid' }
         "409": { description: Another import is running, or too many museums would be removed. Nothing changed. }
         "502": { description: The published data could not be read or is invalid. Nothing changed. }
 
@@ -144,16 +132,6 @@ components:
         limit: { type: integer }
         offset: { type: integer }
         results: { type: array, items: { $ref: '#/components/schemas/MuseumSummary' } }
-    NearbyMuseums:
-      type: object
-      required: [results]
-      properties:
-        results:
-          type: array
-          items:
-            allOf:
-              - $ref: '#/components/schemas/MuseumSummary'
-              - { type: object, required: [distance_km], properties: { distance_km: { type: number } } }
     Facet:
       type: object
       required: [value, count]

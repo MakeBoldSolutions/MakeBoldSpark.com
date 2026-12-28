@@ -68,6 +68,7 @@ public class MakeBoldSparkRealAuthWebApplicationFactory : WebApplicationFactory<
                 ["ConnectionStrings:DefaultConnection"] = $"Data Source={_dbName};Mode=Memory;Cache=Shared;",
                 ["ConnectionStrings:RecipeConnection"] = $"Data Source={_recipeDbName};Mode=Memory;Cache=Shared;",
                 ["ConnectionStrings:MakeBoldSparkConnection"] = $"Data Source={_makeBoldSparkDbName};Mode=Memory;Cache=Shared;",
+                ["ConnectionStrings:Museums"] = "", // off, so tests do not open the developer's museum database
                 ["Database:ApplyMigrationsOnStartup"] = "true",
                 ["Database:SeedOnStartup"] = "false",
                 ["Jwt:SigningKey"] = TestSigningKey,

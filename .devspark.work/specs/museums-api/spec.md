@@ -4,7 +4,7 @@ classification: full-spec
 risk_level: medium
 target_workflow: specify-full
 required_artifacts: spec, plan, tasks
-recommended_next_step: clarify
+recommended_next_step: implement
 required_gates: checklist, analyze, critic
 ---
 
@@ -12,7 +12,7 @@ required_gates: checklist, analyze, critic
 
 **Feature Branch**: `museums-api`
 **Created**: 2026-12-28
-**Status**: Draft
+**Status**: In Progress
 **Input**: "Look into how we can create a museum API in ApiSpark to make MuseumSpark a lighter web app with a full API backend."
 
 ## Product Owner TLDR
@@ -50,7 +50,7 @@ Museum pages load far more data than they show, and there is no server on which 
 - MuseumSpark `.documentation/history/architecture/MuseumAPI.md` (January 2026 API plan): list and detail shapes reused.
   Its Azure hosting, `/api/v1` paths and JWT accounts are superseded by this repository's constitution and ADR 0020.
 - `.knowledge/governance/constitution.md` principles I, II, VII, VIII and IX; ADR 0003.
-- Draft contract: [contract.yaml](contract.yaml).
+- Contract: `.knowledge/system/contracts/museums.yaml`.
 
 ### External Contracts
 
@@ -216,5 +216,8 @@ stages will save these IDs with members' trips, so an import may remove a museum
 |---|---|---|---|
 | 1 | MuseumSpark | Yes | GitHub Pages, on push to main |
 | 2 | ApiSpark | Yes | Normal ApiSpark package; the new database location is added to the private deployment configuration |
+
+Status on 2026-12-28: stage 1 is live. Stage 2 is implemented except User Story 4 (FR-007 and FR-013), which waits for the
+Google question. SC-003 still has to be measured on the production server.
 
 Rolling back stage 2 means deploying the previous package. The museum database can be deleted and imported again.

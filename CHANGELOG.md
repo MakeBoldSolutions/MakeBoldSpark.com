@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Museums API**: `/api/public/museums` lists, filters and returns the museums
+  of `museum.makeboldspark.com`. An administrator imports them with
+  `POST /api/admin/museums/import`. It is off until `ConnectionStrings:Museums`
+  is set.
+
 ### Security
 
 - **Registration is closed**: The public Register page answered anyone and

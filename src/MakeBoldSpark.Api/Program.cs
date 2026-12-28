@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.OpenApi;
 using MakeBoldSpark.Api.Features.ArrowSparkReactions;
 using MakeBoldSpark.Api.Features.FamilyMemories;
+using MakeBoldSpark.Api.Features.Museums;
 using Microsoft.OpenApi;
 using MakeBoldSpark.Api.Features.AsyncDemo.CancellationPatterns;
 using MakeBoldSpark.Api.Features.AsyncDemo.ConcurrencyPatterns;
@@ -191,6 +192,7 @@ builder.Services.AddMakeBoldSparkCors(builder.Configuration, builder.Environment
 builder.Services.AddFamilyMemories(builder.Configuration);
 builder.Services.AddArrowSparkReactions(builder.Configuration);
 builder.Services.AddSupportSpark(builder.Configuration, builder.Environment);
+builder.Services.AddMuseums(builder.Configuration, builder.Environment);
 
 // Login throttle (FR-014) — IP/global-keyed half of the dual-layer design (research.md);
 // the email-keyed half is applied explicitly inside AuthEndpoints.MapAuthApi. Either layer
@@ -218,6 +220,12 @@ builder.Services.AddRateLimiter(options =>
         if (SupportSparkSetup.IsSupportSparkRoute(context.HttpContext.Request.Path))
         {
             await context.HttpContext.Response.WriteAsJsonAsync(new SupportSparkNotice("Too many requests. Please wait a minute."), cancellationToken: token);
+            return;
+        }
+
+        if (MuseumSetup.IsMuseumRoute(context.HttpContext.Request.Path))
+        {
+            await context.HttpContext.Response.WriteAsJsonAsync(new { message = "Too many requests. Retry shortly." }, cancellationToken: token);
             return;
         }
 
@@ -427,6 +435,7 @@ app.MapOpenApi();                // /openapi/v1.json
 app.MapFamilyMemories();
 app.MapArrowSparkReactions();
 app.MapSupportSpark();
+app.MapMuseums();
 var publicApi = app.MapGroup("/api/public");
 publicApi.MapPublicContentApi();
 publicApi.MapPublicRecipeApi();
@@ -484,6 +493,7 @@ if (string.IsNullOrWhiteSpace(weatherKey) || weatherKey == "KEYMISSING")
 // Database initialization
 await DatabaseSetup.InitializeAsync(app, app.Lifetime.ApplicationStopping);
 await app.InitializeSupportSparkAsync(app.Lifetime.ApplicationStopping);
+await app.InitializeMuseumsAsync(app.Lifetime.ApplicationStopping);
 
 await app.RunAsync();
 
