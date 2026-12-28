@@ -1,0 +1,178 @@
+openapi: "3.0.3"
+info:
+  title: MakeBoldSpark – Museums API
+  version: "0.1.0"
+  description: >
+    DRAFT, not implemented. See spec.md. Moves to .knowledge/system/contracts/museums.yaml when agreed.
+    Public routes are anonymous, read-only and callable from any origin without credentials.
+    Missing values are omitted. Fields sourced from Google (address, position, hours, phone, business status) are left
+    out until the question in spec.md is settled.
+
+servers:
+  - url: https://makeboldspark.com
+    description: Production
+
+security: []
+
+paths:
+  /api/public/museums:
+    get:
+      operationId: ListMuseums
+      summary: Search, filter and sort museums
+      parameters:
+        - { name: q, in: query, description: Text in the museum name or city, schema: { type: string, maxLength: 100 } }
+        - { name: country, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: state_province, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: city, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: museum_type, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: primary_domain, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: reputation, in: query, schema: { $ref: '#/components/schemas/Level' } }
+        - { name: collection_tier, in: query, schema: { $ref: '#/components/schemas/Level' } }
+        - { name: is_scored, in: query, schema: { type: boolean } }
+        - name: sort
+          in: query
+          description: Museums without a value sort last in either direction. Ties sort by museum_name, then museum_id.
+          schema: { type: string, enum: [museum_name, state_province, city, priority_score, overall_quality_score], default: museum_name }
+        - { name: order, in: query, schema: { type: string, enum: [asc, desc], default: asc } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        "200": { description: Matching museums, content: { application/json: { schema: { $ref: '#/components/schemas/MuseumPage' } } } }
+        "400": { $ref: '#/components/responses/Invalid' }
+        "429": { $ref: '#/components/responses/TooMany' }
+  /api/public/museums/facets:
+    get:
+      operationId: GetMuseumFacets
+      summary: Filter values with the number of museums for each
+      responses:
+        "200": { description: Filter values, content: { application/json: { schema: { $ref: '#/components/schemas/Facets' } } } }
+        "429": { $ref: '#/components/responses/TooMany' }
+  /api/public/museums/nearby:
+    get:
+      operationId: ListNearbyMuseums
+      summary: Museums around a position, nearest first. Not available until map positions are cleared for republishing.
+      parameters:
+        - { name: latitude, in: query, required: true, schema: { type: number, minimum: -90, maximum: 90 } }
+        - { name: longitude, in: query, required: true, schema: { type: number, minimum: -180, maximum: 180 } }
+        - { name: radius_km, in: query, schema: { type: number, minimum: 1, maximum: 200, default: 50 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+      responses:
+        "200": { description: Nearby museums, content: { application/json: { schema: { $ref: '#/components/schemas/NearbyMuseums' } } } }
+        "400": { $ref: '#/components/responses/Invalid' }
+        "429": { $ref: '#/components/responses/TooMany' }
+  /api/public/museums/{museumId}:
+    get:
+      operationId: GetMuseum
+      parameters:
+        - { name: museumId, in: path, required: true, schema: { $ref: '#/components/schemas/MuseumId' } }
+      responses:
+        "200": { description: One museum, content: { application/json: { schema: { $ref: '#/components/schemas/Museum' } } } }
+        "404": { description: No museum has this ID }
+        "429": { $ref: '#/components/responses/TooMany' }
+  /api/admin/museums/import:
+    post:
+      operationId: ImportMuseums
+      summary: Replace the stored museums with MuseumSpark's published data
+      description: The source address comes from configuration, never from the caller. All-or-nothing.
+      security: [{ Bearer: [] }]
+      parameters:
+        - { name: confirm_removals, in: query, description: Allow removing more than 5% of museums, schema: { type: boolean, default: false } }
+      responses:
+        "200": { description: Imported, content: { application/json: { schema: { $ref: '#/components/schemas/ImportResult' } } } }
+        "401": { description: Not signed in }
+        "403": { description: Administrator role required }
+        "409": { description: Another import is running, or too many museums would be removed. Nothing changed. }
+        "502": { description: The published data could not be read or is invalid. Nothing changed. }
+
+components:
+  securitySchemes:
+    Bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Invalid: { description: A parameter is invalid; the problem details name it, content: { application/problem+json: { schema: { type: object } } } }
+    TooMany: { description: Too many requests; retry shortly }
+  schemas:
+    MuseumId: { type: string, pattern: '^[a-z0-9-]+$', maxLength: 200, example: usa-ak-anchorage-anchorage-museum }
+    Level: { type: integer, minimum: 0, maximum: 3, description: 0 is the highest level }
+    MuseumSummary:
+      type: object
+      required: [museum_id, museum_name, country, state_province, city, museum_type, is_scored]
+      properties:
+        museum_id: { $ref: '#/components/schemas/MuseumId' }
+        museum_name: { type: string }
+        country: { type: string }
+        state_province: { type: string }
+        city: { type: string }
+        museum_type: { type: string }
+        primary_domain: { type: string }
+        status: { type: string, enum: [active, seasonal, closed, unknown] }
+        website: { type: string }
+        time_needed: { type: string }
+        is_scored: { type: boolean }
+        reputation: { $ref: '#/components/schemas/Level' }
+        collection_tier: { $ref: '#/components/schemas/Level' }
+        priority_score: { type: number, description: Lower is better }
+        overall_quality_score: { type: number, description: Higher is better }
+    Museum:
+      allOf:
+        - $ref: '#/components/schemas/MuseumSummary'
+        - type: object
+          properties:
+            alternate_names: { type: array, items: { type: string } }
+            primary_art: { type: string }
+            impressionist_strength: { type: integer }
+            modern_contemporary_strength: { type: integer }
+            historical_context_score: { type: integer }
+            eca_score: { type: integer }
+            collection_based_strength: { type: integer }
+            must_see_candidate: { type: boolean }
+            nearby_museum_count: { type: integer }
+            content_summary: { type: string }
+            content_description: { type: string, description: Markdown }
+            content_highlights: { type: array, items: { type: string } }
+            content_source: { type: string, description: Shows when the text was AI-generated }
+            content_model: { type: string }
+            tickets_url: { type: string }
+            open_hours_url: { type: string }
+            accessibility_url: { type: string }
+            place_id: { type: string, description: Google Maps place ID, for linking }
+            updated_at: { type: string }
+    MuseumPage:
+      type: object
+      required: [total, limit, offset, results]
+      properties:
+        total: { type: integer }
+        limit: { type: integer }
+        offset: { type: integer }
+        results: { type: array, items: { $ref: '#/components/schemas/MuseumSummary' } }
+    NearbyMuseums:
+      type: object
+      required: [results]
+      properties:
+        results:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/MuseumSummary'
+              - { type: object, required: [distance_km], properties: { distance_km: { type: number } } }
+    Facet:
+      type: object
+      required: [value, count]
+      properties: { value: { type: string }, count: { type: integer } }
+    Facets:
+      type: object
+      required: [country, state_province, museum_type, primary_domain]
+      properties:
+        country: { type: array, items: { $ref: '#/components/schemas/Facet' } }
+        state_province: { type: array, items: { $ref: '#/components/schemas/Facet' } }
+        museum_type: { type: array, items: { $ref: '#/components/schemas/Facet' } }
+        primary_domain: { type: array, items: { $ref: '#/components/schemas/Facet' } }
+    ImportResult:
+      type: object
+      required: [source_generated_at, added, updated, unchanged, removed, total]
+      properties:
+        source_generated_at: { type: string }
+        added: { type: integer }
+        updated: { type: integer }
+        unchanged: { type: integer }
+        removed: { type: integer }
+        total: { type: integer }
