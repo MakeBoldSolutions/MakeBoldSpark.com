@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed (2026-12-26). Needs author approval, together with constitution amendment 2.1.0.
+Accepted (2026-12-28), together with constitution amendment 2.1.0. Proposed 2026-12-26.
 
 ## Context
 

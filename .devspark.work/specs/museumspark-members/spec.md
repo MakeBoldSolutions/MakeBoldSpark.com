@@ -326,8 +326,7 @@ open: ApiSpark is not deployed, and MuseumSpark's pages are off until its build 
 Before 3b opens to members:
 
 - Run the museum import. On 2026-12-28 the API had 1,269 museums and the site 1,263, so museums that no longer exist could be saved.
-- Settle the status of ADR 0020. It is still marked Proposed, although the constitution was amended and SupportSpark
-  answers in production. ADR 0022 records the decision for museum accounts and builds on it.
+- Done on 2026-12-28: ADR 0020 is accepted.
 - Add the database location to the private deployment configuration and to the backups.
 
 When 3b ships, MuseumSpark's planned API document, README and roadmap page need to describe this design instead of a
