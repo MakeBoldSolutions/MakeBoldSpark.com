@@ -11,8 +11,8 @@ last_verified: 2026-12-28
 # MuseumSpark Members
 
 Accounts and favorites for `museum.makeboldspark.com`. Decision record: ADR 0022. Routes:
-`.knowledge/system/contracts/museumspark-members.yaml`; a test compares it with the served OpenAPI document. The site does
-not have its sign-in pages yet.
+`.knowledge/system/contracts/museumspark-members.yaml`; a test compares it with the served OpenAPI document. The site
+hides its account pages until its build sets `VITE_ACCOUNTS` to `on`.
 
 ## Behavior
 

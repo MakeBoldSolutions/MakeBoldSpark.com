@@ -320,8 +320,8 @@ SC-006 and SC-007 are checked after deployment, before accounts are announced.
 | 3c | User Story 4 | ApiSpark, then MuseumSpark | Yes, after 3b |
 | 3d | User Story 5 | ApiSpark, then MuseumSpark | Yes, after 3b |
 
-Status on 2026-12-28: 3a is live. For 3b, the ApiSpark half (accounts, favorites and the CMS page) is built and tested but
-not deployed; the MuseumSpark pages (FR-021 to FR-023) and the privacy notice (FR-008) are not started.
+Status on 2026-12-28: 3a is live. 3b is built and tested in both repositories but not
+open: ApiSpark is not deployed, and MuseumSpark's pages are off until its build sets `VITE_ACCOUNTS`.
 
 Before 3b opens to members:
 
@@ -329,7 +329,6 @@ Before 3b opens to members:
 - Settle the status of ADR 0020. It is still marked Proposed, although the constitution was amended and SupportSpark
   answers in production. ADR 0022 records the decision for museum accounts and builds on it.
 - Add the database location to the private deployment configuration and to the backups.
-- MuseumSpark has no test runner for its site. The plan needs to add one for sign-in and saving.
 
 When 3b ships, MuseumSpark's planned API document, README and roadmap page need to describe this design instead of a
 separate Python server.
