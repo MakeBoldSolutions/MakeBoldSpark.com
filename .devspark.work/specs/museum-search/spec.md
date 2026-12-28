@@ -64,8 +64,9 @@ cannot answer either question reliably today:
 - `.knowledge/governance/constitution.md` principles I, II, III, IV, VII, VIII and IX; ADR 0003.
 - Wikidata, queried on 2026-12-28: the 200 painters found in the most US museums give about 8,000 artist and museum
   pairs and 22,000 paintings.
-- `MuseumSpark/data/cache/free-sources`: IMLS, OpenStreetMap and Wikidata extracts. Matching by name or website puts
-  1,107 of the 1,256 positions within 2 km of an open record; 149 have none.
+- MuseumSpark `scripts/builders/build-location-data.py` and `reports/locations`: open replacements for the Google
+  positions and addresses. 1,079 museums have an accepted position from OpenStreetMap, Wikidata or IMLS, 142 matches wait
+  for a person, and 96 museums have no match. No museum uses them yet.
 
 ### External Contracts
 
@@ -103,11 +104,12 @@ minimum_sufficient_change:
 Open:
 
 1. **Are OpenStreetMap positions acceptable?** Its share-alike terms may apply to the published position data.
-   [NEEDS CLARIFICATION: product owner.] The default is to use IMLS and Wikidata first and OpenStreetMap only where they
-   have nothing, record the source of each position, and credit OpenStreetMap on the site.
+   [NEEDS CLARIFICATION: product owner.] The default follows the existing location builder: OpenStreetMap first, then
+   Wikidata, then IMLS, with the source of each position recorded and OpenStreetMap credited on the site.
 2. **Which missing museums are added?** The dataset started from the Walker reciprocal list, which leaves out some of the
    largest museums. [NEEDS CLARIFICATION: product owner.] The default is to add every US and Canadian museum that owns
-   at least 10 paintings by artists on the list, and to list them for approval first.
+   at least 10 paintings by artists on the list, and to list them for approval first. The first run found 39 of them, in
+   MuseumSpark `reports/art/review.csv`.
 3. **How much may AI search cost?** [NEEDS CLARIFICATION: product owner.] The default is 500 paid calls a day for slices
    C and D together, separate from the limit for other AI features. After that, search continues without AI.
 
@@ -309,6 +311,9 @@ visitor's words out of addresses and logs. The plan has to record this in an ADR
 - After slice B, look at which questions it cannot answer before planning C. If few are left, stop there.
 - Trip planning should be specified after B: museums along a route, day plans and drive times need the positions and
   holdings from A, and the trips from the accounts spec.
+
+Status on 2026-12-28: the art facts of slice A are built in MuseumSpark. They cover 615 artists in 266 museums. About
+a quarter of the paintings found belong to museums that are not in the dataset, so SC-002 waits for those museums. The positions still have to be moved into the museum records.
 
 **Rolling back:** A and B are files on a static site, so publishing the previous version undoes them. C and D are turned
 off in configuration, and the site returns to search by name, artist and place. Embeddings can be deleted and rebuilt.
