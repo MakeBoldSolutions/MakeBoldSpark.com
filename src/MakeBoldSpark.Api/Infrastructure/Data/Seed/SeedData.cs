@@ -29,7 +29,7 @@ public static class SeedData
                 Slug = "getting-started-with-makeboldspark",
                 Title = "Getting Started with MakeBoldSpark",
                 Summary = "A step-by-step guide to running MakeBoldSpark locally and exploring the public API.",
-                Body = "# Getting Started with MakeBoldSpark\n\nThis guide walks you through cloning the repository and running the API locally.\n\n## Prerequisites\n\n- .NET 10 SDK\n- Git\n\n## Quick Start\n\n```bash\ngit clone https://github.com/MarkHazleton/MakeBoldSpark.git\ncd MakeBoldSpark\ndotnet run --project src/MakeBoldSpark.Api\n```\n\nVisit `http://localhost:5000/api/health` to verify the API is running.\n",
+                Body = "# Getting Started with MakeBoldSpark\n\nThis guide walks you through cloning the repository and running the API locally.\n\n## Prerequisites\n\n- .NET 10 SDK\n- Git\n\n## Quick Start\n\n```bash\ngit clone https://github.com/MakeBoldSolutions/MakeBoldSpark.com.git\ncd MakeBoldSpark.com\ndotnet run --project src/MakeBoldSpark.Api\n```\n\nVisit `http://localhost:5000/api/health` to verify the API is running.\n",
                 Status = ArticleStatus.Published,
                 PublishDate = DateTimeOffset.UtcNow.AddDays(-3),
                 Tags = [tagMakeBoldSpark, tagTutorial]

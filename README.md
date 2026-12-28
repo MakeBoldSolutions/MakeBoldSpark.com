@@ -43,8 +43,8 @@ MakeBoldSpark demonstrates how to host multiple low-volume APIs in a single, cos
 ## Quick Start
 
 ```bash
-git clone https://github.com/MarkHazleton/MakeBoldSpark.git
-cd MakeBoldSpark
+git clone https://github.com/MakeBoldSolutions/MakeBoldSpark.com.git
+cd MakeBoldSpark.com
 dotnet run --project src/MakeBoldSpark.Api
 ```
 
