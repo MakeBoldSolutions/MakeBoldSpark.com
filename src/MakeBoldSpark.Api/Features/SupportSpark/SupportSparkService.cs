@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using MakeBoldSpark.Api.Features.ArrowSparkReactions;
+using MakeBoldSpark.Api.Features.Members;
 using Microsoft.EntityFrameworkCore;
 
 namespace MakeBoldSpark.Api.Features.SupportSpark;
@@ -24,17 +25,17 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
         ReadAsync(db.Conversations.Where(VisibleTo(me)), ct);
 
     public async Task<ConversationResponse> ConversationAsync(Guid me, int id, CancellationToken ct) =>
-        (await ReadAsync(db.Conversations.Where(VisibleTo(me)).Where(c => c.Id == id), ct)).SingleOrDefault() ?? throw SupportSparkRefusal.NotFound();
+        (await ReadAsync(db.Conversations.Where(VisibleTo(me)).Where(c => c.Id == id), ct)).SingleOrDefault() ?? throw MemberRefusal.NotFound();
 
     public async Task<ConversationResponse> CreateAsync(Guid me, ConversationWrite input, CancellationToken ct)
     {
         var conversation = new SupportSparkConversation
         {
-            MemberId = me, Title = SupportSparkText.Required(input.Title, 200, "Write a title of up to 200 characters."), CreatedUtc = Now,
+            MemberId = me, Title = MemberText.Required(input.Title, 200, "Write a title of up to 200 characters."), CreatedUtc = Now,
         };
         var opening = new SupportSparkMessage
         {
-            AuthorId = me, Content = SupportSparkText.Required(input.InitialMessage, 10_000, TextRule), IsOpening = true, CreatedUtc = Now,
+            AuthorId = me, Content = MemberText.Required(input.InitialMessage, 10_000, TextRule), IsOpening = true, CreatedUtc = Now,
         };
         conversation.Messages.Add(opening);
         await AttachAsync(me, opening, input.ImageIds, ct);
@@ -46,13 +47,13 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
     public async Task<ConversationResponse> ReplyAsync(Guid me, int id, MessageWrite input, CancellationToken ct)
     {
         var ownerId = await db.Conversations.Where(VisibleTo(me)).Where(c => c.Id == id).Select(c => (Guid?)c.MemberId).SingleOrDefaultAsync(ct)
-            ?? throw SupportSparkRefusal.NotFound();
+            ?? throw MemberRefusal.NotFound();
         var hasImages = input.ImageIds is { Length: > 0 };
-        if (hasImages && ownerId != me) throw SupportSparkRefusal.Invalid("Only the person sharing the update can add pictures.");
+        if (hasImages && ownerId != me) throw MemberRefusal.Invalid("Only the person sharing the update can add pictures.");
         var message = new SupportSparkMessage
         {
             ConversationId = id, AuthorId = me, CreatedUtc = Now,
-            Content = hasImages ? SupportSparkText.Optional(input.Content, 10_000, TextRule) ?? "" : SupportSparkText.Required(input.Content, 10_000, TextRule),
+            Content = hasImages ? MemberText.Optional(input.Content, 10_000, TextRule) ?? "" : MemberText.Required(input.Content, 10_000, TextRule),
         };
         await AttachAsync(me, message, input.ImageIds, ct);
         db.Messages.Add(message);
@@ -62,20 +63,20 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
 
     public async Task DeleteConversationAsync(Guid me, int id, CancellationToken ct)
     {
-        if (await db.Conversations.Where(c => c.Id == id && c.MemberId == me).ExecuteDeleteAsync(ct) == 0) throw SupportSparkRefusal.NotFound();
+        if (await db.Conversations.Where(c => c.Id == id && c.MemberId == me).ExecuteDeleteAsync(ct) == 0) throw MemberRefusal.NotFound();
     }
 
     public async Task DeleteMessageAsync(Guid me, int id, Guid messageId, CancellationToken ct)
     {
         var message = await VisibleMessageAsync(me, id, messageId, ct);
-        if (message.AuthorId != me && message.Conversation.MemberId != me) throw SupportSparkRefusal.NotFound();
-        if (message.IsOpening) throw SupportSparkRefusal.Invalid("To remove this, delete the whole update.");
+        if (message.AuthorId != me && message.Conversation.MemberId != me) throw MemberRefusal.NotFound();
+        if (message.IsOpening) throw MemberRefusal.Invalid("To remove this, delete the whole update.");
         await db.Messages.Where(m => m.Id == messageId).ExecuteDeleteAsync(ct);
     }
 
     public async Task ReportAsync(Guid me, int id, Guid messageId, ReportWrite input, CancellationToken ct)
     {
-        var reason = SupportSparkText.Required(input.Reason, 1000, "Tell us what is wrong, in up to 1,000 characters.");
+        var reason = MemberText.Required(input.Reason, 1000, "Tell us what is wrong, in up to 1,000 characters.");
         var message = await VisibleMessageAsync(me, id, messageId, ct);
         var reporter = await db.Members.SingleAsync(m => m.Id == me, ct);
         db.Reports.Add(new SupportSparkReport
@@ -89,9 +90,9 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
 
     private async Task<SupportSparkMessage> VisibleMessageAsync(Guid me, int id, Guid messageId, CancellationToken ct)
     {
-        if (!await db.Conversations.Where(VisibleTo(me)).AnyAsync(c => c.Id == id, ct)) throw SupportSparkRefusal.NotFound();
+        if (!await db.Conversations.Where(VisibleTo(me)).AnyAsync(c => c.Id == id, ct)) throw MemberRefusal.NotFound();
         return await db.Messages.AsNoTracking().Include(m => m.Conversation).Include(m => m.Author)
-            .SingleOrDefaultAsync(m => m.Id == messageId && m.ConversationId == id, ct) ?? throw SupportSparkRefusal.NotFound();
+            .SingleOrDefaultAsync(m => m.Id == messageId && m.ConversationId == id, ct) ?? throw MemberRefusal.NotFound();
     }
 
     private static async Task<List<ConversationResponse>> ReadAsync(IQueryable<SupportSparkConversation> query, CancellationToken ct)
@@ -116,13 +117,13 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
     public async Task<ImageResponse> UploadAsync(Guid me, Stream body, CancellationToken ct)
     {
         var data = await BoundedRequestBody.ReadAsync(body, MaxImageBytes, ct)
-            ?? throw new SupportSparkRefusal(StatusCodes.Status413PayloadTooLarge, "Pictures can be up to 5 MB.");
+            ?? throw new MemberRefusal(StatusCodes.Status413PayloadTooLarge, "Pictures can be up to 5 MB.");
         var contentType = ImageType(data)
-            ?? throw new SupportSparkRefusal(StatusCodes.Status415UnsupportedMediaType, "Only JPEG, PNG, GIF and WebP pictures are allowed.");
+            ?? throw new MemberRefusal(StatusCodes.Status415UnsupportedMediaType, "Only JPEG, PNG, GIF and WebP pictures are allowed.");
         var yesterday = Now.AddDays(-1);
         await db.Images.Where(i => i.MessageId == null && i.CreatedUtc < yesterday).ExecuteDeleteAsync(ct);
         if (await db.Images.CountAsync(i => i.OwnerId == me, ct) >= MaxImagesPerMember)
-            throw SupportSparkRefusal.Conflict("You have reached the picture limit. Delete an older update with pictures to add more.");
+            throw MemberRefusal.Conflict("You have reached the picture limit. Delete an older update with pictures to add more.");
         var image = new SupportSparkImage { OwnerId = me, ContentType = contentType, Data = data, CreatedUtc = Now };
         db.Images.Add(image);
         await db.SaveChangesAsync(ct);
@@ -135,16 +136,16 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
             .Select(i => new { i.OwnerId, ConversationId = i.Message == null ? (int?)null : i.Message.ConversationId, i.ContentType }).SingleOrDefaultAsync(ct);
         var allowed = image is not null && (image.OwnerId == me || (image.ConversationId is { } conversation
             && await db.Conversations.Where(VisibleTo(me)).AnyAsync(c => c.Id == conversation, ct)));
-        if (!allowed) throw SupportSparkRefusal.NotFound();
+        if (!allowed) throw MemberRefusal.NotFound();
         return (await db.Images.Where(i => i.Id == id).Select(i => i.Data).SingleAsync(ct), image!.ContentType);
     }
 
     private async Task AttachAsync(Guid me, SupportSparkMessage message, Guid[]? imageIds, CancellationToken ct)
     {
         if (imageIds is not { Length: > 0 }) return;
-        if (imageIds.Length > MaxImagesPerMessage) throw SupportSparkRefusal.Invalid($"Add up to {MaxImagesPerMessage} pictures.");
+        if (imageIds.Length > MaxImagesPerMessage) throw MemberRefusal.Invalid($"Add up to {MaxImagesPerMessage} pictures.");
         var images = await db.Images.Where(i => imageIds.Contains(i.Id) && i.OwnerId == me && i.MessageId == null).ToListAsync(ct);
-        if (images.Count != imageIds.Length) throw SupportSparkRefusal.Invalid("A picture is no longer available. Please add it again.");
+        if (images.Count != imageIds.Length) throw MemberRefusal.Invalid("A picture is no longer available. Please add it again.");
         foreach (var image in images)
         {
             image.Message = message;
@@ -162,7 +163,7 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
         _ => null,
     };
 
-    private static string ImageUrl(Guid id) => $"{SupportSparkSetup.MemberRoute}/images/{id}";
+    private static string ImageUrl(Guid id) => $"{MemberApp.SupportSpark.MemberRoute}/images/{id}";
 
     // ---- Supporters ----
 
@@ -176,11 +177,11 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
 
     public async Task<SupporterResponse> InviteAsync(Guid me, InvitationWrite input, CancellationToken ct)
     {
-        var email = SupportSparkAccounts.Email(input.Email);
-        var normalized = SupportSparkAccounts.Normalize(email);
-        if (await db.Members.AnyAsync(m => m.Id == me && m.NormalizedEmail == normalized, ct)) throw SupportSparkRefusal.Invalid("You cannot invite yourself.");
+        var email = MemberText.Email(input.Email);
+        var normalized = MemberText.Normalize(email);
+        if (await db.Members.AnyAsync(m => m.Id == me && m.NormalizedEmail == normalized, ct)) throw MemberRefusal.Invalid("You cannot invite yourself.");
         if (await db.Supporters.AnyAsync(s => s.MemberId == me && s.NormalizedEmail == normalized, ct))
-            throw SupportSparkRefusal.Conflict("You have already invited this person.");
+            throw MemberRefusal.Conflict("You have already invited this person.");
         var invitation = new SupportSparkSupporter { MemberId = me, Email = email, NormalizedEmail = normalized, CreatedUtc = Now };
         db.Supporters.Add(invitation);
         await db.SaveChangesAsync(ct);
@@ -192,11 +193,11 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
         var status = input.Status switch
         {
             "accepted" => SupporterStatus.Accepted, "rejected" => SupporterStatus.Rejected,
-            _ => throw SupportSparkRefusal.Invalid("Choose accepted or rejected."),
+            _ => throw MemberRefusal.Invalid("Choose accepted or rejected."),
         };
         var email = await db.Members.Where(m => m.Id == me).Select(m => m.NormalizedEmail).SingleAsync(ct);
         var invitation = await db.Supporters.Include(s => s.Member).SingleOrDefaultAsync(s => s.Id == id && s.NormalizedEmail == email && s.MemberId != me, ct)
-            ?? throw SupportSparkRefusal.NotFound();
+            ?? throw MemberRefusal.NotFound();
         invitation.Status = status;
         invitation.SupporterId = me;
         await db.SaveChangesAsync(ct);
@@ -206,10 +207,10 @@ public class SupportSparkService(SupportSparkDbContext db, TimeProvider clock)
     public async Task RemoveSupporterAsync(Guid me, int id, CancellationToken ct)
     {
         var supporter = await db.Supporters.SingleOrDefaultAsync(s => s.Id == id && (s.MemberId == me || s.SupporterId == me), ct)
-            ?? throw SupportSparkRefusal.NotFound();
+            ?? throw MemberRefusal.NotFound();
         if (supporter.MemberId != me) supporter.Status = SupporterStatus.Rejected;
         // Removing a declined invitation would let the member send it again and again.
-        else if (supporter.Status == SupporterStatus.Rejected) throw SupportSparkRefusal.Conflict("This person declined. Only they can change that.");
+        else if (supporter.Status == SupporterStatus.Rejected) throw MemberRefusal.Conflict("This person declined. Only they can change that.");
         else db.Supporters.Remove(supporter);
         await db.SaveChangesAsync(ct);
     }

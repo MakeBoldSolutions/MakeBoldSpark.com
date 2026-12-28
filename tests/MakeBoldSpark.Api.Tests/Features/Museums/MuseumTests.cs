@@ -452,7 +452,7 @@ public class MuseumTests
     public async Task The_published_OpenAPI_document_matches_the_contract()
     {
         var document = await Client().GetFromJsonAsync<JsonElement>("/openapi/v1.json");
-        var served = document.GetProperty("paths").EnumerateObject().Where(p => p.Name.Contains("/museums"))
+        var served = document.GetProperty("paths").EnumerateObject().Where(p => Regex.IsMatch(p.Name, "/museums(/|$)"))
             .SelectMany(p => p.Value.EnumerateObject()).Where(o => o.Value.ValueKind == JsonValueKind.Object && o.Value.TryGetProperty("operationId", out _))
             .ToDictionary(o => o.Value.GetProperty("operationId").GetString()!, o => o.Value);
         var contract = await Contract();

@@ -1,42 +1,16 @@
+using MakeBoldSpark.Api.Features.Members;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace MakeBoldSpark.Api.Features.SupportSpark;
 
-public enum MemberStatus { Pending, Active, Blocked }
 public enum SupporterStatus { Pending, Accepted, Rejected }
-
-public class SupportSparkMember
-{
-    public Guid Id { get; set; } = Guid.NewGuid();
-    public string Email { get; set; } = "";
-    public string NormalizedEmail { get; set; } = "";
-    public string PasswordHash { get; set; } = "";
-    public string FirstName { get; set; } = "";
-    public string? LastName { get; set; }
-    public MemberStatus Status { get; set; }
-    public DateTime CreatedUtc { get; set; }
-    public string? ResetCodeHash { get; set; }
-    public DateTime? ResetExpiresUtc { get; set; }
-
-    public string DisplayName => $"{FirstName} {LastName}".Trim();
-}
-
-/// <summary>A signed-in browser. Only the hash of the cookie value is stored.</summary>
-public class SupportSparkSession
-{
-    public string TokenHash { get; set; } = "";
-    public Guid MemberId { get; set; }
-    public SupportSparkMember Member { get; set; } = null!;
-    public DateTime ExpiresUtc { get; set; }
-}
 
 public class SupportSparkConversation
 {
     public int Id { get; set; }
     public Guid MemberId { get; set; }
-    public SupportSparkMember Member { get; set; } = null!;
+    public Member Member { get; set; } = null!;
     public string Title { get; set; } = "";
     public DateTime CreatedUtc { get; set; }
     public List<SupportSparkMessage> Messages { get; set; } = [];
@@ -48,7 +22,7 @@ public class SupportSparkMessage
     public int ConversationId { get; set; }
     public SupportSparkConversation Conversation { get; set; } = null!;
     public Guid AuthorId { get; set; }
-    public SupportSparkMember Author { get; set; } = null!;
+    public Member Author { get; set; } = null!;
     public string Content { get; set; } = "";
     /// <summary>The opening message is the update itself and is deleted only with it.</summary>
     public bool IsOpening { get; set; }
@@ -61,7 +35,7 @@ public class SupportSparkImage
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid OwnerId { get; set; }
-    public SupportSparkMember Owner { get; set; } = null!;
+    public Member Owner { get; set; } = null!;
     public Guid? MessageId { get; set; }
     public SupportSparkMessage? Message { get; set; }
     public int Position { get; set; }
@@ -75,11 +49,11 @@ public class SupportSparkSupporter
 {
     public int Id { get; set; }
     public Guid MemberId { get; set; }
-    public SupportSparkMember Member { get; set; } = null!;
+    public Member Member { get; set; } = null!;
     public string Email { get; set; } = "";
     public string NormalizedEmail { get; set; } = "";
     public Guid? SupporterId { get; set; }
-    public SupportSparkMember? Supporter { get; set; }
+    public Member? Supporter { get; set; }
     public SupporterStatus Status { get; set; }
     public DateTime CreatedUtc { get; set; }
 }
@@ -100,10 +74,8 @@ public class SupportSparkReport
 }
 
 /// <summary>SupportSpark's own database. Nothing else in ApiSpark reads or writes it (ADR 0020).</summary>
-public class SupportSparkDbContext(DbContextOptions<SupportSparkDbContext> options) : DbContext(options)
+public class SupportSparkDbContext(DbContextOptions<SupportSparkDbContext> options) : MemberDbContext(options)
 {
-    public DbSet<SupportSparkMember> Members => Set<SupportSparkMember>();
-    public DbSet<SupportSparkSession> Sessions => Set<SupportSparkSession>();
     public DbSet<SupportSparkConversation> Conversations => Set<SupportSparkConversation>();
     public DbSet<SupportSparkMessage> Messages => Set<SupportSparkMessage>();
     public DbSet<SupportSparkImage> Images => Set<SupportSparkImage>();
@@ -112,24 +84,13 @@ public class SupportSparkDbContext(DbContextOptions<SupportSparkDbContext> optio
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configuration)
     {
-        configuration.Properties<DateTime>().HaveConversion<UtcConverter>();
-        configuration.Properties<MemberStatus>().HaveConversion<string>().HaveMaxLength(20);
+        base.ConfigureConventions(configuration);
         configuration.Properties<SupporterStatus>().HaveConversion<string>().HaveMaxLength(20);
     }
 
     protected override void OnModelCreating(ModelBuilder model)
     {
-        model.Entity<SupportSparkMember>(member =>
-        {
-            member.ToTable("Members");
-            member.Ignore(m => m.DisplayName);
-            member.HasIndex(m => m.NormalizedEmail).IsUnique();
-        });
-        model.Entity<SupportSparkSession>(session =>
-        {
-            session.ToTable("Sessions").HasKey(s => s.TokenHash);
-            session.HasOne(s => s.Member).WithMany().HasForeignKey(s => s.MemberId).OnDelete(DeleteBehavior.Cascade);
-        });
+        base.OnModelCreating(model);
         model.Entity<SupportSparkConversation>(conversation =>
         {
             conversation.ToTable("Conversations");
@@ -157,10 +118,6 @@ public class SupportSparkDbContext(DbContextOptions<SupportSparkDbContext> optio
         });
         model.Entity<SupportSparkReport>().ToTable("Reports");
     }
-
-    /// <summary>SQLite returns times without a kind; without this, browsers would read them as local time.</summary>
-    private sealed class UtcConverter() : ValueConverter<DateTime, DateTime>(
-        value => value, value => DateTime.SpecifyKind(value, DateTimeKind.Utc));
 }
 
 /// <summary>Lets <c>dotnet ef migrations</c> build the context without starting the site.</summary>

@@ -4,13 +4,13 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
-namespace MakeBoldSpark.Api.Features.SupportSpark;
+namespace MakeBoldSpark.Api.Features.Members;
 
-/// <summary>Account requests, sign-in, passwords and deletion.</summary>
-public class SupportSparkAccounts(SupportSparkDbContext db, SupportSparkSignInLimiter limiter, TimeProvider clock)
+/// <summary>Account requests, sign-in, passwords and deletion, for one app.</summary>
+public class MemberAccounts<TContext>(TContext db, MemberSignInLimiter<TContext> limiter, TimeProvider clock) where TContext : MemberDbContext
 {
     private const int MaxPending = 200;
-    private static readonly PasswordHasher<SupportSparkMember> Hasher = new(Options.Create(new PasswordHasherOptions { IterationCount = 210_000 }));
+    private static readonly PasswordHasher<Member> Hasher = new(Options.Create(new PasswordHasherOptions { IterationCount = 210_000 }));
     // Checked when an address has no account, so the answer takes as long as a wrong password.
     private static readonly string UnknownHash = Hasher.HashPassword(new(), Guid.NewGuid().ToString());
 
@@ -18,44 +18,44 @@ public class SupportSparkAccounts(SupportSparkDbContext db, SupportSparkSignInLi
 
     public async Task RequestAsync(AccountRequest input, CancellationToken ct)
     {
-        var email = Email(input.Email);
+        var email = MemberText.Email(input.Email);
         var password = NewPassword(input.Password);
-        var firstName = SupportSparkText.Required(input.FirstName, 80, "Enter your first name.");
-        var lastName = SupportSparkText.Optional(input.LastName, 80, "The last name is too long.");
-        if (!input.AcceptPrivacy) throw SupportSparkRefusal.Invalid("Please read and accept the privacy notice.");
+        var firstName = MemberText.Required(input.FirstName, 80, "Enter your first name.");
+        var lastName = MemberText.Optional(input.LastName, 80, "The last name is too long.");
+        if (!input.AcceptPrivacy) throw MemberRefusal.Invalid("Please read and accept the privacy notice.");
 
-        var member = new SupportSparkMember
+        var member = new Member
         {
-            Email = email, NormalizedEmail = Normalize(email), FirstName = firstName, LastName = lastName,
+            Email = email, NormalizedEmail = MemberText.Normalize(email), FirstName = firstName, LastName = lastName,
             Status = MemberStatus.Pending, CreatedUtc = Now,
         };
         member.PasswordHash = Hasher.HashPassword(member, password);
 
         if (await db.Members.AnyAsync(m => m.NormalizedEmail == member.NormalizedEmail, ct)) return;
         if (await db.Members.CountAsync(m => m.Status == MemberStatus.Pending, ct) >= MaxPending)
-            throw new SupportSparkRefusal(StatusCodes.Status503ServiceUnavailable, "We cannot take new account requests right now. Please try again later.");
+            throw new MemberRefusal(StatusCodes.Status503ServiceUnavailable, "We cannot take new account requests right now. Please try again later.");
         db.Members.Add(member);
         await db.SaveChangesAsync(ct);
     }
 
     public async Task<(MemberResponse Member, string Token)> SignInAsync(SignInRequest input, CancellationToken ct)
     {
-        var normalized = Normalize(input.Email);
+        var normalized = MemberText.Normalize(input.Email);
         limiter.Check(normalized);
         var member = await db.Members.SingleOrDefaultAsync(m => m.NormalizedEmail == normalized, ct);
         var valid = Matches(member, input.Password);
-        if (member is null || !valid) throw new SupportSparkRefusal(StatusCodes.Status401Unauthorized, "Email or password is incorrect.");
+        if (member is null || !valid) throw new MemberRefusal(StatusCodes.Status401Unauthorized, "Email or password is incorrect.");
         if (member.Status == MemberStatus.Pending)
-            throw new SupportSparkRefusal(StatusCodes.Status403Forbidden, "Your account is waiting for approval. Please try again later.");
+            throw new MemberRefusal(StatusCodes.Status403Forbidden, "Your account is waiting for approval. Please try again later.");
         if (member.Status == MemberStatus.Blocked)
-            throw new SupportSparkRefusal(StatusCodes.Status403Forbidden, "This account cannot sign in.");
+            throw new MemberRefusal(StatusCodes.Status403Forbidden, "This account cannot sign in.");
 
         var now = Now;
         await db.Sessions.Where(s => s.ExpiresUtc <= now).ExecuteDeleteAsync(ct);
         var token = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
-        db.Sessions.Add(new SupportSparkSession
+        db.Sessions.Add(new MemberSession
         {
-            TokenHash = SupportSparkSessionHandler.Hash(token), MemberId = member.Id, ExpiresUtc = now + SupportSparkSessionHandler.Lifetime,
+            TokenHash = MemberSessions.Hash(token), MemberId = member.Id, ExpiresUtc = now + MemberSessions.Lifetime,
         });
         await db.SaveChangesAsync(ct);
         return (ToResponse(member), token);
@@ -64,7 +64,7 @@ public class SupportSparkAccounts(SupportSparkDbContext db, SupportSparkSignInLi
     public async Task SignOutAsync(string? token, CancellationToken ct)
     {
         if (string.IsNullOrEmpty(token)) return;
-        var hash = SupportSparkSessionHandler.Hash(token);
+        var hash = MemberSessions.Hash(token);
         await db.Sessions.Where(s => s.TokenHash == hash).ExecuteDeleteAsync(ct);
     }
 
@@ -72,13 +72,13 @@ public class SupportSparkAccounts(SupportSparkDbContext db, SupportSparkSignInLi
 
     public async Task ResetAsync(PasswordResetRequest input, CancellationToken ct)
     {
-        var normalized = Normalize(input.Email);
+        var normalized = MemberText.Normalize(input.Email);
         limiter.Check(normalized);
         var password = NewPassword(input.NewPassword);
-        var (hash, now) = (SupportSparkSessionHandler.Hash(NormalizeCode(input.Code)), Now);
+        var (hash, now) = (MemberSessions.Hash(NormalizeCode(input.Code)), Now);
         var member = await db.Members.SingleOrDefaultAsync(m => m.NormalizedEmail == normalized && m.Status == MemberStatus.Active
             && m.ResetCodeHash == hash && m.ResetExpiresUtc > now, ct)
-            ?? throw SupportSparkRefusal.Invalid("The email or code is wrong, or the code has expired.");
+            ?? throw MemberRefusal.Invalid("The email or code is wrong, or the code has expired.");
         await SetPasswordAsync(member, password, keepToken: null, ct);
     }
 
@@ -86,7 +86,7 @@ public class SupportSparkAccounts(SupportSparkDbContext db, SupportSparkSignInLi
     {
         var member = await FindAsync(me, ct);
         limiter.Check(member.NormalizedEmail);
-        if (!Matches(member, input.CurrentPassword)) throw SupportSparkRefusal.Invalid("Your current password is incorrect.");
+        if (!Matches(member, input.CurrentPassword)) throw MemberRefusal.Invalid("Your current password is incorrect.");
         await SetPasswordAsync(member, NewPassword(input.NewPassword), currentToken, ct);
     }
 
@@ -94,36 +94,43 @@ public class SupportSparkAccounts(SupportSparkDbContext db, SupportSparkSignInLi
     {
         var member = await FindAsync(me, ct);
         limiter.Check(member.NormalizedEmail);
-        if (!Matches(member, input.Password)) throw SupportSparkRefusal.Invalid("Your password is incorrect.");
-        // The database deletes updates, replies, pictures, relationships and sessions with the account.
+        if (!Matches(member, input.Password)) throw MemberRefusal.Invalid("Your password is incorrect.");
+        // The database deletes the sessions and everything the member saved or wrote with the account.
         await db.Members.Where(m => m.Id == me).ExecuteDeleteAsync(ct);
     }
 
-    private async Task SetPasswordAsync(SupportSparkMember member, string password, string? keepToken, CancellationToken ct)
+    private async Task SetPasswordAsync(Member member, string password, string? keepToken, CancellationToken ct)
     {
         member.PasswordHash = Hasher.HashPassword(member, password);
         member.ResetCodeHash = null;
         member.ResetExpiresUtc = null;
         await db.SaveChangesAsync(ct);
-        var keep = keepToken is null ? "" : SupportSparkSessionHandler.Hash(keepToken);
+        var keep = keepToken is null ? "" : MemberSessions.Hash(keepToken);
         await db.Sessions.Where(s => s.MemberId == member.Id && s.TokenHash != keep).ExecuteDeleteAsync(ct);
     }
 
-    private async Task<SupportSparkMember> FindAsync(Guid id, CancellationToken ct) =>
-        await db.Members.SingleOrDefaultAsync(m => m.Id == id, ct) ?? throw SupportSparkRefusal.NotFound();
+    private async Task<Member> FindAsync(Guid id, CancellationToken ct) =>
+        await db.Members.SingleOrDefaultAsync(m => m.Id == id, ct) ?? throw MemberRefusal.NotFound();
 
-    private static bool Matches(SupportSparkMember? member, string? password) =>
+    private static bool Matches(Member? member, string? password) =>
         Hasher.VerifyHashedPassword(member ?? new(), member?.PasswordHash ?? UnknownHash,
             password is { Length: <= 256 } ? password : "") != PasswordVerificationResult.Failed;
 
     private static string NewPassword(string? password) => password is { Length: >= 12 and <= 72 } && !string.IsNullOrWhiteSpace(password)
-        ? password : throw SupportSparkRefusal.Invalid("Use a password of 12 to 72 characters.");
+        ? password : throw MemberRefusal.Invalid("Use a password of 12 to 72 characters.");
 
+    public static string NormalizeCode(string? code) => (code ?? "").Replace("-", "").Replace(" ", "").ToUpperInvariant();
+
+    private static MemberResponse ToResponse(Member m) => new(m.Id, m.Email, m.FirstName, m.LastName, m.CreatedUtc);
+}
+
+internal static class MemberText
+{
     public static string Email(string? value)
     {
         var email = value?.Trim() ?? "";
         return email.Length is > 0 and <= 254 && !email.Any(char.IsWhiteSpace) && MailAddress.TryCreate(email, out var parsed) && parsed.Address == email
-            ? email : throw SupportSparkRefusal.Invalid("Enter a valid email address.");
+            ? email : throw MemberRefusal.Invalid("Enter a valid email address.");
     }
 
     public static string Normalize(string? email)
@@ -132,17 +139,10 @@ public class SupportSparkAccounts(SupportSparkDbContext db, SupportSparkSignInLi
         return value.Length <= 254 ? value : value[..254];
     }
 
-    public static string NormalizeCode(string? code) => (code ?? "").Replace("-", "").Replace(" ", "").ToUpperInvariant();
-
-    private static MemberResponse ToResponse(SupportSparkMember m) => new(m.Id, m.Email, m.FirstName, m.LastName, m.CreatedUtc);
-}
-
-internal static class SupportSparkText
-{
     public static string Required(string? value, int max, string message)
     {
         var text = value?.Trim() ?? "";
-        return text.Length > 0 && text.Length <= max ? text : throw SupportSparkRefusal.Invalid(message);
+        return text.Length > 0 && text.Length <= max ? text : throw MemberRefusal.Invalid(message);
     }
 
     public static string? Optional(string? value, int max, string message) =>

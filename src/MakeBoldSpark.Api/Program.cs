@@ -14,6 +14,8 @@ using MakeBoldSpark.Api.Features.PublicContent;
 using MakeBoldSpark.Api.Features.PublicSite;
 using MakeBoldSpark.Api.Features.Recipe;
 using MakeBoldSpark.Api.Features.SupportSpark;
+using MakeBoldSpark.Api.Features.Members;
+using MakeBoldSpark.Api.Features.MuseumSpark;
 using MakeBoldSpark.Api.Features.MakeBoldSpark;
 using MakeBoldSpark.Api.Infrastructure.Auth;
 using MakeBoldSpark.Api.Infrastructure.Cors;
@@ -191,7 +193,10 @@ builder.Services.AddWebSparkModules(builder.Configuration, builder.Environment);
 builder.Services.AddMakeBoldSparkCors(builder.Configuration, builder.Environment);
 builder.Services.AddFamilyMemories(builder.Configuration);
 builder.Services.AddArrowSparkReactions(builder.Configuration);
-builder.Services.AddSupportSpark(builder.Configuration, builder.Environment);
+builder.Services.AddMembers<SupportSparkDbContext>(MemberApp.SupportSpark, builder.Configuration, builder.Environment);
+builder.Services.AddScoped<SupportSparkService>().AddScoped<SupportSparkAdmin>();
+builder.Services.AddMembers<MuseumSparkDbContext>(MemberApp.MuseumSpark, builder.Configuration, builder.Environment);
+builder.Services.AddScoped<MuseumSparkFavorites>();
 builder.Services.AddMuseums(builder.Configuration, builder.Environment);
 
 // Login throttle (FR-014) — IP/global-keyed half of the dual-layer design (research.md);
@@ -217,9 +222,9 @@ builder.Services.AddRateLimiter(options =>
             return;
         }
 
-        if (SupportSparkSetup.IsSupportSparkRoute(context.HttpContext.Request.Path))
+        if (MemberApp.For(context.HttpContext.Request.Path) is not null)
         {
-            await context.HttpContext.Response.WriteAsJsonAsync(new SupportSparkNotice("Too many requests. Please wait a minute."), cancellationToken: token);
+            await context.HttpContext.Response.WriteAsJsonAsync(new MemberNotice("Too many requests. Please wait a minute."), cancellationToken: token);
             return;
         }
 
@@ -422,7 +427,9 @@ app.UseMovedPages();
 app.UseDefaultFiles();   // serves wwwroot/index.html at "/"
 app.UseStaticFiles();    // serves wwwroot/**
 app.UseWebSparkModules();
-app.UseSupportSparkGate(); // before authentication, which reads the SupportSpark database
+// Before authentication, which reads the member databases.
+app.UseMemberGate<SupportSparkDbContext>();
+app.UseMemberGate<MuseumSparkDbContext>();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -435,6 +442,7 @@ app.MapOpenApi();                // /openapi/v1.json
 app.MapFamilyMemories();
 app.MapArrowSparkReactions();
 app.MapSupportSpark();
+app.MapMuseumSpark();
 app.MapMuseums();
 var publicApi = app.MapGroup("/api/public");
 publicApi.MapPublicContentApi();
@@ -492,7 +500,8 @@ if (string.IsNullOrWhiteSpace(weatherKey) || weatherKey == "KEYMISSING")
 
 // Database initialization
 await DatabaseSetup.InitializeAsync(app, app.Lifetime.ApplicationStopping);
-await app.InitializeSupportSparkAsync(app.Lifetime.ApplicationStopping);
+await app.InitializeMembersAsync<SupportSparkDbContext>(app.Lifetime.ApplicationStopping);
+await app.InitializeMembersAsync<MuseumSparkDbContext>(app.Lifetime.ApplicationStopping);
 await app.InitializeMuseumsAsync(app.Lifetime.ApplicationStopping);
 
 await app.RunAsync();

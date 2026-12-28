@@ -6,6 +6,11 @@
 
 ### Added
 
+- **MuseumSpark accounts and favorites**: `/api/members/museumspark` lets
+  approved members of `museum.makeboldspark.com` sign in and save museums.
+  Administrators manage accounts in the CMS under MuseumSpark. It is off until
+  `MuseumSpark:Enabled` is `true` and `ConnectionStrings:MuseumSpark` is set
+  (ADR 0022).
 - **Museums API**: `/api/public/museums` lists, filters and returns the museums
   of `museum.makeboldspark.com`. An administrator imports them with
   `POST /api/admin/museums/import`. It is off until `ConnectionStrings:Museums`
@@ -31,6 +36,9 @@
 
 ### Changed
 
+- **Member accounts**: SupportSpark and MuseumSpark share one implementation of
+  accounts and sessions. SupportSpark's routes, cookie, settings and database
+  are unchanged.
 - **Public site navigation**: The home page is now the one directory of all
   sites, and each card opens the project's own site. Every page has the same
   menu: Sites, Articles, About. Old addresses (`/ecosystem.html`,

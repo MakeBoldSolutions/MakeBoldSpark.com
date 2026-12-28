@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Using Include="MakeBoldSpark.Api.Features.Members" />
   </ItemGroup>
 
   <ItemGroup>

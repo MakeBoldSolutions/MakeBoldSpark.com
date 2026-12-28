@@ -320,11 +320,14 @@ SC-006 and SC-007 are checked after deployment, before accounts are announced.
 | 3c | User Story 4 | ApiSpark, then MuseumSpark | Yes, after 3b |
 | 3d | User Story 5 | ApiSpark, then MuseumSpark | Yes, after 3b |
 
+Status on 2026-12-28: 3a is live. For 3b, the ApiSpark half (accounts, favorites and the CMS page) is built and tested but
+not deployed; the MuseumSpark pages (FR-021 to FR-023) and the privacy notice (FR-008) are not started.
+
 Before 3b opens to members:
 
 - Run the museum import. On 2026-12-28 the API had 1,269 museums and the site 1,263, so museums that no longer exist could be saved.
-- Record the decision for museum accounts in an ADR. ADR 0020 is still marked Proposed, although the constitution was
-  amended and SupportSpark answers in production; its status needs settling first.
+- Settle the status of ADR 0020. It is still marked Proposed, although the constitution was amended and SupportSpark
+  answers in production. ADR 0022 records the decision for museum accounts and builds on it.
 - Add the database location to the private deployment configuration and to the backups.
 - MuseumSpark has no test runner for its site. The plan needs to add one for sign-in and saving.
 

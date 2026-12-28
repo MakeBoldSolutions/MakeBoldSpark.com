@@ -4,7 +4,8 @@ layer: architecture
 title: "SupportSpark Members"
 source_of_truth:
   - src/MakeBoldSpark.Api/Features/SupportSpark
-last_verified: 2026-12-26
+  - src/MakeBoldSpark.Api/Features/Members
+last_verified: 2026-12-28
 ---
 
 # SupportSpark Members
@@ -14,6 +15,7 @@ Routes: `.knowledge/system/contracts/supportspark.yaml`; a test compares it with
 
 ## Behavior
 
+- Accounts, sessions, the origin check and account administration are in `Features/Members`, shared with MuseumSpark (ADR 0022).
 - Off unless `SupportSpark:Enabled` is true; until then every member and administrator route answers 503.
 - Its SQLite database (`ConnectionStrings:SupportSpark`) holds members, sessions, updates, pictures and reports. Startup
   migrates only this database. If that fails, these routes answer 503 and the rest of the site runs.

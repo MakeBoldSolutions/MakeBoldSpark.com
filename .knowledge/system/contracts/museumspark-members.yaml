@@ -1,0 +1,145 @@
+openapi: "3.0.3"
+info:
+  title: MakeBoldSpark – MuseumSpark members API
+  version: "1.0.0"
+  description: >
+    Accounts and favorites for museum.makeboldspark.com. See ADR 0022.
+    Every member route needs the session cookie unless marked anonymous. Every POST, PUT and DELETE under
+    /api/members/museumspark needs an allowed Origin header (403 without it). All responses are no-store.
+    Any member route can answer 429 (slow down) or 503 (accounts are not open). Errors carry { message }.
+
+servers:
+  - url: https://makeboldspark.com
+    description: Production
+
+security:
+  - MemberSession: []
+
+paths:
+  /api/members/museumspark/auth/register:
+    post:
+      operationId: RequestMuseumSparkAccount
+      summary: Ask for an account. The answer is the same if the address already has one.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AccountRequest' } } } }
+      responses:
+        "202": { description: Request received; an administrator must approve it }
+        "400": { description: Invalid details, or the privacy notice was not accepted }
+  /api/members/museumspark/auth/login:
+    post:
+      operationId: SignInToMuseumSpark
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Credentials' } } } }
+      responses:
+        "200": { description: Signed in; sets the session cookie, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } }
+        "401": { description: Email or password is incorrect }
+        "403": { description: The password is right but the account is waiting for approval or blocked }
+  /api/members/museumspark/auth/logout:
+    post:
+      operationId: SignOutOfMuseumSpark
+      security: []
+      responses: { "204": { description: Session ended and cookie cleared } }
+  /api/members/museumspark/auth/reset:
+    post:
+      operationId: ResetMuseumSparkPassword
+      summary: Set a new password with the one-time code an administrator created. Ends every session.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PasswordReset' } } } }
+      responses:
+        "204": { description: Password changed }
+        "400": { description: The code is wrong or expired, or the password is too short }
+  /api/members/museumspark/auth/user:
+    get:
+      operationId: GetMuseumSparkMember
+      responses:
+        "200": { description: The signed-in member, content: { application/json: { schema: { $ref: '#/components/schemas/Member' } } } }
+        "401": { description: Not signed in }
+  /api/members/museumspark/account/password:
+    post:
+      operationId: ChangeMuseumSparkPassword
+      summary: Change the password and end every other session.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PasswordChange' } } } }
+      responses: { "204": { description: Changed }, "400": { description: Wrong current password or the new one is too short }, "401": { description: Not signed in } }
+  /api/members/museumspark/account/delete:
+    post:
+      operationId: DeleteMuseumSparkAccount
+      summary: Delete the account and everything in it. Needs the password.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AccountDeletion' } } } }
+      responses: { "204": { description: Deleted }, "400": { description: Wrong password }, "401": { description: Not signed in } }
+
+  /api/members/museumspark/favorites:
+    get:
+      operationId: ListMuseumSparkFavorites
+      responses:
+        "200": { description: "The member's favorites, last saved first", content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/FavoriteMuseum' } } } } }
+        "401": { description: Not signed in }
+  /api/members/museumspark/favorites/{museumId}:
+    parameters: [ { $ref: '#/components/parameters/MuseumId' } ]
+    put:
+      operationId: SaveMuseumSparkFavorite
+      summary: Save a museum. Saving it again changes nothing.
+      responses:
+        "204": { description: Saved }
+        "401": { description: Not signed in }
+        "404": { description: Not one of the imported museums, so it cannot be saved }
+        "503": { description: The museums cannot be checked right now }
+    delete:
+      operationId: RemoveMuseumSparkFavorite
+      summary: Remove a museum. Also answers 204 if it was not saved.
+      responses: { "204": { description: Removed }, "401": { description: Not signed in } }
+
+  /api/admin/museumspark/accounts:
+    get:
+      operationId: ListMuseumSparkAccounts
+      security: [ { Bearer: [] } ]
+      responses: { "200": { description: "Accounts, those waiting for approval first", content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Account' } } } } } }
+  /api/admin/museumspark/accounts/{accountId}/approve:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    post: { operationId: ApproveMuseumSparkAccount, security: [ { Bearer: [] } ], responses: { "204": { description: Can sign in }, "404": { description: Not found } } }
+  /api/admin/museumspark/accounts/{accountId}/block:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    post: { operationId: BlockMuseumSparkAccount, security: [ { Bearer: [] } ], responses: { "204": { description: Cannot sign in; sessions ended }, "404": { description: Not found } } }
+  /api/admin/museumspark/accounts/{accountId}/reset-code:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    post:
+      operationId: CreateMuseumSparkResetCode
+      security: [ { Bearer: [] } ]
+      responses: { "200": { description: "One-time code, shown once and valid for 24 hours", content: { application/json: { schema: { $ref: '#/components/schemas/ResetCode' } } } }, "404": { description: Not found or not active } }
+  /api/admin/museumspark/accounts/{accountId}:
+    parameters: [ { $ref: '#/components/parameters/AccountId' } ]
+    delete: { operationId: RemoveMuseumSparkAccount, security: [ { Bearer: [] } ], responses: { "204": { description: Account and everything in it deleted }, "404": { description: Not found } } }
+
+components:
+  securitySchemes:
+    MemberSession: { type: apiKey, in: cookie, name: __Secure-MuseumSpark }
+    Bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    MuseumId: { name: museumId, in: path, required: true, schema: { type: string, maxLength: 200 } }
+    AccountId: { name: accountId, in: path, required: true, schema: { type: string, format: uuid } }
+  schemas:
+    Password: { type: string, minLength: 12, maxLength: 72 }
+    AccountRequest:
+      type: object
+      required: [email, password, firstName, acceptPrivacy]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { $ref: '#/components/schemas/Password' }
+        firstName: { type: string, minLength: 1, maxLength: 80 }
+        lastName: { type: string, maxLength: 80 }
+        acceptPrivacy: { type: boolean, enum: [true] }
+    Credentials: { type: object, required: [email, password], properties: { email: { type: string }, password: { type: string } } }
+    PasswordReset: { type: object, required: [email, code, newPassword], properties: { email: { type: string }, code: { type: string }, newPassword: { $ref: '#/components/schemas/Password' } } }
+    PasswordChange: { type: object, required: [currentPassword, newPassword], properties: { currentPassword: { type: string }, newPassword: { $ref: '#/components/schemas/Password' } } }
+    AccountDeletion: { type: object, required: [password], properties: { password: { type: string } } }
+    Member: { type: object, properties: { id: { type: string }, email: { type: string }, firstName: { type: string }, lastName: { type: string, nullable: true }, createdAt: { type: string, format: date-time } } }
+    FavoriteMuseum:
+      type: object
+      description: Museum fields are named as in museums.yaml.
+      required: [museum_id, museum_name, listed, saved_at]
+      properties:
+        museum_id: { type: string }
+        museum_name: { type: string, description: "The current name, or the name when it was saved if the museum is no longer listed" }
+        listed: { type: boolean, description: "False when MuseumSpark no longer has this museum" }
+        saved_at: { type: string, format: date-time }
+    Account: { type: object, properties: { id: { type: string }, email: { type: string }, name: { type: string }, status: { type: string, enum: [pending, active, blocked] }, createdAt: { type: string, format: date-time } } }
+    ResetCode: { type: object, properties: { code: { type: string }, expiresAt: { type: string, format: date-time } } }
