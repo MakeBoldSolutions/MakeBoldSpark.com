@@ -76,7 +76,7 @@ public sealed class LlmBoundaryTests
         Func<Task> character = async () => (await budget.EnterAsync(default, conversation: true)).Dispose();
         Func<Task> other = async () => (await budget.EnterAsync(default)).Dispose();
         await character.Should().ThrowAsync<ProviderBudgetExceededException>().WithMessage("*tomorrow*");
-        for (var call = 0; call < 10; call++) await other.Should().NotThrowAsync("a refused call must release its slot and the rest of the daily limit stays available");
+        for (var call = 0; call < 180; call++) await other.Should().NotThrowAsync("a refused call must release its slot and the rest of the daily limit stays available");
         await other.Should().ThrowAsync<ProviderBudgetExceededException>();
         clock.Today = clock.Today.AddDays(1);
         await character.Should().NotThrowAsync();

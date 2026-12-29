@@ -64,7 +64,7 @@ public class ModelProfileResolverTests
 
     [TestMethod]
     [DataRow(null, ModelProfiles.PromptSparkChat, "gpt-6-luna")]
-    [DataRow(AiWorkload.Conversation, ModelProfiles.Conversation, "gpt-6.1-terra")]
+    [DataRow(AiWorkload.Conversation, ModelProfiles.Conversation, "gpt-6-luna")]
     [DataRow(AiWorkload.Interactive, ModelProfiles.Interactive, "gpt-6-luna")]
     [DataRow(AiWorkload.Task, ModelProfiles.Task, "gpt-6-luna")]
     public void ShippedSettings_ChooseTheModelFromTheWorkload(AiWorkload? workload, string profile, string model)
@@ -74,8 +74,8 @@ public class ModelProfileResolverTests
         var definition = new DefinitionDto { Workload = workload };
         ModelProfiles.For(definition).Should().Be(profile);
         resolver.Resolve(ModelProfiles.For(definition), definition).RequestedModel.Should().Be(model);
-        definition.Model = "gpt-6-luna";
-        resolver.Resolve(ModelProfiles.For(definition), definition).RequestedModel.Should().Be("gpt-6-luna", "an explicit pin still wins");
+        definition.Model = "gpt-6.1-terra";
+        resolver.Resolve(ModelProfiles.For(definition), definition).RequestedModel.Should().Be("gpt-6.1-terra", "an explicit pin still wins");
     }
 
     [TestMethod]

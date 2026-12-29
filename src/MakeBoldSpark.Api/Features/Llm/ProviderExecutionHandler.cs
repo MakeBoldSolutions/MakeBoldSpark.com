@@ -3,8 +3,8 @@ using PromptSpark.Domain.Service;
 namespace MakeBoldSpark.Api.Features.Llm;
 
 /// <summary>
-/// One process-wide budget shared by REST and SDK calls through the provider client. Conversation calls use a
-/// costlier model, so they also have a smaller daily limit inside the overall one.
+/// One process-wide budget shared by REST and SDK calls through the provider client. Conversation calls have
+/// a smaller daily limit inside the overall one, so character chats cannot use up every site's requests.
 /// </summary>
 public sealed class ProviderExecutionBudget(IConfiguration configuration, TimeProvider clock)
 {
@@ -24,7 +24,7 @@ public sealed class ProviderExecutionBudget(IConfiguration configuration, TimePr
         {
             var today = DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
             if (day != today) { day = today; requests = 0; conversations = 0; }
-            var limit = Math.Clamp(configuration.GetValue("Llm:DailyRequestLimit", 30), 1, 10000);
+            var limit = Math.Clamp(configuration.GetValue("Llm:DailyRequestLimit", 200), 1, 10000);
             var conversationLimit = Math.Clamp(configuration.GetValue("Llm:DailyConversationLimit", 20), 0, 10000);
             if (requests >= limit || conversation && conversations >= conversationLimit)
             {

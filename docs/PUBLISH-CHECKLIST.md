@@ -93,7 +93,7 @@ Needed for specific features:
 | Feature | Settings |
 |---|---|
 | Chat and AI replies | `OPENAI_API_KEY`, `Llm__Enabled=true` |
-| Daily AI limits, shared by every site | `Llm__DailyRequestLimit` (default 30), `Llm__DailyConversationLimit` (default 20, counted inside the first) |
+| Daily AI limits, shared by every site | `Llm__DailyRequestLimit` (default 200), `Llm__DailyConversationLimit` (default 20, counted inside the first) |
 | BootstrapSpark and TailwindSpark weather | `OpenWeatherMapApiKey` |
 | DemoSite AI features | `Llm__ServiceKeys__0__Name`, `Llm__ServiceKeys__0__Hash` (see step 7) |
 | Password recovery email | `Identity__Email__SmtpHost`, `__Port`, `__From`, `__Username`, `__Password` |

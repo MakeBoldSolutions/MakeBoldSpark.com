@@ -16,6 +16,12 @@
   `POST /api/admin/museums/import`. It is off until `ConnectionStrings:Museums`
   is set.
 
+### Changed
+
+- **AI models and limits**: Character chats use `gpt-6-luna`, like every other
+  AI feature. The daily limit shared by all sites is 200 requests, up from 30.
+  Character chats keep their limit of 20 inside it.
+
 ### Security
 
 - **Registration is closed**: The public Register page answered anyone and
