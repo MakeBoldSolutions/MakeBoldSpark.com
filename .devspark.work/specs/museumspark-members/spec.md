@@ -320,17 +320,17 @@ SC-006 and SC-007 are checked after deployment, before accounts are announced.
 | 3c | User Story 4 | ApiSpark, then MuseumSpark | Yes, after 3b |
 | 3d | User Story 5 | ApiSpark, then MuseumSpark | Yes, after 3b |
 
-Status on 2026-12-28: 3a is live. 3b is built and tested in both repositories but not
-open: ApiSpark is not deployed, and MuseumSpark's pages are off until its build sets `VITE_ACCOUNTS`.
+Status on 2026-12-28: 3a is live. 3b is installed in ApiSpark, and MuseumSpark's build opens its pages with
+`VITE_ACCOUNTS`. 3c and 3d are not started.
 
-Before 3b opens to members:
+Done on 2026-12-28, before 3b opened:
 
-- Run the museum import. On 2026-12-28 the API had 1,269 museums and the site 1,263, so museums that no longer exist could be saved.
-- Done on 2026-12-28: ADR 0020 is accepted.
-- Add the database location to the private deployment configuration and to the backups.
+- The museum import: 1,302 museums, the same IDs and names as the site.
+- ADR 0020 is accepted.
+- The member database is in the private deployment configuration and in the daily backup.
+- MuseumSpark's planned API document, README and roadmap page describe this design.
 
-When 3b ships, MuseumSpark's planned API document, README and roadmap page need to describe this design instead of a
-separate Python server.
+Still to check with a test account before accounts are announced: SC-006 and SC-007.
 
 **Rolling back:** turn the feature off in configuration and publish the site without its member pages. Keep the member
 database; unlike the museum database, it cannot be imported again.
