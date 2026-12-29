@@ -22,6 +22,8 @@
   created an account at once. It now returns 404 unless
   `WebSpark:AllowRegistration` is `true`. Existing accounts still work, and
   SupportSpark sign-up is separate and unchanged.
+- **Build tools**: cssnano 10.3 and semver 6.3.2 replace versions with known
+  vulnerabilities. Neither runs on the server, and the Portal looks the same.
 
 ### Fixed
 
