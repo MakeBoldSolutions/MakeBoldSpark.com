@@ -483,7 +483,7 @@ app.MapApiTestSpark(options =>
         Name = "UI Make Bold Spark",
         Description = "the UI Sample Spark API",
         RemoteBaseUrl = "https://ui.makeboldspark.com",
-        RemoteOpenApiUrl = "https://ui.makeboldspark.com/swagger/v1/swagger.json",
+        RemoteOpenApiUrl = "https://ui.makeboldspark.com/openapi/v1.json",
     });
 });
 
