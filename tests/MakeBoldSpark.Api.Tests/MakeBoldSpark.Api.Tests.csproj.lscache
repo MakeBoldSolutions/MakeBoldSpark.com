@@ -77,7 +77,9 @@ Features/
  Health/HealthEndpointTests.cs
  MakeBoldSpark/MakeBoldSparkEndpointTests.cs
  Museums/MuseumTests.cs
- MuseumSpark/MuseumSparkMemberTests.cs
+ MuseumSpark/
+  MuseumSparkArtTests.cs
+  MuseumSparkMemberTests.cs
  PublicContent/PublicContentEndpointTests.cs
  PublicSite/
   PublicSiteTests.cs

@@ -130,7 +130,12 @@ Features/
   Migrations/
    20261228205229_InitialMuseumSpark.cs
    20261228205229_InitialMuseumSpark.Designer.cs
+   20261230013041_ArtworkFavorites.cs
+   20261230013041_ArtworkFavorites.Designer.cs
    MuseumSparkDbContextModelSnapshot.cs
+  ArtInstitute.cs
+  ArtworkChat.cs
+  ArtworkFavorites.cs
   MuseumSparkData.cs
   MuseumSparkEndpoints.cs
   MuseumSparkFavorites.cs
