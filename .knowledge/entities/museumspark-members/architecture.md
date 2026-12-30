@@ -5,7 +5,7 @@ title: "MuseumSpark Members"
 source_of_truth:
   - src/MakeBoldSpark.Api/Features/MuseumSpark
   - src/MakeBoldSpark.Api/Features/Members
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # MuseumSpark Members
@@ -24,6 +24,9 @@ hides its account pages until its build sets `VITE_ACCOUNTS` to `on`.
 - A favorite keeps the museum's ID and its name at that time. After an import removes the museum, the favorite is
   returned with that name and `listed: false`.
 - When the museum database is off or empty, favorites can be read and removed but not added.
+- `/art` holds what replaced ArtSpark (ADR 0023): saved artworks of the Art Institute of Chicago, and an AI chat about
+  one artwork. ApiSpark reads the artwork from `api.artic.edu`; when that fails, nothing is saved or asked.
+- The chat needs `Llm:Enabled` and `OPENAI_API_KEY`. A member can ask 20 questions a day, counted in memory.
 - Request logs omit the member and the museum. Administrators cannot see favorites.
 
 ## Operating it

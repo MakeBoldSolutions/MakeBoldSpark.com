@@ -15,7 +15,7 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228205229_InitialMuseumSpark";
+    public override string LastMigrationId => "20261230013041_ArtworkFavorites";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -87,6 +87,29 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Sessions");
             });
 
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.ArtworkFavorite", b =>
+            {
+                b.Property<Guid>("MemberId")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("ArtworkId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Artist")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("SavedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("MemberId", "ArtworkId");
+
+                b.ToTable("ArtworkFavorites");
+            });
+
         modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.Favorite", b =>
             {
                 b.Property<Guid>("MemberId")
@@ -108,6 +131,17 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
             });
 
         modelBuilder.Entity("MakeBoldSpark.Api.Features.Members.MemberSession", b =>
+            {
+                b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
+                    .WithMany()
+                    .HasForeignKey("MemberId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Member");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.ArtworkFavorite", b =>
             {
                 b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
                     .WithMany()

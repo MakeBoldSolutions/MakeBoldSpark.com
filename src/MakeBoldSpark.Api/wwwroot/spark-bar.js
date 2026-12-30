@@ -139,12 +139,6 @@
         "tagline": "Windows Input and Performance Monitor"
       },
       {
-        "id": "art",
-        "name": "ArtSpark",
-        "url": "https://art.makeboldspark.com",
-        "tagline": "Discover Art Collections"
-      },
-      {
         "id": "support",
         "name": "SupportSpark",
         "url": "https://support.makeboldspark.com",

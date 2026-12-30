@@ -2,7 +2,7 @@
   "meta": {
     "domain": "makeboldspark.com",
     "description": "Make Bold Spark ecosystem inventory of initiatives, reference implementations, tools, and demonstrations",
-    "lastUpdated": "2026-12-27",
+    "lastUpdated": "2026-12-29",
     "positioning": "Make Bold Spark explores practical ways to improve software delivery through better context, specifications, and AI-assisted development.",
     "tagline": "Spec-Driven Systems. Real Applications. Practical AI.",
     "supportingPhrase": "Better Context. Better Software. Faster Delivery.",
@@ -1069,7 +1069,7 @@
       "subdomain": "museum",
       "url": "https://museum.makeboldspark.com",
       "icon": "🏛️",
-      "description": "Plan art museum trips across North America: find museums worth a visit and decide which to see first.",
+      "description": "Plan art museum trips across North America: find museums worth a visit, decide which to see first, and explore the Art Institute of Chicago's collection.",
       "host": "markhazleton.github.io",
       "hostType": "github",
       "tag": "GitHub Pages",
@@ -1088,7 +1088,9 @@
       "capabilities": [
         "museums",
         "trip planning",
-        "curated data"
+        "curated data",
+        "Art Institute of Chicago API",
+        "AI chat"
       ],
       "displayName": "MuseumSpark",
       "tagline": "Plan Your Museum Trips",
@@ -1299,50 +1301,6 @@
         "site": "https://wpm.makeboldspark.com"
       },
       "group": "background"
-    },
-    {
-      "id": "art",
-      "name": "Art",
-      "subdomain": "art",
-      "url": "https://art.makeboldspark.com",
-      "icon": "🎨",
-      "description": "Browse art collections from the Art Institute of Chicago and chat with AI about the works.",
-      "host": "markhazleton-01.southcentralus.cloudapp.azure.com",
-      "hostType": "azure",
-      "tag": "Azure",
-      "active": true,
-      "featured": false,
-      "sortOrder": 390,
-      "strategicCategory": "emerging-initiatives",
-      "initiativeType": "reference-implementation",
-      "makeBoldSparkRole": "Shows a complete application built on a public museum API.",
-      "contextContribution": "Combines public collection data with AI conversation.",
-      "deliveryPattern": "Public API -> Curated Collections -> AI Conversation",
-      "audience": [
-        "art lovers",
-        ".NET developers"
-      ],
-      "capabilities": [
-        "Art Institute of Chicago API",
-        "collections",
-        "AI chat"
-      ],
-      "displayName": "ArtSpark",
-      "tagline": "Discover Art Collections",
-      "status": "Emerging Initiative",
-      "relatedInitiatives": [
-        "museum"
-      ],
-      "links": {
-        "site": "https://art.makeboldspark.com"
-      },
-      "group": "use",
-      "more": [
-        {
-          "text": "Source code",
-          "url": "https://github.com/MakeBoldSolutions/ArtSpark"
-        }
-      ]
     },
     {
       "id": "support",

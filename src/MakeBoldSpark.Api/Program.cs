@@ -196,7 +196,7 @@ builder.Services.AddArrowSparkReactions(builder.Configuration);
 builder.Services.AddMembers<SupportSparkDbContext>(MemberApp.SupportSpark, builder.Configuration, builder.Environment);
 builder.Services.AddScoped<SupportSparkService>().AddScoped<SupportSparkAdmin>();
 builder.Services.AddMembers<MuseumSparkDbContext>(MemberApp.MuseumSpark, builder.Configuration, builder.Environment);
-builder.Services.AddScoped<MuseumSparkFavorites>();
+builder.Services.AddMuseumSpark();
 builder.Services.AddMuseums(builder.Configuration, builder.Environment);
 
 // Login throttle (FR-014) — IP/global-keyed half of the dual-layer design (research.md);

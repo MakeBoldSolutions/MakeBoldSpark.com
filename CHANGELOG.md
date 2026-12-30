@@ -6,6 +6,10 @@
 
 ### Added
 
+- **ArtSpark's features for MuseumSpark members**: save artworks of the Art
+  Institute of Chicago and ask AI about them, under
+  `/api/members/museumspark/art`. They replace ArtSpark's own accounts and
+  administration (ADR 0023).
 - **MuseumSpark accounts and favorites**: `/api/members/museumspark` lets
   approved members of `museum.makeboldspark.com` sign in and save museums.
   Administrators manage accounts in the CMS under MuseumSpark. It is off until

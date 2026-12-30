@@ -1,9 +1,9 @@
 openapi: "3.0.3"
 info:
   title: MakeBoldSpark – MuseumSpark members API
-  version: "1.0.0"
+  version: "1.1.0"
   description: >
-    Accounts and favorites for museum.makeboldspark.com. See ADR 0022.
+    Accounts and favorites for museum.makeboldspark.com. See ADR 0022, and ADR 0023 for artworks.
     Every member route needs the session cookie unless marked anonymous. Every POST, PUT and DELETE under
     /api/members/museumspark needs an allowed Origin header (403 without it). All responses are no-store.
     Any member route can answer 429 (slow down) or 503 (accounts are not open). Errors carry { message }.
@@ -88,6 +88,40 @@ paths:
       summary: Remove a museum. Also answers 204 if it was not saved.
       responses: { "204": { description: Removed }, "401": { description: Not signed in } }
 
+  /api/members/museumspark/art/favorites:
+    get:
+      operationId: ListMuseumSparkArtworks
+      responses:
+        "200": { description: "The artworks of the Art Institute of Chicago the member saved, last saved first", content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/FavoriteArtwork' } } } } }
+        "401": { description: Not signed in }
+  /api/members/museumspark/art/favorites/{artworkId}:
+    parameters: [ { $ref: '#/components/parameters/ArtworkId' } ]
+    put:
+      operationId: SaveMuseumSparkArtwork
+      summary: Save an artwork. Saving it again changes nothing.
+      responses:
+        "204": { description: Saved }
+        "401": { description: Not signed in }
+        "404": { description: The Art Institute does not list it }
+        "503": { description: The Art Institute cannot be reached right now }
+    delete:
+      operationId: RemoveMuseumSparkArtwork
+      summary: Remove an artwork. Also answers 204 if it was not saved.
+      responses: { "204": { description: Removed }, "401": { description: Not signed in } }
+  /api/members/museumspark/art/{artworkId}/chat:
+    parameters: [ { $ref: '#/components/parameters/ArtworkId' } ]
+    post:
+      operationId: AskAboutMuseumSparkArtwork
+      summary: Ask AI about an artwork. Nothing is stored. At most 20 questions a member a day.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ArtworkQuestion' } } } }
+      responses:
+        "200": { description: The answer, content: { application/json: { schema: { $ref: '#/components/schemas/ArtworkReply' } } } }
+        "400": { description: No question, or it is too long }
+        "401": { description: Not signed in }
+        "404": { description: The Art Institute does not list it }
+        "429": { description: "The member's or the server's daily limit is reached" }
+        "503": { description: AI is off or failed, or the Art Institute cannot be reached }
+
   /api/admin/museumspark/accounts:
     get:
       operationId: ListMuseumSparkAccounts
@@ -115,6 +149,7 @@ components:
     Bearer: { type: http, scheme: bearer, bearerFormat: JWT }
   parameters:
     MuseumId: { name: museumId, in: path, required: true, schema: { type: string, maxLength: 200 } }
+    ArtworkId: { name: artworkId, in: path, required: true, schema: { type: integer, minimum: 1 } }
     AccountId: { name: accountId, in: path, required: true, schema: { type: string, format: uuid } }
   schemas:
     Password: { type: string, minLength: 12, maxLength: 72 }
@@ -141,5 +176,25 @@ components:
         museum_name: { type: string, description: "The current name, or the name when it was saved if the museum is no longer listed" }
         listed: { type: boolean, description: "False when MuseumSpark no longer has this museum" }
         saved_at: { type: string, format: date-time }
+    FavoriteArtwork:
+      type: object
+      required: [artwork_id, title, artist, saved_at]
+      properties:
+        artwork_id: { type: integer, description: "The Art Institute's own ID" }
+        title: { type: string, description: The title when it was saved }
+        artist: { type: string, nullable: true }
+        saved_at: { type: string, format: date-time }
+    ArtworkQuestion:
+      type: object
+      required: [guide, messages]
+      properties:
+        guide: { type: string, enum: [curator, artist, historian, artwork] }
+        messages:
+          type: array
+          description: The conversation so far. A question and an answer take turns, and a question comes last.
+          minItems: 1
+          maxItems: 11
+          items: { type: object, required: [role, content], properties: { role: { type: string, enum: [user, assistant] }, content: { type: string, description: "500 characters for a question, 4,000 for an answer" } } }
+    ArtworkReply: { type: object, required: [reply], properties: { reply: { type: string } } }
     Account: { type: object, properties: { id: { type: string }, email: { type: string }, name: { type: string }, status: { type: string, enum: [pending, active, blocked] }, createdAt: { type: string, format: date-time } } }
     ResetCode: { type: object, properties: { code: { type: string }, expiresAt: { type: string, format: date-time } } }
