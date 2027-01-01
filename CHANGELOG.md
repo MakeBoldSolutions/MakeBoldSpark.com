@@ -6,6 +6,9 @@
 
 ### Added
 
+- **Trips and notes for MuseumSpark members**: `/api/members/museumspark/plan`
+  keeps a member's trips, notes on museums and membership cards. A change based
+  on an old version is refused with the newest one (ADR 0022).
 - **ArtSpark's features for MuseumSpark members**: save artworks of the Art
   Institute of Chicago and ask AI about them, under
   `/api/members/museumspark/art`. They replace ArtSpark's own accounts and
@@ -28,6 +31,9 @@
 
 ### Security
 
+- **Log files no longer show what a member saved**: the request log wrote the whole
+  address of member routes, with the IDs of museums and artworks. It now writes the
+  route's pattern, as ADR 0020 and ADR 0022 say. It never wrote who the member was.
 - **Registration is closed**: The public Register page answered anyone and
   created an account at once. It now returns 404 unless
   `WebSpark:AllowRegistration` is `true`. Existing accounts still work, and

@@ -15,7 +15,7 @@ namespace MakeBoldSpark.Api.Tests.Features.MuseumSpark;
 
 /// <summary>The account rules shared with SupportSpark are tested in full there; here, that they hold for MuseumSpark too.</summary>
 [TestClass]
-public class MuseumSparkMemberTests
+public partial class MuseumSparkMemberTests
 {
     private const string Site = "https://museum.makeboldspark.com";
     private const string SupportSite = "https://support.makeboldspark.com";

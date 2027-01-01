@@ -80,6 +80,7 @@ Features/
  MuseumSpark/
   MuseumSparkArtTests.cs
   MuseumSparkMemberTests.cs
+  MuseumSparkPlanTests.cs
  PublicContent/PublicContentEndpointTests.cs
  PublicSite/
   PublicSiteTests.cs
