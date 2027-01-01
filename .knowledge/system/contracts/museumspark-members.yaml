@@ -1,9 +1,9 @@
 openapi: "3.0.3"
 info:
   title: MakeBoldSpark – MuseumSpark members API
-  version: "1.1.0"
+  version: "1.2.0"
   description: >
-    Accounts and favorites for museum.makeboldspark.com. See ADR 0022, and ADR 0023 for artworks.
+    Accounts, favorites, trips and notes for museum.makeboldspark.com. See ADR 0022, and ADR 0023 for artworks.
     Every member route needs the session cookie unless marked anonymous. Every POST, PUT and DELETE under
     /api/members/museumspark needs an allowed Origin header (403 without it). All responses are no-store.
     Any member route can answer 429 (slow down) or 503 (accounts are not open). Errors carry { message }.
@@ -122,6 +122,61 @@ paths:
         "429": { description: "The member's or the server's daily limit is reached" }
         "503": { description: AI is off or failed, or the Art Institute cannot be reached }
 
+  /api/members/museumspark/plan:
+    get:
+      operationId: GetMuseumSparkPlan
+      summary: Everything the member plans with, in one answer.
+      responses:
+        "200": { description: "Trips, the newest first; notes, the oldest first; and membership cards", content: { application/json: { schema: { $ref: '#/components/schemas/Plan' } } } }
+        "401": { description: Not signed in }
+  /api/members/museumspark/plan/trips/{tripId}:
+    parameters: [ { $ref: '#/components/parameters/TripId' } ]
+    put:
+      operationId: SaveMuseumSparkTrip
+      summary: Save a whole trip. Version 0 adds it, any other version changes it. Sending the same trip again changes nothing.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TripInput' } } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/Trip' } } } }
+        "400": { description: "Something is wrong with it, it is in a format this server does not know, or the member has 100 trips" }
+        "401": { description: Not signed in }
+        "404": { description: The trip was deleted }
+        "409": { description: "The trip was changed since that version. Nothing is saved, and this is the newest one", content: { application/json: { schema: { $ref: '#/components/schemas/Trip' } } } }
+    delete:
+      operationId: RemoveMuseumSparkTrip
+      summary: Delete a trip, at any version. Also answers 204 if it is not there.
+      responses: { "204": { description: Deleted }, "401": { description: Not signed in } }
+  /api/members/museumspark/plan/notes:
+    post:
+      operationId: AddMuseumSparkNotes
+      summary: Add up to 100 notes, for moving them from a browser. All are added, or none. A note that is already there stays as it is.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NoteList' } } } }
+      responses:
+        "200": { description: "The notes with these IDs as they are in the account now, in the same order", content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Note' } } } } }
+        "400": { description: "Something is wrong with one of them, or the member would have more than 2,000 notes" }
+        "401": { description: Not signed in }
+  /api/members/museumspark/plan/notes/{noteId}:
+    parameters: [ { $ref: '#/components/parameters/NoteId' } ]
+    put:
+      operationId: SaveMuseumSparkNote
+      summary: Save a note. Version 0 adds it, any other version changes it. Sending the same note again changes nothing.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NoteInput' } } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/Note' } } } }
+        "400": { description: "Something is wrong with it, or the member has 2,000 notes" }
+        "401": { description: Not signed in }
+        "404": { description: The note was deleted }
+        "409": { description: "The note was changed since that version. Nothing is saved, and this is the newest one", content: { application/json: { schema: { $ref: '#/components/schemas/Note' } } } }
+    delete:
+      operationId: RemoveMuseumSparkNote
+      summary: Delete a note, at any version. Also answers 204 if it is not there.
+      responses: { "204": { description: Deleted }, "401": { description: Not signed in } }
+  /api/members/museumspark/plan/cards:
+    put:
+      operationId: SaveMuseumSparkCards
+      summary: Replace the list of programs that the member's membership card is in. The last one saved counts.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CardList' } } } }
+      responses: { "204": { description: Saved }, "400": { description: "More than 20, or one that is too long" }, "401": { description: Not signed in } }
+
   /api/admin/museumspark/accounts:
     get:
       operationId: ListMuseumSparkAccounts
@@ -150,6 +205,8 @@ components:
   parameters:
     MuseumId: { name: museumId, in: path, required: true, schema: { type: string, maxLength: 200 } }
     ArtworkId: { name: artworkId, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    TripId: { name: tripId, in: path, required: true, description: Made by the site, schema: { $ref: '#/components/schemas/PlanId' } }
+    NoteId: { name: noteId, in: path, required: true, description: Made by the site, schema: { $ref: '#/components/schemas/PlanId' } }
     AccountId: { name: accountId, in: path, required: true, schema: { type: string, format: uuid } }
   schemas:
     Password: { type: string, minLength: 12, maxLength: 72 }
@@ -184,6 +241,58 @@ components:
         title: { type: string, description: The title when it was saved }
         artist: { type: string, nullable: true }
         saved_at: { type: string, format: date-time }
+    PlanId: { type: string, pattern: '^[A-Za-z0-9-]{1,100}$' }
+    TripStop:
+      type: object
+      required: [type, museum_id, museum_name, day, minutes]
+      properties:
+        type: { type: string, enum: [museum], description: The only kind for now }
+        museum_id: { type: string, pattern: '^[a-z0-9-]{1,200}$', description: "Any museum of the site, also one that is not imported or no longer listed. Once in a trip" }
+        museum_name: { type: string, minLength: 1, maxLength: 300, description: The name when it was added. Show it as text }
+        day: { type: integer, minimum: 0, maximum: 30, description: "From 1 to the number of days, or 0 for a stop without a day" }
+        minutes: { type: integer, minimum: 0, maximum: 1440, nullable: true }
+    TripInput:
+      type: object
+      required: [version, format, name, start_date, start_town, days, note, stops, done]
+      properties:
+        version: { type: integer, minimum: 0, description: "The version that was changed, or 0 for a new trip" }
+        format: { type: integer, enum: [1], description: "The format of trips. A site that does not know a format must not save over it" }
+        name: { type: string, minLength: 1, maxLength: 100 }
+        start_date: { type: string, format: date, nullable: true }
+        start_town: { type: string, maxLength: 100 }
+        days: { type: array, maxItems: 30, items: { type: object, required: [night_town], properties: { night_town: { type: string, maxLength: 100, description: "Empty for the same town as the night before" } } } }
+        note: { type: string, maxLength: 2000 }
+        stops: { type: array, maxItems: 100, items: { $ref: '#/components/schemas/TripStop' } }
+        done: { type: array, maxItems: 2000, items: { $ref: '#/components/schemas/PlanId' }, description: The IDs of the to-do notes that are done in this trip }
+    Trip:
+      type: object
+      required: [id, version, format, name, start_date, start_town, days, note, stops, done, updated_at]
+      description: As TripInput, with its ID and when it was saved.
+      allOf: [ { $ref: '#/components/schemas/TripInput' } ]
+      properties: { id: { $ref: '#/components/schemas/PlanId' }, updated_at: { type: string, format: date-time } }
+    NoteInput:
+      type: object
+      required: [version, museum_id, museum_name, kind, text]
+      properties:
+        version: { type: integer, minimum: 0, description: "The version that was changed, or 0 for a new note" }
+        museum_id: { type: string, pattern: '^[a-z0-9-]{1,200}$' }
+        museum_name: { type: string, minLength: 1, maxLength: 300 }
+        kind: { type: string, enum: [see, todo, practical, nearby, memory] }
+        text: { type: string, minLength: 1, maxLength: 2000, description: Show it as text }
+    Note:
+      type: object
+      required: [id, version, museum_id, museum_name, kind, text]
+      allOf: [ { $ref: '#/components/schemas/NoteInput' } ]
+      properties: { id: { $ref: '#/components/schemas/PlanId' } }
+    NoteList: { type: object, required: [notes], properties: { notes: { type: array, minItems: 1, maxItems: 100, description: "New notes, the oldest first. Their version is not used", items: { $ref: '#/components/schemas/Note' } } } }
+    CardList: { type: object, required: [cards], properties: { cards: { type: array, maxItems: 20, items: { type: string, minLength: 1, maxLength: 40 } } } }
+    Plan:
+      type: object
+      required: [trips, notes, cards]
+      properties:
+        trips: { type: array, items: { $ref: '#/components/schemas/Trip' } }
+        notes: { type: array, items: { $ref: '#/components/schemas/Note' } }
+        cards: { type: array, items: { type: string } }
     ArtworkQuestion:
       type: object
       required: [guide, messages]

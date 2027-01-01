@@ -45,8 +45,9 @@ public class RequestLoggingMiddleware(RequestDelegate next, ILogger<RequestLoggi
             userId = "not logged";
         }
 
+        // Not {RequestPath}: the log of the server would put the full address there, from the field that ASP.NET gives every entry.
         logger.LogInformation(
-            "HTTP {Method} {RequestPath} responded {StatusCode} in {DurationMs}ms | CorrelationId={CorrelationId} | UserId={UserId} | Feature={FeatureName} | Operation={OperationName} | Success={Success}",
+            "HTTP {Method} {Path} responded {StatusCode} in {DurationMs}ms | CorrelationId={CorrelationId} | UserId={UserId} | Feature={FeatureName} | Operation={OperationName} | Success={Success}",
             context.Request.Method,
             path,
             statusCode,

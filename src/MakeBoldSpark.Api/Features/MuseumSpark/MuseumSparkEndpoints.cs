@@ -27,6 +27,8 @@ public static class MuseumSparkEndpoints
         }).WithName("RemoveMuseumSparkFavorite").WithSummary("Remove a museum. Also answers 204 if it was not saved.")
             .Produces(Status204NoContent).Produces(Status401Unauthorized);
 
+        member.MapGroup("/plan").MapPlan();
+
         var art = member.MapGroup("/art");
         art.MapGet("/favorites", async (ClaimsPrincipal user, ArtworkFavorites favorites, CancellationToken ct) =>
             Results.Ok(await favorites.ListAsync(user.MemberId(), ct)))
@@ -54,6 +56,7 @@ public static class MuseumSparkEndpoints
     public static IServiceCollection AddMuseumSpark(this IServiceCollection services)
     {
         services.AddScoped<MuseumSparkFavorites>();
+        services.AddScoped<MuseumSparkPlans>();
         services.AddHttpClient<ArtInstitute>(ArtInstitute.Configure);
         services.AddScoped<ArtworkFavorites>();
         services.AddScoped<ArtworkChat>();

@@ -132,6 +132,8 @@ Features/
    20261228205229_InitialMuseumSpark.Designer.cs
    20261230013041_ArtworkFavorites.cs
    20261230013041_ArtworkFavorites.Designer.cs
+   20270101213447_TripsAndNotes.cs
+   20270101213447_TripsAndNotes.Designer.cs
    MuseumSparkDbContextModelSnapshot.cs
   ArtInstitute.cs
   ArtworkChat.cs
@@ -139,6 +141,9 @@ Features/
   MuseumSparkData.cs
   MuseumSparkEndpoints.cs
   MuseumSparkFavorites.cs
+  MuseumSparkPlans.cs
+  PlanEndpoints.cs
+  PlanModels.cs
  PublicContent/
   ContentModels.cs
   ContentService.cs

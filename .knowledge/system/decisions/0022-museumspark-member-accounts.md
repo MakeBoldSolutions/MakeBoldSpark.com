@@ -24,11 +24,20 @@ VIII requires each member app to have its own policy, sessions and store.
   change or remove what a member saved. A museum that is gone is returned with `listed: false`.
 - **Administrators see accounts, not what members saved.**
 
+Added on 2027-01-01, for trips and notes:
+
+- **A trip or note is saved whole, with the version that was read.** An old version is refused with the newest one, so two devices cannot overwrite each other.
+  Changes of the same account wait for each other in the database.
+- **The site makes the IDs**, and the member is part of the key. Saving again after a lost answer, or moving twice, makes no second one. An ID of another member
+  gets the same answer as one that nobody has.
+- **Trips and notes may have museums that are not imported.** They keep the name that the site sends. Favorites still need an imported museum.
+
 ## Alternatives rejected
 
 - **One login for all sites.** It needs an amendment to Principle VIII, and a mistake in one site would open the others.
 - **A copy of SupportSpark's account code.** Two copies of password and session code would drift apart, and a security fix
   could reach only one.
+- **One document for everything a member planned.** Every change on one device would then be a conflict with every change on another.
 - **Accounts that work at once.** Without email nobody proves that an address is theirs.
 
 ## Consequences

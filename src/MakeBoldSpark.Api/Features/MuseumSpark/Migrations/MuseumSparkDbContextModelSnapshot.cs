@@ -15,7 +15,7 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261230013041_ArtworkFavorites";
+    public override string LastMigrationId => "20270101213447_TripsAndNotes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -130,6 +130,150 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Favorites");
             });
 
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.MemberCards", b =>
+            {
+                b.Property<Guid>("MemberId")
+                    .HasColumnType("TEXT");
+
+                b.PrimitiveCollection<string>("Cards")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("MemberId");
+
+                b.ToTable("Cards");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.MuseumNote", b =>
+            {
+                b.Property<Guid>("MemberId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("NoteId")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("MuseumId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("MuseumName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Version")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("MemberId", "NoteId");
+
+                b.ToTable("Notes");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.SavedTrip", b =>
+            {
+                b.Property<Guid>("MemberId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("TripId")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("CreatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.PrimitiveCollection<string>("Done")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Note")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateOnly?>("StartDate")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("StartTown")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("UpdatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Version")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("MemberId", "TripId");
+
+                b.ToTable("Trips");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.TripDay", b =>
+            {
+                b.Property<Guid>("MemberId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("TripId")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Day")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("NightTown")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("MemberId", "TripId", "Day");
+
+                b.ToTable("TripDays");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.TripStop", b =>
+            {
+                b.Property<Guid>("MemberId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("TripId")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Position")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("Day")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int?>("Minutes")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("MuseumId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("MuseumName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("MemberId", "TripId", "Position");
+
+                b.ToTable("TripStops");
+            });
+
         modelBuilder.Entity("MakeBoldSpark.Api.Features.Members.MemberSession", b =>
             {
                 b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
@@ -161,6 +305,57 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Member");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.MemberCards", b =>
+            {
+                b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
+                    .WithMany()
+                    .HasForeignKey("MemberId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Member");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.MuseumNote", b =>
+            {
+                b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
+                    .WithMany()
+                    .HasForeignKey("MemberId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Member");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.SavedTrip", b =>
+            {
+                b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
+                    .WithMany()
+                    .HasForeignKey("MemberId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Member");
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.TripDay", b =>
+            {
+                b.HasOne("MakeBoldSpark.Api.Features.MuseumSpark.SavedTrip", null)
+                    .WithMany()
+                    .HasForeignKey("MemberId", "TripId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.TripStop", b =>
+            {
+                b.HasOne("MakeBoldSpark.Api.Features.MuseumSpark.SavedTrip", null)
+                    .WithMany()
+                    .HasForeignKey("MemberId", "TripId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 #pragma warning restore 612, 618
     }

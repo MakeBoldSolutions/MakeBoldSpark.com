@@ -20,7 +20,7 @@ depends_on: ["museums-api"]
 ## Product Owner TLDR
 
 People who use MuseumSpark (`museum.makeboldspark.com`) can ask for an account, mark museums as favorites or visited, and
-build trips: a named, ordered list of museums with dates and a note. What they save is private and follows them to any
+build trips: museums by day, with cities, dates, visit lengths and notes. What they save is private and follows them to any
 device. Browsing stays public and keeps working when ApiSpark is down. This is stage 3 of the plan in the museums API
 spec, and AI trip planning (stage 4) builds on its trips.
 
@@ -75,7 +75,8 @@ minimum_sufficient_change:
     - "Email: verification, password reset links or notices"
     - "Favorites for visitors without an account"
     - "Sharing a trip, or planning one together"
-    - "A date for each stop, routes, maps, travel times or distances"
+    - "Stops other than museums, times, routes, maps or travel times"
+    - "Changing a trip without a connection"
     - "AI trip planning (stage 4)"
     - "Reviews, public notes or corrections from members"
     - "Editing museums (stage 5)"
@@ -173,9 +174,11 @@ A member creates a trip with a name, optional dates and a note, adds museums fro
 **Acceptance Scenarios**:
 
 1. **Given** a member, **When** they add museums to a trip and reorder them, **Then** the order is the same on every device.
-2. **Given** a trip open in two tabs, **When** both save changes, **Then** the second is refused, nothing is overwritten, and the member can load the latest version without losing sight of what they typed.
-3. **Given** an end date before the start date, **When** saved, **Then** it is refused with a reason.
-4. **Given** another member's trip number, **When** requested, **Then** the answer is 404, the same as for a trip that does not exist.
+2. **Given** a trip open on two devices, **When** both save changes, **Then** the second is refused and gets the newest version. The site adds the change to it, and for a text that both changed the member chooses.
+3. **Given** another member's trip ID, **When** used, **Then** the answer is the same as for an ID that nobody has.
+4. **Given** trips and notes in a browser, **When** the member agrees to move them, **Then** they are in the account with everything in them, and moving twice makes no second one.
+5. **Given** a trip with a museum that is not imported or no longer listed, **When** it is saved, **Then** it is saved completely.
+6. **Given** a note on a museum, **When** it is saved, **Then** every trip with that museum can show it on every device.
 
 ### User Story 6 - Manage accounts (Priority: P1)
 
@@ -194,9 +197,9 @@ An administrator approves, blocks and deletes accounts and creates password rese
 ### Edge Cases
 
 - **Museum no longer listed:** it stays in favorites, visits and trips with its saved name and no link. The member can
-  remove it, and can still edit a trip that contains it. It cannot be newly added.
+  remove it, and can still edit a trip that contains it. It cannot become a favorite.
 - **Museum merged into another:** the old entry is shown as no longer listed. It is not moved to the new museum.
-- **New museum not yet imported:** it can be viewed but not saved. The site says it cannot be saved yet.
+- **New museum not yet imported:** it can be in a trip and have notes, but it cannot be a favorite yet. The site says so.
 - **ApiSpark is down:** browsing and museum pages work. Member pages and save buttons say saving is unavailable.
 - **Museum database is off but member database works:** saved items are still shown with their saved names and can be
   removed. Adding answers 503.
@@ -230,12 +233,17 @@ Saving, ApiSpark:
 
 - **FR-009**: Members MUST be able to list, add and remove favorites, and list, add, change and remove visits. Repeating a
   request MUST NOT create a second entry or an error.
-- **FR-010**: Members MUST be able to list, create, read, change and delete trips. A trip has a name (1 to 100
-  characters), optional start and end dates, an optional note (up to 2,000 characters) and up to 100 museums in order. A
-  member can have up to 100 trips.
-- **FR-011**: Changing a trip MUST send the version that was read. An old version MUST be answered with 409.
-- **FR-012**: Only museums in the imported data can be added. The museum's name MUST be stored with each entry, taken from
-  the imported data and never from the caller.
+- **FR-010**: Members MUST be able to read, save and delete trips and notes on museums. A trip has a name (1 to 100 characters), an optional start date, up
+  to 30 days with the town for each night, a note (up to 2,000 characters) and up to 100 museums in order, each with a day and a visit length. It also has
+  the to-do notes that are done in it. A note has one of five categories and up to 2,000 characters. A member can have up to 100 trips and 2,000 notes. The
+  programs that the member's card is in are kept too.
+- **FR-011**: Saving a trip or note MUST send the version that was read. An old version MUST be answered with 409 and the newest version. Sending the same
+  again MUST NOT be an error.
+- **FR-012**: Only museums in the imported data can become favorites or visits. Their name MUST come from the imported data and never from the caller. Trips and
+  notes may have any museum ID, with the name that the site sends. Otherwise a trip with a museum that was not imported yet could not be saved. Only the
+  member sees that name, and it is shown as text.
+- **FR-012a**: The site makes the IDs of trips and notes. An ID MUST only mean something together with its member.
+- **FR-012b**: A saved trip MUST name its format, and a format that the server does not know MUST be refused.
 - **FR-013**: Lists MUST show a museum's current name, or the saved name marked as not listed when the museum is gone. An
   import MUST NOT change or delete anything a member saved.
 - **FR-014**: A member MUST only reach their own data. Anything else MUST answer 404.
@@ -273,8 +281,10 @@ The contract, `.knowledge/system/contracts/museumspark-members.yaml`, will hold 
 | `/favorites/{museumId}` | PUT, DELETE | Member |
 | `/visited` | GET | Member |
 | `/visited/{museumId}` | PUT, DELETE | Member |
-| `/trips` | GET, POST | Member |
-| `/trips/{tripId}` | GET, PUT, DELETE | Member |
+| `/plan` (trips, notes and cards) | GET | Member |
+| `/plan/trips/{tripId}`, `/plan/notes/{noteId}` | PUT, DELETE | Member |
+| `/plan/notes` (up to 100, for moving) | POST | Member |
+| `/plan/cards` | PUT | Member |
 
 | Route under `/api/admin/museumspark` | Methods | Access |
 |---|---|---|
@@ -290,8 +300,9 @@ The contract, `.knowledge/system/contracts/museumspark-members.yaml`, will hold 
 - **Favorite**: one member and one museum ID, with the saved name.
 - **Visit**: one member and one museum ID, with the saved name and an optional date. One per museum; repeat visits are not
   recorded separately.
-- **Trip**: belongs to one member. Has a name, dates, a note, a version and ordered stops.
-- **Stop**: a museum ID with the saved name, at one place in one trip.
+- **Trip**: belongs to one member. Has a name, a start date, days with a town for the night, a note, a version and ordered stops.
+- **Stop**: a type (only `museum` for now), a museum ID with the saved name, a day and a visit length, at one place in one trip.
+- **Note**: belongs to one member and one museum, not to a trip. Has a category, a text and a version.
 
 **Domain invariant:** a saved museum ID always means the museum the member chose. An import, merge or removal never
 changes it to another museum and never deletes it.
@@ -321,7 +332,10 @@ SC-006 and SC-007 are checked after deployment, before accounts are announced.
 | 3d | User Story 5 | ApiSpark, then MuseumSpark | Yes, after 3b |
 
 Status on 2026-12-28: 3a is live. 3b is installed in ApiSpark, and MuseumSpark's build opens its pages with
-`VITE_ACCOUNTS`. 3c and 3d are not started.
+`VITE_ACCOUNTS`. 3c is not started.
+
+Status on 2027-01-01: the ApiSpark part of 3d is built, with notes on museums and membership cards, which were not in the first plan. MuseumSpark uses it after
+it is installed and SC-007 has passed.
 
 Done on 2026-12-28, before 3b opened:
 
