@@ -39,6 +39,10 @@ public partial class MuseumSparkMemberTests
     private static Task<HttpResponseMessage> PutTrip(HttpClient client, JsonObject trip, string id = Trip) => client.PutAsJsonAsync($"{Plan}/trips/{id}", trip);
     private static Task<HttpResponseMessage> PutNote(HttpClient client, JsonObject note, string id = "note-1") => client.PutAsJsonAsync($"{Plan}/notes/{id}", note);
     private static async Task<JsonObject> Read(HttpResponseMessage response) => (await response.Content.ReadFromJsonAsync<JsonObject>())!;
+    private static Task<HttpResponseMessage> PutVisit(HttpClient client, string id, string? date = null, string? name = "Name") =>
+        client.PutAsJsonAsync($"{Plan}/visits/{id}", new { museum_name = name, visited_on = date });
+    private static string Visits(JsonObject plan) => string.Join(' ', plan["visits"]!.AsArray().Select(v => $"{v!["museum_id"]}:{v["visited_on"]}"));
+
     private static async Task<JsonObject> PlanOf(HttpClient client) => (await client.GetFromJsonAsync<JsonObject>(Plan))!;
 
     private async Task<HttpClient> SecondDevice(string name)
@@ -52,7 +56,7 @@ public partial class MuseumSparkMemberTests
     public async Task A_trip_and_its_notes_are_the_same_on_another_device()
     {
         var ana = await Person("ana");
-        Assert.AreEqual("""{"trips":[],"notes":[],"cards":[]}""", await ana.GetStringAsync(Plan));
+        Assert.AreEqual("""{"trips":[],"notes":[],"cards":[],"visits":[]}""", await ana.GetStringAsync(Plan));
         var saved = await Read(await Expect(HttpStatusCode.OK, PutTrip(ana, NewTrip())));
         await Expect(HttpStatusCode.OK, PutNote(ana, NewNote()));
         await Expect(HttpStatusCode.NoContent, ana.PutAsJsonAsync($"{Plan}/cards", new { cards = new[] { "NARM", "Mod/Co" } }));
@@ -126,15 +130,81 @@ public partial class MuseumSparkMemberTests
     }
 
     [TestMethod]
+    public async Task A_visit_is_the_same_on_another_device_and_the_last_date_counts()
+    {
+        var (phone, computer) = (await Person("ana"), await SecondDevice("ana"));
+        await Expect(HttpStatusCode.OK, PutVisit(phone, Lacma));
+        var saved = await Read(await Expect(HttpStatusCode.OK, PutVisit(phone, "usa-not-imported", "2019-07-04", "New <b>museum</b>")));
+        Assert.AreEqual(("usa-not-imported", "New <b>museum</b>", "2019-07-04"), (saved["museum_id"]!.GetValue<string>(), saved["museum_name"]!.GetValue<string>(), saved["visited_on"]!.GetValue<string>()));
+        Assert.AreEqual($"usa-not-imported:2019-07-04 {Lacma}:", Visits(await PlanOf(computer)));
+
+        await Expect(HttpStatusCode.OK, PutVisit(computer, Lacma, "2020-02-29"));
+        var before = await phone.GetStringAsync(Plan);
+        Assert.AreEqual($"{Lacma}:2020-02-29 usa-not-imported:2019-07-04", Visits(await PlanOf(phone)));
+        // The same again changes nothing
+        await Expect(HttpStatusCode.OK, PutVisit(phone, Lacma, "2020-02-29"));
+        Assert.AreEqual(before, await phone.GetStringAsync(Plan));
+
+        // A favorite is something else
+        await Expect(HttpStatusCode.NoContent, Save(phone, Lacma));
+        for (var n = 0; n < 2; n++) await Expect(HttpStatusCode.NoContent, phone.DeleteAsync($"{Plan}/visits/{Lacma}"));
+        Assert.AreEqual("usa-not-imported:2019-07-04", Visits(await PlanOf(computer)));
+        Assert.Contains(Lacma, await phone.GetStringAsync($"{Members}/favorites"));
+        await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => Expect(HttpStatusCode.OK, PutVisit(phone, Barnes))));
+        Assert.HasCount(2, (await PlanOf(phone))["visits"]!.AsArray());
+    }
+
+    [TestMethod]
+    public async Task A_visit_that_makes_no_sense_is_refused()
+    {
+        var ana = await Person("ana");
+        string Day(int from) => DateTime.UtcNow.AddDays(from).ToString("yyyy-MM-dd");
+        foreach (var date in new[] { Day(3), "1899-12-31", "2027-02-30", "soon", "" }) await Expect(HttpStatusCode.BadRequest, PutVisit(ana, Lacma, date));
+        foreach (var name in new[] { null, "", new string('x', 301) }) await Expect(HttpStatusCode.BadRequest, PutVisit(ana, Lacma, null, name));
+        foreach (var id in new[] { "X", "a%20b", new string('x', 201) }) await Expect(HttpStatusCode.BadRequest, PutVisit(ana, id));
+        Assert.AreEqual("", Visits(await PlanOf(ana)));
+        // It can be tomorrow already where the member is
+        foreach (var date in new[] { Day(0), "1900-01-01" }) await Expect(HttpStatusCode.OK, PutVisit(ana, Lacma, date));
+    }
+
+    [TestMethod]
+    public async Task Moving_visits_keeps_what_is_in_the_account()
+    {
+        var ana = await Person("ana");
+        await Expect(HttpStatusCode.OK, PutVisit(ana, "m-1", "2020-01-01"));
+        object[] Some(int from, int count, string? date = "2021-01-01") => [.. Enumerable.Range(from, count).Select(n => new { museum_id = $"m-{n}", museum_name = $"Museum {n}", visited_on = date })];
+        Task<HttpResponseMessage> Move(object[] visits) => ana.PostAsJsonAsync($"{Plan}/visits", new { visits });
+        for (var n = 0; n < 2; n++)
+        {
+            var answer = await (await Expect(HttpStatusCode.OK, Move(Some(0, 3)))).Content.ReadFromJsonAsync<JsonArray>();
+            Assert.AreEqual("2021-01-01 2020-01-01 2021-01-01", string.Join(' ', answer!.Select(v => v!["visited_on"]!.GetValue<string>())));
+            Assert.AreEqual("m-2:2021-01-01 m-0:2021-01-01 m-1:2020-01-01", Visits(await PlanOf(ana)));
+        }
+        // All or none
+        await Expect(HttpStatusCode.BadRequest, Move([.. Some(10, 1), .. Some(11, 1, "1800-01-01")]));
+        await Expect(HttpStatusCode.BadRequest, Move([.. Some(10, 1), .. Some(10, 1)]));
+        await Expect(HttpStatusCode.BadRequest, Move(Some(10, 101)));
+        await Expect(HttpStatusCode.BadRequest, Move([]));
+        await Expect(HttpStatusCode.BadRequest, Move([null!]));
+        Assert.HasCount(3, (await PlanOf(ana))["visits"]!.AsArray());
+        for (var from = 0; from < 2000; from += 100) await Expect(HttpStatusCode.OK, Move(Some(from, 100)));
+        await Expect(HttpStatusCode.BadRequest, Move(Some(1999, 2)));
+        await Expect(HttpStatusCode.BadRequest, PutVisit(ana, "one-more"));
+        await Expect(HttpStatusCode.OK, PutVisit(ana, "m-5", "2022-01-01"));
+        Assert.HasCount(2000, (await PlanOf(ana))["visits"]!.AsArray());
+    }
+
+    [TestMethod]
     public async Task Members_do_not_see_change_or_notice_each_others_plans()
     {
         var (ana, ben) = (await Person("ana"), await Person("ben"));
         await Expect(HttpStatusCode.OK, PutTrip(ana, NewTrip()));
         await Expect(HttpStatusCode.OK, PutNote(ana, NewNote()));
         await Expect(HttpStatusCode.NoContent, ana.PutAsJsonAsync($"{Plan}/cards", new { cards = new[] { "NARM" } }));
+        await Expect(HttpStatusCode.OK, PutVisit(ana, Lacma, "2020-01-01"));
         var before = await ana.GetStringAsync(Plan);
 
-        Assert.AreEqual("""{"trips":[],"notes":[],"cards":[]}""", await ben.GetStringAsync(Plan));
+        Assert.AreEqual("""{"trips":[],"notes":[],"cards":[],"visits":[]}""", await ben.GetStringAsync(Plan));
         // The same answers as for IDs that nobody has
         await Expect(HttpStatusCode.NotFound, PutTrip(ben, NewTrip(1)));
         await Expect(HttpStatusCode.NotFound, PutNote(ben, NewNote("Mine", 1)));
@@ -144,8 +214,11 @@ public partial class MuseumSparkMemberTests
         var moved = NewNote("Ben's");
         moved["id"] = "note-1";
         Assert.Contains("Ben", await (await Expect(HttpStatusCode.OK, ben.PostAsJsonAsync($"{Plan}/notes", new { notes = new[] { moved } }))).Content.ReadAsStringAsync());
+        await Expect(HttpStatusCode.NoContent, ben.DeleteAsync($"{Plan}/visits/{Lacma}"));
+        Assert.AreEqual("2021-01-01", (await Read(await Expect(HttpStatusCode.OK, PutVisit(ben, Lacma, "2021-01-01"))))["visited_on"]!.GetValue<string>());
         Assert.AreEqual(before, await ana.GetStringAsync(Plan));
 
+        await Expect(HttpStatusCode.Unauthorized, PutVisit(Browser(), Lacma));
         await Expect(HttpStatusCode.Unauthorized, Browser().GetAsync(Plan));
         await Expect(HttpStatusCode.Unauthorized, PutTrip(Browser(), NewTrip()));
         await Expect(HttpStatusCode.Unauthorized, Administrator().GetAsync(Plan));
@@ -215,7 +288,7 @@ public partial class MuseumSparkMemberTests
         }
         foreach (var cards in new[] { null, [""], [null], [new string('x', 41)], Enumerable.Repeat<string?>("x", 21).ToArray() })
             await Expect(HttpStatusCode.BadRequest, ana.PutAsJsonAsync($"{Plan}/cards", new { cards }));
-        Assert.AreEqual("""{"trips":[],"notes":[],"cards":[]}""", await ana.GetStringAsync(Plan));
+        Assert.AreEqual("""{"trips":[],"notes":[],"cards":[],"visits":[]}""", await ana.GetStringAsync(Plan));
 
         var full = NewTrip();
         full["stops"] = new JsonArray([.. Enumerable.Range(0, 100).Select(n => Stop($"m-{n}"))]);
@@ -235,6 +308,7 @@ public partial class MuseumSparkMemberTests
             await Expect(HttpStatusCode.OK, PutTrip(person, NewTrip()));
             await Expect(HttpStatusCode.OK, PutNote(person, NewNote()));
             await Expect(HttpStatusCode.NoContent, person.PutAsJsonAsync($"{Plan}/cards", new { cards = new[] { "NARM" } }));
+            await Expect(HttpStatusCode.OK, PutVisit(person, Lacma, "2020-01-01"));
         }
         var before = await ben.GetStringAsync(Plan);
         await Museums(db => db.RemoveRange(db.Museums));
@@ -244,16 +318,20 @@ public partial class MuseumSparkMemberTests
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<MuseumSparkDbContext>();
         Assert.AreEqual((1, 2, 3, 1, 1), (await db.Trips.CountAsync(), await db.TripDays.CountAsync(), await db.TripStops.CountAsync(), await db.Notes.CountAsync(), await db.Cards.CountAsync()));
+        Assert.AreEqual(1, await db.Visits.CountAsync());
     }
 
     [TestMethod]
-    public async Task Logs_do_not_show_trips_or_notes()
+    public async Task Logs_do_not_show_trips_notes_or_visits()
     {
         var ana = await Person("ana");
         await Expect(HttpStatusCode.OK, PutTrip(ana, NewTrip()));
         await Expect(HttpStatusCode.Conflict, PutTrip(ana, NewTrip(5, "Secret name")));
         await Expect(HttpStatusCode.OK, PutNote(ana, NewNote("Secret text"), "secret-note"));
         await Expect(HttpStatusCode.BadRequest, ana.PutAsync($"{Plan}/trips/{Trip}", new StringContent("""{"name":"Secret name","version":"x"}""", null, "application/json")));
+        await Expect(HttpStatusCode.OK, PutVisit(ana, "secret-museum", "2020-01-01"));
+        await Expect(HttpStatusCode.BadRequest, PutVisit(ana, "secret-museum", "1800-01-01"));
+        await Expect(HttpStatusCode.NoContent, ana.DeleteAsync($"{Plan}/visits/secret-museum"));
         string logs;
         lock (baseFactory.CapturedLogs) logs = string.Join('\n', baseFactory.CapturedLogs);
         Assert.Contains("plan/trips/{tripId}", logs);
@@ -271,9 +349,10 @@ public partial class MuseumSparkMemberTests
         var ana = await Person("ana");
         await Expect(HttpStatusCode.OK, PutTrip(ana, NewTrip()));
         await Expect(HttpStatusCode.NoContent, Save(ana, Lacma));
+        await Expect(HttpStatusCode.OK, PutVisit(ana, "usa-visited-here"));
         var log = string.Join('\n', lines);
         Assert.Contains("plan/trips/{tripId}", log);
-        foreach (var secret in new[] { Trip, Lacma }) Assert.DoesNotContain(secret, log);
+        foreach (var secret in new[] { Trip, Lacma, "usa-visited-here" }) Assert.DoesNotContain(secret, log);
     }
 
     private sealed class Lines(System.Collections.Concurrent.ConcurrentQueue<string> lines) : ILogEventSink
@@ -297,11 +376,29 @@ public partial class MuseumSparkMemberTests
     }
 
     [TestMethod]
-    public async Task A_backup_brings_back_trips_and_notes()
+    public async Task The_update_for_visits_keeps_trips_and_notes()
+    {
+        const string ana = "A0000000-0000-4000-8000-000000000001";
+        await using var db = new MuseumSparkDbContext(new DbContextOptionsBuilder<MuseumSparkDbContext>().UseSqlite($"Data Source={Path.Combine(folder, "older2.db")}").Options);
+        await db.GetService<IMigrator>().MigrateAsync("TripsAndNotes");
+        await db.Database.ExecuteSqlRawAsync($$"""
+            INSERT INTO Members (Id, Email, NormalizedEmail, PasswordHash, FirstName, Status, CreatedUtc) VALUES ('{{ana}}', 'a@example.com', 'A@EXAMPLE.COM', 'x', 'Ana', 'Active', '2026-12-29 10:00:00');
+            INSERT INTO Trips (MemberId, TripId, Version, Name, StartTown, Note, Done, CreatedUtc, UpdatedUtc) VALUES ('{{ana}}', 't', 3, 'Ohio', '', '', '[]', '2026-12-29 11:00:00', '2026-12-29 11:00:00');
+            INSERT INTO TripStops (MemberId, TripId, Position, Type, MuseumId, MuseumName, Day) VALUES ('{{ana}}', 't', 0, 'museum', 'lacma', 'LACMA', 0);
+            INSERT INTO Notes (MemberId, NoteId, Version, MuseumId, MuseumName, Kind, Text, CreatedUtc) VALUES ('{{ana}}', 'n', 2, 'lacma', 'LACMA', 'see', 'Lights', '2026-12-29 11:00:00');
+            """);
+        await db.Database.MigrateAsync();
+        var trip = await db.Trips.SingleAsync();
+        Assert.AreEqual(("Ohio", 3, "LACMA", "Lights", 0), (trip.Name, trip.Version, (await db.TripStops.SingleAsync()).MuseumName, (await db.Notes.SingleAsync()).Text, await db.Visits.CountAsync()));
+    }
+
+    [TestMethod]
+    public async Task A_backup_brings_back_trips_notes_and_visits()
     {
         var ana = await Person("ana");
         await Expect(HttpStatusCode.OK, PutTrip(ana, NewTrip()));
         await Expect(HttpStatusCode.OK, PutNote(ana, NewNote()));
+        await Expect(HttpStatusCode.OK, PutVisit(ana, Lacma, "2020-01-01"));
         var before = await ana.GetStringAsync(Plan);
         var (live, backup) = (Path.Combine(folder, "museum-members.db"), Path.Combine(folder, "backup.db"));
         await using (SqliteConnection from = new($"Data Source={live}"), to = new($"Data Source={backup}"))
@@ -312,6 +409,7 @@ public partial class MuseumSparkMemberTests
         }
         await Expect(HttpStatusCode.NoContent, ana.DeleteAsync($"{Plan}/trips/{Trip}"));
         await Expect(HttpStatusCode.NoContent, ana.DeleteAsync($"{Plan}/notes/note-1"));
+        await Expect(HttpStatusCode.NoContent, ana.DeleteAsync($"{Plan}/visits/{Lacma}"));
 
         await factory.DisposeAsync();
         SqliteConnection.ClearAllPools();
@@ -330,8 +428,9 @@ public partial class MuseumSparkMemberTests
         var ana = await Person("ana");
         await Expect(HttpStatusCode.OK, PutTrip(ana, NewTrip()));
         await Expect(HttpStatusCode.OK, PutNote(ana, NewNote()));
+        await Expect(HttpStatusCode.OK, PutVisit(ana, Lacma));
         var plan = await PlanOf(ana);
-        foreach (var (schema, value) in new[] { ("Plan", plan), ("Trip", plan["trips"]![0]), ("TripStop", plan["trips"]![0]!["stops"]![0]), ("Note", plan["notes"]![0]) })
+        foreach (var (schema, value) in new[] { ("Plan", plan), ("Trip", plan["trips"]![0]), ("TripStop", plan["trips"]![0]!["stops"]![0]), ("Note", plan["notes"]![0]), ("Visit", plan["visits"]![0]) })
         {
             var required = Regex.Match(contract, $@"\n    {schema}:[\s\S]*?required: \[(.*?)\]").Groups[1].Value.Split(", ");
             CollectionAssert.AreEquivalent(required, value!.AsObject().Select(p => p.Key).ToArray(), schema);

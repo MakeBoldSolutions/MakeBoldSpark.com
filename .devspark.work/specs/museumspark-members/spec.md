@@ -159,9 +159,11 @@ A member marks a museum as visited, with the date if they want.
 **Acceptance Scenarios**:
 
 1. **Given** a member, **When** they mark a museum as visited without a date, **Then** it is saved.
-2. **Given** a date after tomorrow in UTC, **When** saved, **Then** it is refused with a reason.
+2. **Given** a date after tomorrow in UTC or before 1900, **When** saved, **Then** it is refused with a reason.
 3. **Given** visited museums, **When** the member turns on "Hide visited" in the list, **Then** those museums are left out.
 4. **Given** a museum that is both a favorite and visited, **When** one mark is removed, **Then** the other stays.
+5. **Given** visits in a browser, **When** the member agrees to move them, **Then** they are in the account. A visit that is there already keeps its date.
+6. **Given** a museum that is not imported or no longer listed, **When** it is marked as visited, **Then** it is saved with the name that the site sends.
 
 ### User Story 5 - Plan a trip (Priority: P2)
 
@@ -199,7 +201,7 @@ An administrator approves, blocks and deletes accounts and creates password rese
 - **Museum no longer listed:** it stays in favorites, visits and trips with its saved name and no link. The member can
   remove it, and can still edit a trip that contains it. It cannot become a favorite.
 - **Museum merged into another:** the old entry is shown as no longer listed. It is not moved to the new museum.
-- **New museum not yet imported:** it can be in a trip and have notes, but it cannot be a favorite yet. The site says so.
+- **New museum not yet imported:** it can be in a trip, have notes and be visited, but it cannot be a favorite yet. The site says so.
 - **ApiSpark is down:** browsing and museum pages work. Member pages and save buttons say saving is unavailable.
 - **Museum database is off but member database works:** saved items are still shown with their saved names and can be
   removed. Adding answers 503.
@@ -239,8 +241,8 @@ Saving, ApiSpark:
   programs that the member's card is in are kept too.
 - **FR-011**: Saving a trip or note MUST send the version that was read. An old version MUST be answered with 409 and the newest version. Sending the same
   again MUST NOT be an error.
-- **FR-012**: Only museums in the imported data can become favorites or visits. Their name MUST come from the imported data and never from the caller. Trips and
-  notes may have any museum ID, with the name that the site sends. Otherwise a trip with a museum that was not imported yet could not be saved. Only the
+- **FR-012**: Only museums in the imported data can become favorites. Their name MUST come from the imported data and never from the caller. Trips, notes and
+  visits may have any museum ID, with the name that the site sends. Otherwise a trip with a museum that was not imported yet could not be saved. Only the
   member sees that name, and it is shown as text.
 - **FR-012a**: The site makes the IDs of trips and notes. An ID MUST only mean something together with its member.
 - **FR-012b**: A saved trip MUST name its format, and a format that the server does not know MUST be refused.
@@ -279,12 +281,12 @@ The contract, `.knowledge/system/contracts/museumspark-members.yaml`, will hold 
 | `/account/password`, `/account/delete` | POST | Member |
 | `/favorites` | GET | Member |
 | `/favorites/{museumId}` | PUT, DELETE | Member |
-| `/visited` | GET | Member |
-| `/visited/{museumId}` | PUT, DELETE | Member |
-| `/plan` (trips, notes and cards) | GET | Member |
+| `/plan` (trips, notes, cards and visits) | GET | Member |
 | `/plan/trips/{tripId}`, `/plan/notes/{noteId}` | PUT, DELETE | Member |
 | `/plan/notes` (up to 100, for moving) | POST | Member |
 | `/plan/cards` | PUT | Member |
+| `/plan/visits` (up to 100, for moving) | POST | Member |
+| `/plan/visits/{museumId}` | PUT, DELETE | Member |
 
 | Route under `/api/admin/museumspark` | Methods | Access |
 |---|---|---|
@@ -299,7 +301,7 @@ The contract, `.knowledge/system/contracts/museumspark-members.yaml`, will hold 
 - **Session**: a hashed random value with an expiry, belonging to one member.
 - **Favorite**: one member and one museum ID, with the saved name.
 - **Visit**: one member and one museum ID, with the saved name and an optional date. One per museum; repeat visits are not
-  recorded separately.
+  recorded separately. The last date saved counts, without versions.
 - **Trip**: belongs to one member. Has a name, a start date, days with a town for the night, a note, a version and ordered stops.
 - **Stop**: a type (only `museum` for now), a museum ID with the saved name, a day and a visit length, at one place in one trip.
 - **Note**: belongs to one member and one museum, not to a trip. Has a category, a text and a version.

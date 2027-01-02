@@ -1,7 +1,7 @@
 openapi: "3.0.3"
 info:
   title: MakeBoldSpark – MuseumSpark members API
-  version: "1.2.0"
+  version: "1.3.0"
   description: >
     Accounts, favorites, trips and notes for museum.makeboldspark.com. See ADR 0022, and ADR 0023 for artworks.
     Every member route needs the session cookie unless marked anonymous. Every POST, PUT and DELETE under
@@ -127,7 +127,7 @@ paths:
       operationId: GetMuseumSparkPlan
       summary: Everything the member plans with, in one answer.
       responses:
-        "200": { description: "Trips, the newest first; notes, the oldest first; and membership cards", content: { application/json: { schema: { $ref: '#/components/schemas/Plan' } } } }
+        "200": { description: "Trips, the newest first; notes, the oldest first; membership cards; and visits, the last saved first", content: { application/json: { schema: { $ref: '#/components/schemas/Plan' } } } }
         "401": { description: Not signed in }
   /api/members/museumspark/plan/trips/{tripId}:
     parameters: [ { $ref: '#/components/parameters/TripId' } ]
@@ -176,6 +176,29 @@ paths:
       summary: Replace the list of programs that the member's membership card is in. The last one saved counts.
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CardList' } } } }
       responses: { "204": { description: Saved }, "400": { description: "More than 20, or one that is too long" }, "401": { description: Not signed in } }
+  /api/members/museumspark/plan/visits:
+    post:
+      operationId: AddMuseumSparkVisits
+      summary: Add up to 100 visits, for moving them from a browser. All are added, or none. A museum that is already visited keeps its date.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/VisitList' } } } }
+      responses:
+        "200": { description: "The visits of these museums as they are in the account now, in the same order", content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Visit' } } } } }
+        "400": { description: "Something is wrong with one of them, or the member would have more than 2,000 visits" }
+        "401": { description: Not signed in }
+  /api/members/museumspark/plan/visits/{museumId}:
+    parameters: [ { $ref: '#/components/parameters/MuseumId' } ]
+    put:
+      operationId: SaveMuseumSparkVisit
+      summary: Mark a museum as visited, or change the date. The last one saved counts.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/VisitInput' } } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/Visit' } } } }
+        "400": { description: "The date is after tomorrow in UTC or before 1900, something else is wrong, or the member has 2,000 visits" }
+        "401": { description: Not signed in }
+    delete:
+      operationId: RemoveMuseumSparkVisit
+      summary: The museum is not visited. Also answers 204 if it was not.
+      responses: { "204": { description: Removed }, "401": { description: Not signed in } }
 
   /api/admin/museumspark/accounts:
     get:
@@ -286,13 +309,28 @@ components:
       properties: { id: { $ref: '#/components/schemas/PlanId' } }
     NoteList: { type: object, required: [notes], properties: { notes: { type: array, minItems: 1, maxItems: 100, description: "New notes, the oldest first. Their version is not used", items: { $ref: '#/components/schemas/Note' } } } }
     CardList: { type: object, required: [cards], properties: { cards: { type: array, maxItems: 20, items: { type: string, minLength: 1, maxLength: 40 } } } }
+    VisitInput:
+      type: object
+      required: [museum_name, visited_on]
+      properties:
+        museum_name: { type: string, minLength: 1, maxLength: 300, description: Show it as text }
+        visited_on: { type: string, format: date, nullable: true, description: "From 1900-01-01 to tomorrow in UTC, or null when the member gives no date" }
+    Visit:
+      type: object
+      required: [museum_id, museum_name, visited_on, saved_at]
+      allOf: [ { $ref: '#/components/schemas/VisitInput' } ]
+      properties:
+        museum_id: { type: string, pattern: '^[a-z0-9-]{1,200}$', description: "Any museum of the site, also one that is not imported or no longer listed" }
+        saved_at: { type: string, format: date-time, description: "When it was last saved. Not used in a request" }
+    VisitList: { type: object, required: [visits], properties: { visits: { type: array, minItems: 1, maxItems: 100, description: "The oldest first", items: { $ref: '#/components/schemas/Visit' } } } }
     Plan:
       type: object
-      required: [trips, notes, cards]
+      required: [trips, notes, cards, visits]
       properties:
         trips: { type: array, items: { $ref: '#/components/schemas/Trip' } }
         notes: { type: array, items: { $ref: '#/components/schemas/Note' } }
         cards: { type: array, items: { type: string } }
+        visits: { type: array, items: { $ref: '#/components/schemas/Visit' } }
     ArtworkQuestion:
       type: object
       required: [guide, messages]

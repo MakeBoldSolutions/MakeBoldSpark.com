@@ -32,6 +32,11 @@ Added on 2027-01-01, for trips and notes:
   gets the same answer as one that nobody has.
 - **Trips and notes may have museums that are not imported.** They keep the name that the site sends. Favorites still need an imported museum.
 
+Added for visits:
+
+- **One visit for each museum, with an optional date and no version.** It is a single value, so the last one saved counts.
+- **Visits are read with the plan**, in one request, and follow its rule for museums that are not imported.
+
 ## Alternatives rejected
 
 - **One login for all sites.** It needs an amendment to Principle VIII, and a mistake in one site would open the others.

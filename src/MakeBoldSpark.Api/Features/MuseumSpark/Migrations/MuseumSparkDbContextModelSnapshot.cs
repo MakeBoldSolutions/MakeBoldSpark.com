@@ -15,7 +15,7 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20270101213447_TripsAndNotes";
+    public override string LastMigrationId => "20270102040049_Visits";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -274,6 +274,29 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("TripStops");
             });
 
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.Visit", b =>
+            {
+                b.Property<Guid>("MemberId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("MuseumId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("MuseumName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("SavedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateOnly?>("VisitedOn")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("MemberId", "MuseumId");
+
+                b.ToTable("Visits");
+            });
+
         modelBuilder.Entity("MakeBoldSpark.Api.Features.Members.MemberSession", b =>
             {
                 b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
@@ -356,6 +379,17 @@ partial class MuseumSparkDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("MemberId", "TripId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("MakeBoldSpark.Api.Features.MuseumSpark.Visit", b =>
+            {
+                b.HasOne("MakeBoldSpark.Api.Features.Members.Member", "Member")
+                    .WithMany()
+                    .HasForeignKey("MemberId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Member");
             });
 #pragma warning restore 612, 618
     }

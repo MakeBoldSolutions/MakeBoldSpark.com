@@ -7,7 +7,7 @@ namespace MakeBoldSpark.Api.Features.MuseumSpark;
 public record PlanResult<T>(bool Saved, T Current);
 
 /// <summary>
-/// One member's trips, notes and membership cards (ADR 0022). Every query is for one member. A change holds SQLite's write lock from before it
+/// One member's trips, notes, membership cards and visits (ADR 0022). Every query is for one member. A change holds SQLite's write lock from before it
 /// reads, so two devices cannot both change the same version.
 /// </summary>
 public class MuseumSparkPlans(MuseumSparkDbContext db, TimeProvider clock)
@@ -20,7 +20,8 @@ public class MuseumSparkPlans(MuseumSparkDbContext db, TimeProvider clock)
         await using var moment = await db.Database.BeginTransactionAsync(ct);
         var notes = await db.Notes.AsNoTracking().Where(n => n.MemberId == me).OrderBy(n => n.CreatedUtc).ThenBy(n => n.NoteId).ToListAsync(ct);
         var cards = await db.Cards.AsNoTracking().SingleOrDefaultAsync(c => c.MemberId == me, ct);
-        return new Plan(await TripsAsync(me, null, ct), notes.ConvertAll(Show), cards?.Cards ?? []);
+        var visits = await db.Visits.AsNoTracking().Where(v => v.MemberId == me).OrderByDescending(v => v.SavedUtc).ThenBy(v => v.MuseumId).ToListAsync(ct);
+        return new Plan(await TripsAsync(me, null, ct), notes.ConvertAll(Show), cards?.Cards ?? [], visits.ConvertAll(Show));
     }
 
     public async Task<PlanResult<PlanTrip>> SaveTripAsync(Guid me, string id, TripInput input, CancellationToken ct)
@@ -132,6 +133,53 @@ public class MuseumSparkPlans(MuseumSparkDbContext db, TimeProvider clock)
         await change.CommitAsync(ct);
     }
 
+    /// <summary>A visit has no version: it is only a date, and the last one saved counts.</summary>
+    public async Task<PlanVisit> SaveVisitAsync(Guid me, string museumId, VisitInput input, CancellationToken ct)
+    {
+        PlanRules.CheckVisit(museumId, input.MuseumName, input.VisitedOn, Now);
+        await using var change = await db.Database.BeginTransactionAsync(ct);
+        var visit = await db.Visits.SingleOrDefaultAsync(v => v.MemberId == me && v.MuseumId == museumId, ct);
+        if (visit is null)
+        {
+            await CheckVisitRoomAsync(me, 1, ct);
+            db.Visits.Add(visit = new Visit { MemberId = me, MuseumId = museumId });
+        }
+        else if ((visit.MuseumName, visit.VisitedOn) == (input.MuseumName, input.VisitedOn)) return Show(visit);
+        (visit.MuseumName, visit.VisitedOn, visit.SavedUtc) = (input.MuseumName!, input.VisitedOn, Now);
+        await db.SaveChangesAsync(ct);
+        await change.CommitAsync(ct);
+        return Show(visit);
+    }
+
+    public async Task<List<PlanVisit>> AddVisitsAsync(Guid me, VisitList input, CancellationToken ct)
+    {
+        PlanRules.Check(input.Visits is { Count: > 0 and <= PlanRules.MaxBatch } && input.Visits.All(visit => visit is not null), "Send 1 to 100 visits.");
+        var now = Now;
+        foreach (var visit in input.Visits!) PlanRules.CheckVisit(visit!.MuseumId, visit.MuseumName, visit.VisitedOn, now);
+        var ids = input.Visits.ConvertAll(visit => visit!.MuseumId!);
+        PlanRules.Check(ids.Distinct().Count() == ids.Count, "A museum is in this list twice.");
+
+        await using var change = await db.Database.BeginTransactionAsync(ct);
+        var visits = await db.Visits.Where(v => v.MemberId == me && ids.Contains(v.MuseumId)).ToDictionaryAsync(v => v.MuseumId, ct);
+        await CheckVisitRoomAsync(me, ids.Count - visits.Count, ct);
+        foreach (var (visit, index) in input.Visits.Select((visit, index) => (visit!, index)))
+        {
+            if (visits.ContainsKey(visit.MuseumId!)) continue;
+            // Each a moment later than the one before, so that they keep their order
+            visits[visit.MuseumId!] = new Visit { MemberId = me, MuseumId = visit.MuseumId!, MuseumName = visit.MuseumName!, VisitedOn = visit.VisitedOn, SavedUtc = now.AddTicks(index) };
+            db.Visits.Add(visits[visit.MuseumId!]);
+        }
+        await db.SaveChangesAsync(ct);
+        await change.CommitAsync(ct);
+        return ids.ConvertAll(id => Show(visits[id]));
+    }
+
+    public Task RemoveVisitAsync(Guid me, string museumId, CancellationToken ct) =>
+        db.Visits.Where(v => v.MemberId == me && v.MuseumId == museumId).ExecuteDeleteAsync(ct);
+
+    private async Task CheckVisitRoomAsync(Guid me, int more, CancellationToken ct) =>
+        PlanRules.Check(await db.Visits.CountAsync(v => v.MemberId == me, ct) + more <= PlanRules.MaxVisits, "An account keeps 2,000 visits at most.");
+
     private async Task CheckRoomAsync(Guid me, int more, CancellationToken ct) =>
         PlanRules.Check(await db.Notes.CountAsync(n => n.MemberId == me, ct) + more <= PlanRules.MaxNotes, "An account keeps 2,000 notes at most. Delete some first.");
 
@@ -146,5 +194,6 @@ public class MuseumSparkPlans(MuseumSparkDbContext db, TimeProvider clock)
             [.. stops[t.TripId].Select(s => new PlanStop(s.Type, s.MuseumId, s.MuseumName, s.Day, s.Minutes))], t.Done, t.UpdatedUtc));
     }
 
+    private static PlanVisit Show(Visit visit) => new(visit.MuseumId, visit.MuseumName, visit.VisitedOn, visit.SavedUtc);
     private static PlanNote Show(MuseumNote note) => new(note.NoteId, note.Version, note.MuseumId, note.MuseumName, note.Kind, note.Text);
 }

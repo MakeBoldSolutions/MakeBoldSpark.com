@@ -10,7 +10,7 @@ last_verified: 2027-01-01
 
 # MuseumSpark Members
 
-Accounts, favorites, trips and notes for `museum.makeboldspark.com`. Decision record: ADR 0022. Routes:
+Accounts, favorites, trips, notes and visits for `museum.makeboldspark.com`. Decision record: ADR 0022. Routes:
 `.knowledge/system/contracts/museumspark-members.yaml`; a test compares it with the served OpenAPI document. The site
 hides its account pages until its build sets `VITE_ACCOUNTS` to `on`.
 
@@ -20,12 +20,13 @@ hides its account pages until its build sets `VITE_ACCOUNTS` to `on`.
   The code is shared (`Features/Members`); the database, cookie (`__Secure-MuseumSpark`), policy and routes are not.
 - Off unless `MuseumSpark:Enabled` is true; until then every member and administrator route answers 503.
 - Changes must come from `https://museum.makeboldspark.com` or an entry in `MuseumSpark:DevelopmentOrigins`.
-- Only an imported museum can be saved. A museum that is new on the site cannot be saved until an administrator imports.
+- Only an imported museum can be a favorite. A museum that is new on the site cannot be one until an administrator imports. Trips, notes and visits take any museum.
 - A favorite keeps the museum's ID and its name at that time. After an import removes the museum, the favorite is
   returned with that name and `listed: false`.
 - When the museum database is off or empty, favorites can be read and removed but not added.
-- `/plan` holds trips, notes on museums and membership cards (`MuseumSparkPlans.cs`, limits in `PlanModels.cs`). The site keeps the same limits in its own code.
+- `/plan` holds trips, notes on museums, membership cards and visits (`MuseumSparkPlans.cs`, limits in `PlanModels.cs`). The site keeps the same limits in its own code.
 - Saving a trip replaces its days and stops. Every save starts by taking SQLite's write lock, so a version is checked and changed in one step.
+- A visit is one date or none for each museum. It has no version: the last one saved counts. Moving visits from a browser changes none that are in the account.
 - `format` is the format of trips. Raise it in `PlanRules` when an older site would lose something by saving a trip, and keep reading the older rows.
 - `/art` holds what replaced ArtSpark (ADR 0023): saved artworks of the Art Institute of Chicago, and an AI chat about
   one artwork. ApiSpark reads the artwork from `api.artic.edu`; when that fails, nothing is saved or asked.
