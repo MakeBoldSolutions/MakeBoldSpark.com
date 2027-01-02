@@ -88,6 +88,17 @@ public class MemberCards
     public List<string> Cards { get; set; } = [];
 }
 
+/// <summary>A museum that a member has been to. There is one for each museum. It has no link to the imported museums, so an import cannot change or remove it.</summary>
+public class Visit
+{
+    public Guid MemberId { get; set; }
+    public Member Member { get; set; } = null!;
+    public string MuseumId { get; set; } = "";
+    public string MuseumName { get; set; } = "";
+    public DateOnly? VisitedOn { get; set; }
+    public DateTime SavedUtc { get; set; }
+}
+
 /// <summary>
 /// MuseumSpark's members and what they saved (ADR 0022). Unlike the museums, this cannot be imported again: back it up.
 /// Add a migration with: dotnet ef migrations add Name --context MuseumSparkDbContext --output-dir Features/MuseumSpark/Migrations
@@ -101,6 +112,7 @@ public class MuseumSparkDbContext(DbContextOptions<MuseumSparkDbContext> options
     public DbSet<TripStop> TripStops => Set<TripStop>();
     public DbSet<MuseumNote> Notes => Set<MuseumNote>();
     public DbSet<MemberCards> Cards => Set<MemberCards>();
+    public DbSet<Visit> Visits => Set<Visit>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -139,6 +151,11 @@ public class MuseumSparkDbContext(DbContextOptions<MuseumSparkDbContext> options
         {
             cards.HasKey(c => c.MemberId);
             cards.HasOne(c => c.Member).WithMany().HasForeignKey(c => c.MemberId).OnDelete(DeleteBehavior.Cascade);
+        });
+        model.Entity<Visit>(visit =>
+        {
+            visit.HasKey(v => new { v.MemberId, v.MuseumId });
+            visit.HasOne(v => v.Member).WithMany().HasForeignKey(v => v.MemberId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

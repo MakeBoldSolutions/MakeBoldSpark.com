@@ -61,16 +61,30 @@ public record NoteList([property: JsonPropertyName("notes")] List<PlanNote?>? No
 
 public record CardList([property: JsonPropertyName("cards")] List<string?>? Cards);
 
+public record VisitInput(
+    [property: JsonPropertyName("museum_name")] string? MuseumName,
+    [property: JsonPropertyName("visited_on")] DateOnly? VisitedOn);
+
+public record PlanVisit(
+    [property: JsonPropertyName("museum_id")] string? MuseumId,
+    [property: JsonPropertyName("museum_name")] string? MuseumName,
+    [property: JsonPropertyName("visited_on")] DateOnly? VisitedOn,
+    [property: JsonPropertyName("saved_at")] DateTime? SavedAt);
+
+public record VisitList([property: JsonPropertyName("visits")] List<PlanVisit?>? Visits);
+
 public record Plan(
     [property: JsonPropertyName("trips")] List<PlanTrip> Trips,
     [property: JsonPropertyName("notes")] List<PlanNote> Notes,
-    [property: JsonPropertyName("cards")] List<string> Cards);
+    [property: JsonPropertyName("cards")] List<string> Cards,
+    [property: JsonPropertyName("visits")] List<PlanVisit> Visits);
 
-/// <summary>What a trip and a note may hold. The same limits are in the site, in trips.ts and notes.ts.</summary>
+/// <summary>What a trip, a note and a visit may hold. The same limits are in the site, in trips.ts, notes.ts and visits.ts.</summary>
 internal static partial class PlanRules
 {
-    public const int Format = 1, MaxTrips = 100, MaxNotes = 2000, MaxBatch = 100;
+    public const int Format = 1, MaxTrips = 100, MaxNotes = 2000, MaxVisits = 2000, MaxBatch = 100;
     private const int MaxDays = 30, MaxStops = 100, MaxText = 2000, MaxCards = 20;
+    private static readonly DateOnly FirstVisit = new(1900, 1, 1);
     private static readonly string[] Kinds = ["see", "todo", "practical", "nearby", "memory"];
 
     public static void CheckId(string? id) => Check(id is not null && PlanId().IsMatch(id), "This ID cannot be used.");
@@ -93,6 +107,13 @@ internal static partial class PlanRules
     {
         Check(IsMuseum(museumId, museumName) && Kinds.Contains(kind), "This note is wrong.");
         Check(text is { Length: <= MaxText } && !string.IsNullOrWhiteSpace(text), "A note needs a text of at most 2,000 characters.");
+    }
+
+    /// <summary>Until tomorrow in UTC, because it can be tomorrow already where the member is.</summary>
+    public static void CheckVisit(string? museumId, string? museumName, DateOnly? visitedOn, DateTime now)
+    {
+        Check(IsMuseum(museumId, museumName), "This museum cannot be marked as visited.");
+        Check(visitedOn is null || visitedOn >= FirstVisit && visitedOn <= DateOnly.FromDateTime(now).AddDays(1), "The date of a visit must be from 1900 until today.");
     }
 
     public static List<string> CheckCards(CardList input)

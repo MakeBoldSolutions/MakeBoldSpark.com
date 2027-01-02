@@ -6,6 +6,9 @@
 
 ### Added
 
+- **Visited museums for MuseumSpark members**:
+  `/api/members/museumspark/plan/visits` keeps which museums a member has been
+  to, with a date if they want (ADR 0022).
 - **Trips and notes for MuseumSpark members**: `/api/members/museumspark/plan`
   keeps a member's trips, notes on museums and membership cards. A change based
   on an old version is refused with the newest one (ADR 0022).
